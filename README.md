@@ -35,13 +35,13 @@ That runs three steps, which you can also run on their own:
 
 ## TikTok safe zones
 
-TikTok draws its own UI over the edges of a photo post, so all slide content stays inside **x 72–900, y 160–1440** of the 1080×1920 canvas:
+TikTok draws its own UI over the edges of a photo post, so all slide content stays inside **x 72–900, y 160–1520** of the 1080×1920 canvas:
 
 | Edge | Reserved | Covered by |
 | --- | --- | --- |
 | Top | 160px | "Following / For You" tabs |
 | Right | 180px | Like, comment, save and share buttons, plus the "1/8" counter |
-| Bottom | 480px | Username, caption, sound and the bottom bar |
+| Bottom | 400px | Username, caption, sound and the bottom bar |
 | Left | 72px | Edge margin |
 
 `npm run export` flags any element that crosses those lines. Only solid backgrounds and the faint Pokéball watermark on the cover run into them.

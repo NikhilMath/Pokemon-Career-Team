@@ -15,11 +15,11 @@ const W = 1080, H = 1920;
 // TikTok draws its own UI over these edges of a 1080x1920 photo post:
 //   top 160    "Following | For You" tabs
 //   right 180  like / comment / save / share column and the "1/8" counter
-//   bottom 480 username, caption, sound and the bottom bar
+//   bottom 400 username, caption, sound and the bottom bar
 //   left 72    general edge margin
 // Every element on a slide (except decorative .bleed backgrounds) has to
 // stay inside the box that's left over.
-const SAFE = { top: 160, right: W - 180, bottom: H - 480, left: 72 };
+const SAFE = { top: 160, right: W - 180, bottom: H - 400, left: 72 };
 
 const files = (await readdir(SLIDES)).filter((f) => f.endsWith('.html')).sort();
 await mkdir(EXPORT, { recursive: true });
@@ -45,8 +45,8 @@ for (const file of files) {
     const title = document.querySelector('.title');
     if (title && lines(title) > 2) issues.push(`title wraps to ${lines(title)} lines`);
 
-    document.querySelectorAll('.joke').forEach((j) => {
-      if (lines(j) > 2) issues.push(`joke wraps to ${lines(j)} lines: "${j.textContent}"`);
+    document.querySelectorAll('.mon .name').forEach((n) => {
+      if (lines(n) > 1) issues.push(`name wraps: "${n.textContent}"`);
     });
 
     // Everything visible must sit inside TikTok's safe box.

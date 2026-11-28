@@ -5,7 +5,8 @@
 //   npm run sprites            # fetch missing sprites + check types
 //   npm run sprites -- --force # re-download everything
 
-import { mkdir, writeFile, access } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, access } from 'node:fs/promises';
+import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -14,7 +15,7 @@ import { COVER, JOBS, spriteSlug } from './slides-data.mjs';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SPRITES = join(ROOT, 'sprites');
 const API = 'https://pokeapi.co/api/v2';
-const SPRITE_SIZE = 300; // 2x the 150px slot on the slides
+const SPRITE_SIZE = 400; // longest side after trimming; slides draw them at up to 360px
 const force = process.argv.includes('--force');
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -38,6 +39,50 @@ async function lookup(slug) {
   }
 }
 
+// Official artwork has transparent margins of different sizes, which makes
+// some Pokémon look smaller than others. Crop every sprite to its visible
+// pixels (plus 2px) so each one fills its slot on the slides.
+async function trim(files) {
+  if (!files.length) return;
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  for (const file of files) {
+    const src = `data:image/png;base64,${(await readFile(file)).toString('base64')}`;
+    const out = await page.evaluate(async (src) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const { data } = ctx.getImageData(0, 0, c.width, c.height);
+      let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+      for (let y = 0; y < c.height; y++) {
+        for (let x = 0; x < c.width; x++) {
+          if (data[(y * c.width + x) * 4 + 3] > 8) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < 0) return null;
+      minX = Math.max(0, minX - 2); minY = Math.max(0, minY - 2);
+      maxX = Math.min(c.width - 1, maxX + 2); maxY = Math.min(c.height - 1, maxY + 2);
+      const w = maxX - minX + 1, h = maxY - minY + 1;
+      if (w === c.width && h === c.height) return null; // already trimmed
+      const t = document.createElement('canvas');
+      t.width = w; t.height = h;
+      t.getContext('2d').drawImage(c, minX, minY, w, h, 0, 0, w, h);
+      return t.toDataURL('image/png').split(',')[1];
+    }, src);
+    if (out) await writeFile(file, Buffer.from(out, 'base64'));
+  }
+  await browser.close();
+}
+
 function shrink(file) {
   // macOS ships `sips`; elsewhere the full-size artwork is kept as-is.
   try {
@@ -46,6 +91,7 @@ function shrink(file) {
 }
 
 await mkdir(SPRITES, { recursive: true });
+const fetched = [];
 
 const problems = [];
 for (const job of JOBS) {
@@ -71,13 +117,16 @@ for (const job of JOBS) {
       const type = img.headers.get('content-type') ?? '';
       if (!img.ok || !type.startsWith('image/png')) throw new Error(`artwork download failed (${img.status} ${type})`);
       await writeFile(out, Buffer.from(await img.arrayBuffer()));
-      shrink(out);
+      fetched.push(out);
       console.log(`  fetched  ${slug}.png`);
     } catch (err) {
       problems.push(`${name}: ${err.message}`);
     }
   }));
 }
+
+await trim(fetched);
+fetched.forEach(shrink);
 
 // Cover art is kept at full resolution (official artwork is 475px).
 {
@@ -90,6 +139,7 @@ for (const job of JOBS) {
       const img = await fetch(art);
       if (!img.ok) throw new Error(`cover artwork download failed (${img.status})`);
       await writeFile(out, Buffer.from(await img.arrayBuffer()));
+      await trim([out]);
       console.log(`  fetched  cover-${slug}.png`);
     } else {
       console.log(`  kept     cover-${slug}.png`);
