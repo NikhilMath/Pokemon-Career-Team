@@ -177,6 +177,23 @@ body {
 
 /* ---------- Cover ---------- */
 
+/* "Part 2" above the cover headline. */
+.part-badge {
+  position: relative;
+  flex: none;
+  margin-bottom: 40px;
+  padding: 12px 34px 10px;
+  border-radius: 999px;
+  background: #1C1917;
+  color: #FACC15;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.22);
+}
+
 .cover {
   align-items: center;
   text-align: center;

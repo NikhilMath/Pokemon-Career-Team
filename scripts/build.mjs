@@ -94,6 +94,7 @@ const follow = (n) => `<p class="follow">Follow so you don’t miss Part ${n + 1
 
 const coverSlide = ({ n, title, cover }) => slidePage(`${title} (cover)`, `<main class="slide cover" style="--bg:${cover.bg};--fg:#FFFFFF">
   ${POKEBALL}
+  <p class="part-badge">Part ${n}</p>
   <h1>${cover.lines.map(esc).join('<br>')}</h1>
   <img class="hero" src="../../sprites/cover-${spriteSlug(cover.pokemon)}.png" alt="${esc(cover.pokemon)}">
   ${follow(n)}
