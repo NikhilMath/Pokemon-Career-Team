@@ -6,7 +6,7 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 **Rule for every series** (from college majors and birth months on; zodiac and careers are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs or majors are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
 
-### College majors (2 parts)
+### College majors
 
 "Your college major's Pokémon team", starting with the most common US majors (NCES bachelor's degree counts) and going down. Notebook paper look: highlighted major names, sticker Pokémon, sticky notes, and a cover written in Permanent Marker with the cover Pokémon taped on.
 

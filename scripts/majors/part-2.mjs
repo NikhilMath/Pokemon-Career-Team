@@ -1,4 +1,4 @@
-// College majors Part 2 (the last one): the next four most common US
+// College majors Part 2: the next four most common US
 // bachelor's majors (NCES degree counts): Engineering, Computer Science,
 // Communications and Education.
 
@@ -8,7 +8,7 @@ export default {
   // No majors named here: people should swipe to find theirs.
   tiktok: {
     title: "Your college major's Pokémon team, Part 2",
-    description: `Part 2 of 2. Is your major in this one? Swipe to find out.
+    description: `Part 2, going down the most common majors. Is yours in this one? Swipe to find out.
 
 Drop your major in the comments and follow. Your team could be the next video.`,
   },
@@ -87,7 +87,7 @@ Drop your major in the comments and follow. Your team could be the next video.`,
 
   closing: {
     file: '06-closing',
-    headline: 'That’s the top 8 majors',
+    headline: 'Is your major next?',
     sub: 'Drop your major in the comments and follow. Your team could be the next video.',
   },
 };
