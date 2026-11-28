@@ -27,13 +27,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'The curtains were blue for a reason',
       bg: '#7C2D12', icon: 'book',
       notes: ['Essays', 'Annotating', 'Overanalyzing'],
+      // Jirachi has wishes written on the tags on its head, Unown is the alphabet, Chatot talks nonstop, Murkrow is Poe's raven, Noctowl is the wise owl, and Litwick is reading by candlelight.
       team: [
-        ['Reshiram', ['Dragon', 'Fire']],
-        ['Espurr', ['Psychic']],
-        ['Natu', ['Psychic', 'Flying']],
-        ['Gothita', ['Psychic']],
+        ['Jirachi', ['Steel', 'Psychic']],
+        ['Unown', ['Psychic']],
+        ['Chatot', ['Normal', 'Flying']],
+        ['Murkrow', ['Dark', 'Flying']],
+        ['Noctowl', ['Normal', 'Flying']],
         ['Litwick', ['Ghost', 'Fire']],
-        ['Munna', ['Psychic']],
       ],
     },
     {
@@ -42,13 +43,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Will tell you a fun fact from 1453',
       bg: '#92400E', icon: 'scroll',
       notes: ['Old wars', 'Primary sources', 'Fun facts'],
+      // Celebi travels through time, Aerodactyl and Kabutops are revived fossils, Relicanth hasn't changed in 100 million years, Bronzong was dug up from ancient ruins, and Sigilyph guards an ancient city.
       team: [
-        ['Regirock', ['Rock']],
+        ['Celebi', ['Psychic', 'Grass']],
         ['Aerodactyl', ['Rock', 'Flying']],
         ['Kabutops', ['Rock', 'Water']],
         ['Relicanth', ['Water', 'Rock']],
+        ['Bronzong', ['Steel', 'Psychic']],
         ['Sigilyph', ['Psychic', 'Flying']],
-        ['Claydol', ['Ground', 'Psychic']],
       ],
     },
     {
@@ -57,13 +59,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Lab goggles on, eyebrows at risk',
       bg: '#0891B2', icon: 'flask',
       notes: ['Lab goggles', 'Organic chem', 'Explosions'],
+      // Mewtwo was made in a lab, Weezing is a gas mixture, Muk is toxic sludge, Electrode explodes, Glimmora is a toxic crystal, and Ditto can turn into anything.
       team: [
-        ['Heatran', ['Fire', 'Steel']],
+        ['Mewtwo', ['Psychic']],
         ['Weezing', ['Poison']],
         ['Muk', ['Poison']],
         ['Electrode', ['Electric']],
         ['Glimmora', ['Rock', 'Poison']],
-        ['Salandit', ['Poison', 'Fire']],
+        ['Ditto', ['Normal']],
       ],
     },
     {
@@ -72,13 +75,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Shows all the work, every time',
       bg: '#1D4ED8', icon: 'sigma',
       notes: ['Proofs', 'Calculus', 'Pi day'],
+      // Calyrex has a giant brain, Metagross calculates faster than a supercomputer, Alakazam has an IQ of 5000, Cryogonal and Staryu are pure geometry, and Klinklang is gears turning.
       team: [
-        ['Dialga', ['Steel', 'Dragon']],
+        ['Calyrex', ['Psychic', 'Grass']],
+        ['Metagross', ['Steel', 'Psychic']],
+        ['Alakazam', ['Psychic']],
         ['Cryogonal', ['Ice']],
         ['Staryu', ['Water']],
-        ['Solosis', ['Psychic']],
-        ['Baltoy', ['Ground', 'Psychic']],
-        ['Nosepass', ['Rock']],
+        ['Klinklang', ['Steel']],
       ],
     },
     {
@@ -102,13 +106,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Practicing scales at 2 a.m.',
       bg: '#6D28D9', icon: 'note',
       notes: ['Practice rooms', 'Recitals', 'Music theory'],
+      // Meloetta is a singer, Rillaboom is the drummer, Toxtricity plays punk guitar, Kricketune plays its arms like a violin, Primarina sings to lead, and Exploud is the speaker stack.
       team: [
-        ['Lugia', ['Psychic', 'Flying']],
+        ['Meloetta', ['Normal', 'Psychic']],
         ['Rillaboom', ['Grass']],
-        ['Toxel', ['Electric', 'Poison']],
-        ['Kommo-o', ['Dragon', 'Fighting']],
-        ['Pikipek', ['Normal', 'Flying']],
-        ['Kricketot', ['Bug']],
+        ['Toxtricity', ['Electric', 'Poison']],
+        ['Kricketune', ['Bug']],
+        ['Primarina', ['Water', 'Fairy']],
+        ['Exploud', ['Normal']],
       ],
     },
     {
@@ -117,13 +122,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Checks the stock market before breakfast',
       bg: '#166534', icon: 'dollar',
       notes: ['Wall Street', 'Stocks', 'Spreadsheets'],
+      // Chien-Pao is a Treasure of Ruin (a market crash), Persian knows Pay Day, Tauros and Ursaluna are the bull and bear markets, Absol predicts disasters, and Bisharp wears the suit.
       team: [
-        ['Melmetal', ['Steel']],
+        ['Chien-Pao', ['Dark', 'Ice']],
+        ['Persian', ['Normal']],
+        ['Tauros', ['Normal']],
+        ['Ursaluna', ['Ground', 'Normal']],
         ['Absol', ['Dark']],
-        ['Liepard', ['Dark']],
-        ['Skarmory', ['Steel', 'Flying']],
-        ['Goldeen', ['Water']],
-        ['Sneasel', ['Dark', 'Ice']],
+        ['Bisharp', ['Dark', 'Steel']],
       ],
     },
     {
@@ -132,13 +138,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Wash your hands. Seriously.',
       bg: '#0E7490', icon: 'shield',
       notes: ['Prevention', 'Data', 'Hand washing'],
+      // Shaymin cleans the air of toxins, Chansey is the nurse, Swablu wipes everything clean, Trubbish is sanitation, Foongus spreads spores, and Indeedee keeps the house in order.
       team: [
         ['Shaymin', ['Grass']],
+        ['Chansey', ['Normal']],
+        ['Swablu', ['Normal', 'Flying']],
         ['Trubbish', ['Poison']],
         ['Foongus', ['Grass', 'Poison']],
-        ['Mareanie', ['Poison', 'Water']],
-        ['Tangela', ['Grass']],
-        ['Skiploom', ['Grass', 'Flying']],
+        ['Indeedee', ['Psychic', 'Normal']],
       ],
     },
   ],
