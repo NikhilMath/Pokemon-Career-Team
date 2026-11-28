@@ -14,6 +14,10 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 | --- | --- |
 | 1 | Business, Nursing, Biology, Psychology |
 | 2 | Engineering, Computer Science, Communications, Education |
+| 3 | Criminal Justice, Political Science, Economics, Marketing, Accounting, Kinesiology, Graphic Design, Social Work |
+| 4 | English, History, Chemistry, Mathematics, Sociology, Music, Finance, Public Health |
+
+Parts 1 and 2 are posted and frozen. From Part 3 on, each part has eight majors (10 slides), and captions say the majors come from the comments.
 
 ### Birth months (3 parts)
 

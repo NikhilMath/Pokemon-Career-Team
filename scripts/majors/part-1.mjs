@@ -5,6 +5,10 @@
 // export/majors-part-1/.
 
 export default {
+  // Posted. Frozen parts are never rebuilt or re-exported, so their slides
+  // stay exactly as they went out, whatever changes in later parts.
+  frozen: true,
+
   title: 'Your college major’s Pokémon team',
 
   // No majors named here: people should swipe to find theirs.

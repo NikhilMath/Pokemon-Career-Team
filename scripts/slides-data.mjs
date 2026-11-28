@@ -13,6 +13,8 @@ import zodiac2 from './zodiac/part-2.mjs';
 import zodiac3 from './zodiac/part-3.mjs';
 import majors1 from './majors/part-1.mjs';
 import majors2 from './majors/part-2.mjs';
+import majors3 from './majors/part-3.mjs';
+import majors4 from './majors/part-4.mjs';
 import months1 from './months/part-1.mjs';
 import months2 from './months/part-2.mjs';
 import months3 from './months/part-3.mjs';
@@ -41,8 +43,8 @@ const SERIES_LIST = [
     src: 'scripts/majors',
     prefix: 'majors-part-',
     special: true,
-    parts: [majors1, majors2],
-    upcoming: 'Next up: the next most common majors.',
+    parts: [majors1, majors2, majors3, majors4],
+    upcoming: 'Next up: the majors people comment.',
   },
   {
     id: 'months',
@@ -148,6 +150,36 @@ export const ICONS = {
     '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
   megaphone:
     '<path d="M3 10v4h4l8 5V5L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/><path d="m7 14 1.5 5H11l-1.5-5"/>',
+  scale:
+    '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7 2.5 13a3 3 0 0 0 5 0z"/><path d="m19 7-2.5 6a3 3 0 0 0 5 0z"/>',
+  columns:
+    '<path d="M3 9h18L12 3.5z"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 21h18M4 18h16"/>',
+  trend:
+    '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/><path d="M15 7h5v5"/>',
+  target:
+    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  calculator:
+    '<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8v4H8z"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/>',
+  dumbbell:
+    '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+  pen:
+    '<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/><path d="m14.5 5.5 3 3"/>',
+  heart:
+    '<path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z"/>',
+  scroll:
+    '<path d="M7 4h11a2 2 0 0 1 2 2v1h-4"/><path d="M16 7v11a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 7.5 18V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1h4"/><path d="M10 9.5h3M10 13h3"/>',
+  flask:
+    '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
+  sigma:
+    '<path d="M18 5V4H6l6.5 8L6 20h12v-1"/>',
+  users:
+    '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/>',
+  note:
+    '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  dollar:
+    '<path d="M12 2.5v19"/><path d="M17 6.5c-.8-1.4-2.6-2.2-5-2.2-3 0-5 1.4-5 3.6 0 5 10 2.6 10 7.6 0 2.2-2 3.7-5 3.7-2.6 0-4.4-1-5.2-2.6"/>',
+  shield:
+    '<path d="M12 21s-7.5-3-7.5-9.5V5.5L12 3l7.5 2.5v6C19.5 18 12 21 12 21z"/><path d="m9 12 2 2 4-4"/>',
   briefcase:
     '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/>',
   dna:
