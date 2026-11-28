@@ -12,7 +12,14 @@ const SLIDES = join(ROOT, 'slides');
 const EXPORT = join(ROOT, 'export');
 const ZIP = join(EXPORT, 'pokemon-team-slides.zip');
 const W = 1080, H = 1920;
-const SAFE_BOTTOM = H - 300; // TikTok caption + buttons live below this line
+// TikTok draws its own UI over these edges of a 1080x1920 photo post:
+//   top 160    "Following | For You" tabs
+//   right 180  like / comment / save / share column and the "1/8" counter
+//   bottom 480 username, caption, sound and the bottom bar
+//   left 72    general edge margin
+// Every element on a slide (except decorative .bleed backgrounds) has to
+// stay inside the box that's left over.
+const SAFE = { top: 160, right: W - 180, bottom: H - 480, left: 72 };
 
 const files = (await readdir(SLIDES)).filter((f) => f.endsWith('.html')).sort();
 await mkdir(EXPORT, { recursive: true });
@@ -30,7 +37,7 @@ for (const file of files) {
   await page.goto(pathToFileURL(join(SLIDES, file)).href, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
 
-  const report = await page.evaluate(({ W, H, SAFE_BOTTOM }) => {
+  const report = await page.evaluate((SAFE) => {
     const issues = [];
     const lines = (el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
     if (!document.fonts.check('900 88px Rubik')) issues.push('Rubik did not load (using fallback font)');
@@ -42,30 +49,31 @@ for (const file of files) {
       if (lines(j) > 2) issues.push(`joke wraps to ${lines(j)} lines: "${j.textContent}"`);
     });
 
-    // Lowest piece of content must stay out of TikTok's bottom UI zone.
-    const content = [...document.querySelectorAll('.slide > :not(.bleed)')];
-    const bottom = Math.max(...content.map((el) => el.getBoundingClientRect().bottom));
-    if (bottom > SAFE_BOTTOM) issues.push(`content reaches y=${Math.round(bottom)} (safe limit ${SAFE_BOTTOM})`);
-
-    // Nothing may spill outside the 72px side / 96px top-bottom padding.
-    for (const el of document.querySelectorAll('.slide *:not(.bleed, .bleed *)')) {
+    // Everything visible must sit inside TikTok's safe box.
+    const box = { top: Infinity, right: -Infinity, bottom: -Infinity, left: Infinity };
+    for (const el of document.querySelectorAll('.slide *:not(.bleed, .bleed *, br)')) {
       const r = el.getBoundingClientRect();
       if (!r.width && !r.height) continue;
-      if (r.left < 71.5 || r.right > W - 71.5 || r.top < 95.5 || r.bottom > H - 95.5) {
-        issues.push(`<${el.tagName.toLowerCase()} class="${el.className}"> spills outside the padding`);
-        break;
-      }
+      box.top = Math.min(box.top, r.top); box.left = Math.min(box.left, r.left);
+      box.bottom = Math.max(box.bottom, r.bottom); box.right = Math.max(box.right, r.right);
+      const out = [];
+      if (r.top < SAFE.top - 0.5) out.push(`top ${Math.round(r.top)} < ${SAFE.top}`);
+      if (r.left < SAFE.left - 0.5) out.push(`left ${Math.round(r.left)} < ${SAFE.left}`);
+      if (r.right > SAFE.right + 0.5) out.push(`right ${Math.round(r.right)} > ${SAFE.right}`);
+      if (r.bottom > SAFE.bottom + 0.5) out.push(`bottom ${Math.round(r.bottom)} > ${SAFE.bottom}`);
+      if (out.length) issues.push(`<${el.tagName.toLowerCase()} class="${el.getAttribute('class') ?? ''}"> enters a TikTok UI zone (${out.join(', ')})`);
     }
 
     const missing = [...document.querySelectorAll('.sprite.missing')].length;
-    return { issues, bottom: Math.round(bottom), missing };
-  }, { W, H, SAFE_BOTTOM });
+    const used = `x ${Math.round(box.left)}–${Math.round(box.right)}, y ${Math.round(box.top)}–${Math.round(box.bottom)}`;
+    return { issues: [...new Set(issues)], used, missing };
+  }, SAFE);
 
   const out = join(EXPORT, file.replace(/\.html$/, '.png'));
   await page.screenshot({ path: out, clip: { x: 0, y: 0, width: W, height: H } });
   pngs.push(out);
 
-  const notes = [`content ends at y=${report.bottom}`];
+  const notes = [`content ${report.used}`];
   if (report.missing) notes.push(`${report.missing} sprite placeholder(s)`);
   console.log(`✓ export/${file.replace(/\.html$/, '.png')}  (${notes.join(', ')})`);
   for (const issue of report.issues) {

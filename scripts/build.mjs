@@ -117,6 +117,9 @@ ${SLIDES.map((s, i) => `        <figure class="frame" data-label="${esc(s.label)
           <img src="export/${s.file}.png" width="1080" height="1920" alt="Slide ${i + 1}: ${esc(s.label)}"${i ? ' loading="lazy"' : ''}>
         </figure>`).join('\n')}
       </div>
+      <div class="zones" aria-hidden="true">
+        <span class="z-top">Tabs</span><span class="z-right">Buttons</span><span class="z-bottom">Caption &amp; username</span><span class="z-left"></span>
+      </div>
     </div>
     <button class="nav next" type="button" aria-label="Next slide">&rarr;</button>
     <div class="dots" role="tablist" aria-label="Choose a slide">
@@ -128,6 +131,7 @@ ${SLIDES.map((s, i) => `      <button type="button" role="tab" style="--c:${s.co
       <div class="actions">
         <button class="btn" id="save-one" type="button" hidden>Save to Photos</button>
         <a class="btn" id="download-one" href="export/${SLIDES[0].file}.png" download>Download PNG</a>
+        <button class="btn ghost" id="zones-toggle" type="button" aria-pressed="false">Show TikTok zones</button>
         <a class="btn ghost" id="open-one" href="slides/${SLIDES[0].file}.html" target="_blank" rel="noopener">Open HTML</a>
       </div>
     </div>

@@ -63,6 +63,13 @@
 
   show(0);
 
+  const zonesToggle = document.getElementById('zones-toggle');
+  zonesToggle.addEventListener('click', () => {
+    const on = document.querySelector('.phone').classList.toggle('show-zones');
+    zonesToggle.setAttribute('aria-pressed', String(on));
+    zonesToggle.textContent = on ? 'Hide TikTok zones' : 'Show TikTok zones';
+  });
+
   // On phones, the share sheet's "Save Image(s)" puts slides straight into
   // the camera roll, which is where TikTok's photo picker looks.
   const touch = matchMedia('(pointer: coarse)').matches;

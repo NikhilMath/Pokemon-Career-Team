@@ -106,6 +106,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line);
 }
 
+.phone { position: relative; }
+
+/* TikTok's UI overlay areas on a 1080x1920 post (see slides/slides.css). */
+.zones { display: none; position: absolute; inset: 0; pointer-events: none; }
+.phone.show-zones .zones { display: block; }
+.zones span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: rgba(239, 68, 68, 0.45);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.zones .z-top { left: 0; right: 0; top: 0; height: 8.333%; }
+.zones .z-bottom { left: 0; right: 0; bottom: 0; height: 25%; }
+.zones .z-right { right: 0; top: 8.333%; bottom: 25%; width: 16.667%; writing-mode: vertical-rl; }
+.zones .z-left { left: 0; top: 8.333%; bottom: 25%; width: 6.667%; }
+
 .track {
   display: flex;
   height: 100%;
