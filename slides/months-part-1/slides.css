@@ -1,0 +1,359 @@
+/* Styles for the birth-month series' 1080x1920 slides. Same layout as the
+ * other series, styled as a calendar: each month in its birthstone's
+ * color, a tear-off calendar page as its icon, a big faint month number
+ * behind the team and white "fact" cards under it.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box (export.mjs checks this on every export):
+ * x 72–900, y 160–1520. Only decorative .bleed elements may cross into the
+ * edges.
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:root { --ink: #1C1917; }
+
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 160px 180px 400px 72px;
+  background:
+    linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, 0.28)),
+    var(--bg);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.slide > *:not(.bleed) { position: relative; }
+
+/* ---------- Tear-off calendar page ---------- */
+
+.page {
+  flex: none;
+  width: 84px;
+  height: 92px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: 30px 1fr;
+  text-align: center;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.page span {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.page b {
+  display: grid;
+  place-items: center;
+  color: var(--c);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* ---------- Month slides ---------- */
+
+.watermark {
+  position: absolute;
+  right: -40px;
+  top: 360px;
+  font-size: 900px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.08);
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.label {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 12px;
+  font-size: 104px;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  opacity: 0.92;
+}
+
+.team {
+  flex: 1;
+  min-height: 0;
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mon { position: relative; min-height: 0; }
+
+.mon img {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  object-fit: contain;
+  filter:
+    drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff)
+    drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
+    drop-shadow(0 8px 0 rgba(0, 0, 0, 0.22));
+}
+
+.mon.missing { display: grid; place-items: center; }
+
+.mon.missing::after {
+  content: 'sprite';
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0F172A;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Birthstone, flower and season on white cards. */
+.facts {
+  flex: none;
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.facts div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 112px;
+  padding: 14px 10px 12px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.22);
+}
+
+.facts dt {
+  color: var(--bg);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin-top: 4px;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.cta {
+  margin-top: 26px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* ---------- Follow line (cover + closing) ---------- */
+
+.follow {
+  flex: none;
+  padding: 18px 34px 17px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Cover ---------- */
+
+.cover {
+  align-items: center;
+  text-align: center;
+}
+
+.grid {
+  position: absolute;
+  left: 486px;
+  top: 1130px;
+  width: 1000px;
+  transform: translate(-50%, -50%);
+  fill: rgba(255, 255, 255, 0.07);
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 3;
+}
+
+/* "Part 1 of 3": white, with the cover's color for text. */
+.part-badge {
+  flex: none;
+  margin-bottom: 30px;
+  padding: 12px 34px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bg);
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+}
+
+.cover h1 {
+  font-size: 114px;
+  font-weight: 900;
+  line-height: 0.93;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #fff;
+  -webkit-text-stroke: 20px var(--ink);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 10px 0 var(--ink));
+}
+
+.random {
+  flex: none;
+  margin-top: 22px;
+  padding: 8px 24px 7px;
+  border-radius: 12px;
+  background: var(--ink);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.1;
+  transform: rotate(-2deg);
+}
+
+.hero {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px 16px 24px;
+  object-fit: contain;
+  filter:
+    drop-shadow(10px 0 0 #fff) drop-shadow(-10px 0 0 #fff)
+    drop-shadow(0 10px 0 #fff) drop-shadow(0 -10px 0 #fff)
+    drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink))
+    drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink))
+    drop-shadow(0 14px 0 rgba(0, 0, 0, 0.25));
+}
+
+/* The four months in this part, so people know if theirs is in it. */
+.cover-months {
+  flex: none;
+  margin-top: 8px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  gap: 12px 14px;
+}
+
+.cover-months li {
+  padding: 10px 24px 9px;
+  border: 4px solid #fff;
+  border-radius: 999px;
+  background: var(--c);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.cover .follow { margin-top: 22px; }
+
+/* ---------- Closing slide ---------- */
+
+.closing {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.pages { display: flex; gap: 18px; }
+
+.pages .page {
+  width: 128px;
+  height: 140px;
+  grid-template-rows: 44px 1fr;
+  border-radius: 20px;
+}
+
+.pages .page span { font-size: 26px; }
+.pages .page b { font-size: 68px; }
+
+.closing h1 {
+  margin-top: 56px;
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.closing p {
+  margin-top: 40px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #CBD5E1;
+  text-wrap: balance;
+}
+
+.closing .follow {
+  margin-top: 56px;
+  color: var(--ink);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+}

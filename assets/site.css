@@ -137,8 +137,47 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--c);
 }
 
-/* Each series gets its own heading and list of parts. */
-.series + .series { margin-top: 8px; }
+/* Each series is a dropdown of its parts. */
+.series {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.series summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  padding: 16px 4px 4px;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.series summary::-webkit-details-marker { display: none; }
+
+.series summary .count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.series summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 2px 0 0;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.series[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.series summary:hover::after { border-color: var(--text); }
+.series .parts { margin-top: 12px; }
 
 .part.upcoming { border-style: dashed; }
 .part.upcoming:hover { background: none; }
@@ -158,6 +197,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   .brand, .side-label { padding: 0 20px; }
   .side-label { margin-top: 14px; }
+  .series { margin-top: 12px; }
+  .series summary { padding: 12px 20px 2px; margin-top: 0; }
 
   .parts {
     grid-auto-flow: column;

@@ -9,14 +9,49 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=3c3ad810">
+<link rel="stylesheet" href="assets/site.css?v=0f8d42e8">
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar" aria-label="Series and parts">
   <a class="brand" href="index.html">Pokémon Team Series</a>
-  <section class="series" aria-labelledby="series-zodiac">
-    <p class="side-label" id="series-zodiac">Zodiac signs · 3 parts</p>
+  <details class="series">
+    <summary class="side-label"><span>Birth months</span> <span class="count">3 parts</span></summary>
+    <ol class="parts">
+      <li class="part">
+        <span class="bars" aria-hidden="true"><span style="--c:#4D7C0F"></span><span style="--c:#C2410C"></span><span style="--c:#0E7490"></span><span style="--c:#9F1239"></span></span>
+        <a href="months-part-1.html"><span class="part-n">Part 1</span> <span class="part-title">Your birth month’s Pokémon team</span></a>
+        <ul class="jobs" aria-label="Birth months in Part 1">
+          <li style="--c:#4D7C0F">August</li>
+          <li style="--c:#C2410C">October</li>
+          <li style="--c:#0E7490">March</li>
+          <li style="--c:#9F1239">January</li>
+        </ul>
+      </li>
+      <li class="part">
+        <span class="bars" aria-hidden="true"><span style="--c:#047857"></span><span style="--c:#0F766E"></span><span style="--c:#7E22CE"></span><span style="--c:#BE185D"></span></span>
+        <a href="months-part-2.html"><span class="part-n">Part 2</span> <span class="part-title">Your birth month’s Pokémon team</span></a>
+        <ul class="jobs" aria-label="Birth months in Part 2">
+          <li style="--c:#047857">May</li>
+          <li style="--c:#0F766E">December</li>
+          <li style="--c:#7E22CE">February</li>
+          <li style="--c:#BE185D">June</li>
+        </ul>
+      </li>
+      <li class="part">
+        <span class="bars" aria-hidden="true"><span style="--c:#1D4ED8"></span><span style="--c:#A16207"></span><span style="--c:#DC2626"></span><span style="--c:#475569"></span></span>
+        <a href="months-part-3.html"><span class="part-n">Part 3</span> <span class="part-title">Your birth month’s Pokémon team</span></a>
+        <ul class="jobs" aria-label="Birth months in Part 3">
+          <li style="--c:#1D4ED8">September</li>
+          <li style="--c:#A16207">November</li>
+          <li style="--c:#DC2626">July</li>
+          <li style="--c:#475569">April</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="series">
+    <summary class="side-label"><span>Zodiac signs</span> <span class="count">3 parts</span></summary>
     <ol class="parts">
       <li class="part">
         <span class="bars" aria-hidden="true"><span style="--c:#DC2626"></span><span style="--c:#15803D"></span><span style="--c:#D97706"></span><span style="--c:#0E7490"></span></span>
@@ -49,9 +84,9 @@
         </ul>
       </li>
     </ol>
-  </section>
-  <section class="series" aria-labelledby="series-careers">
-    <p class="side-label" id="series-careers">Careers</p>
+  </details>
+  <details class="series" open>
+    <summary class="side-label"><span>Careers</span> <span class="count">2 parts</span></summary>
     <ol class="parts">
       <li class="part">
         <span class="bars" aria-hidden="true"><span style="--c:#DC2626"></span><span style="--c:#92400E"></span><span style="--c:#0F766E"></span><span style="--c:#FACC15"></span><span style="--c:#4F46E5"></span><span style="--c:#0284C7"></span></span>
@@ -82,7 +117,7 @@
         <p>Next up: the most-liked careers from the comments.</p>
       </li>
     </ol>
-  </section>
+  </details>
 </aside>
 
 <div class="content">

@@ -11,6 +11,9 @@ import careers2 from './parts/part-2.mjs';
 import zodiac1 from './zodiac/part-1.mjs';
 import zodiac2 from './zodiac/part-2.mjs';
 import zodiac3 from './zodiac/part-3.mjs';
+import months1 from './months/part-1.mjs';
+import months2 from './months/part-2.mjs';
+import months3 from './months/part-3.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
@@ -24,6 +27,17 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //             launched with
 //   total     how many parts the series has, if it's a fixed run
 const SERIES_LIST = [
+  {
+    id: 'months',
+    name: 'Birth months',
+    title: 'Your birth month’s Pokémon team',
+    template: 'months',
+    css: 'months.css',
+    src: 'scripts/months',
+    prefix: 'months-part-',
+    total: 3,
+    parts: [months1, months2, months3],
+  },
   {
     id: 'zodiac',
     name: 'Zodiac signs',
@@ -49,7 +63,7 @@ const SERIES_LIST = [
 ];
 
 // Each part learns its number, slug and series, and its slides (`items`:
-// jobs or signs) get a common `label` for the site.
+// jobs, signs or months) get a common `label` for the site.
 export const SERIES = SERIES_LIST.map((s) => {
   const series = { ...s };
   series.parts = s.parts.map((p, i) => ({
@@ -58,7 +72,7 @@ export const SERIES = SERIES_LIST.map((s) => {
     slug: `${s.prefix}${i + 1}`,
     src: `${s.src}/part-${i + 1}.mjs`,
     series,
-    items: (p.jobs ?? p.signs).map((it) => ({ ...it, label: it.job ?? it.sign })),
+    items: (p.jobs ?? p.signs ?? p.months).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month })),
   }));
   return series;
 });

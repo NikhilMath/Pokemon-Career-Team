@@ -9,14 +9,49 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=3c3ad810">
+<link rel="stylesheet" href="assets/site.css?v=0f8d42e8">
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar" aria-label="Series and parts">
   <a class="brand" href="index.html">Pokémon Team Series</a>
-  <section class="series" aria-labelledby="series-zodiac">
-    <p class="side-label" id="series-zodiac">Zodiac signs · 3 parts</p>
+  <details class="series">
+    <summary class="side-label"><span>Birth months</span> <span class="count">3 parts</span></summary>
+    <ol class="parts">
+      <li class="part">
+        <span class="bars" aria-hidden="true"><span style="--c:#4D7C0F"></span><span style="--c:#C2410C"></span><span style="--c:#0E7490"></span><span style="--c:#9F1239"></span></span>
+        <a href="months-part-1.html"><span class="part-n">Part 1</span> <span class="part-title">Your birth month’s Pokémon team</span></a>
+        <ul class="jobs" aria-label="Birth months in Part 1">
+          <li style="--c:#4D7C0F">August</li>
+          <li style="--c:#C2410C">October</li>
+          <li style="--c:#0E7490">March</li>
+          <li style="--c:#9F1239">January</li>
+        </ul>
+      </li>
+      <li class="part">
+        <span class="bars" aria-hidden="true"><span style="--c:#047857"></span><span style="--c:#0F766E"></span><span style="--c:#7E22CE"></span><span style="--c:#BE185D"></span></span>
+        <a href="months-part-2.html"><span class="part-n">Part 2</span> <span class="part-title">Your birth month’s Pokémon team</span></a>
+        <ul class="jobs" aria-label="Birth months in Part 2">
+          <li style="--c:#047857">May</li>
+          <li style="--c:#0F766E">December</li>
+          <li style="--c:#7E22CE">February</li>
+          <li style="--c:#BE185D">June</li>
+        </ul>
+      </li>
+      <li class="part">
+        <span class="bars" aria-hidden="true"><span style="--c:#1D4ED8"></span><span style="--c:#A16207"></span><span style="--c:#DC2626"></span><span style="--c:#475569"></span></span>
+        <a href="months-part-3.html"><span class="part-n">Part 3</span> <span class="part-title">Your birth month’s Pokémon team</span></a>
+        <ul class="jobs" aria-label="Birth months in Part 3">
+          <li style="--c:#1D4ED8">September</li>
+          <li style="--c:#A16207">November</li>
+          <li style="--c:#DC2626">July</li>
+          <li style="--c:#475569">April</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="series" open>
+    <summary class="side-label"><span>Zodiac signs</span> <span class="count">3 parts</span></summary>
     <ol class="parts">
       <li class="part">
         <span class="bars" aria-hidden="true"><span style="--c:#DC2626"></span><span style="--c:#15803D"></span><span style="--c:#D97706"></span><span style="--c:#0E7490"></span></span>
@@ -49,9 +84,9 @@
         </ul>
       </li>
     </ol>
-  </section>
-  <section class="series" aria-labelledby="series-careers">
-    <p class="side-label" id="series-careers">Careers</p>
+  </details>
+  <details class="series">
+    <summary class="side-label"><span>Careers</span> <span class="count">2 parts</span></summary>
     <ol class="parts">
       <li class="part">
         <span class="bars" aria-hidden="true"><span style="--c:#DC2626"></span><span style="--c:#92400E"></span><span style="--c:#0F766E"></span><span style="--c:#FACC15"></span><span style="--c:#4F46E5"></span><span style="--c:#0284C7"></span></span>
@@ -82,7 +117,7 @@
         <p>Next up: the most-liked careers from the comments.</p>
       </li>
     </ol>
-  </section>
+  </details>
 </aside>
 
 <div class="content">
@@ -93,7 +128,7 @@
   <p>6 slides for a TikTok photo slideshow, each one at TikTok’s full 1080×1920 size.</p>
   <div class="actions">
     <button class="btn primary" id="save-all" type="button" hidden>Save all to Photos</button>
-    <a class="btn primary" id="zip-all" href="export/zodiac-part-3/pokemon-team-zodiac-part-3.zip?v=7f30b9ca" download="pokemon-team-zodiac-part-3.zip">Download all 6 (.zip)</a>
+    <a class="btn primary" id="zip-all" href="export/zodiac-part-3/pokemon-team-zodiac-part-3.zip?v=a599f405" download="pokemon-team-zodiac-part-3.zip">Download all 6 (.zip)</a>
   </div>
 </header>
 
@@ -102,23 +137,23 @@
     <button class="nav prev" type="button" aria-label="Previous slide">&larr;</button>
     <div class="phone">
       <div class="track" id="track" tabindex="0">
-        <figure class="frame" data-label="Cover" data-png="export/zodiac-part-3/01-cover.png?v=7f30b9ca" data-name="zodiac-part-3-01-cover.png">
-          <img src="export/zodiac-part-3/01-cover.png?v=7f30b9ca" width="1080" height="1920" alt="Slide 1: Cover">
+        <figure class="frame" data-label="Cover" data-png="export/zodiac-part-3/01-cover.png?v=a599f405" data-name="zodiac-part-3-01-cover.png">
+          <img src="export/zodiac-part-3/01-cover.png?v=a599f405" width="1080" height="1920" alt="Slide 1: Cover">
         </figure>
-        <figure class="frame" data-label="Sagittarius" data-png="export/zodiac-part-3/02-sagittarius.png?v=7f30b9ca" data-name="zodiac-part-3-02-sagittarius.png">
-          <img src="export/zodiac-part-3/02-sagittarius.png?v=7f30b9ca" width="1080" height="1920" alt="Slide 2: Sagittarius" loading="lazy">
+        <figure class="frame" data-label="Sagittarius" data-png="export/zodiac-part-3/02-sagittarius.png?v=a599f405" data-name="zodiac-part-3-02-sagittarius.png">
+          <img src="export/zodiac-part-3/02-sagittarius.png?v=a599f405" width="1080" height="1920" alt="Slide 2: Sagittarius" loading="lazy">
         </figure>
-        <figure class="frame" data-label="Capricorn" data-png="export/zodiac-part-3/03-capricorn.png?v=7f30b9ca" data-name="zodiac-part-3-03-capricorn.png">
-          <img src="export/zodiac-part-3/03-capricorn.png?v=7f30b9ca" width="1080" height="1920" alt="Slide 3: Capricorn" loading="lazy">
+        <figure class="frame" data-label="Capricorn" data-png="export/zodiac-part-3/03-capricorn.png?v=a599f405" data-name="zodiac-part-3-03-capricorn.png">
+          <img src="export/zodiac-part-3/03-capricorn.png?v=a599f405" width="1080" height="1920" alt="Slide 3: Capricorn" loading="lazy">
         </figure>
-        <figure class="frame" data-label="Aquarius" data-png="export/zodiac-part-3/04-aquarius.png?v=7f30b9ca" data-name="zodiac-part-3-04-aquarius.png">
-          <img src="export/zodiac-part-3/04-aquarius.png?v=7f30b9ca" width="1080" height="1920" alt="Slide 4: Aquarius" loading="lazy">
+        <figure class="frame" data-label="Aquarius" data-png="export/zodiac-part-3/04-aquarius.png?v=a599f405" data-name="zodiac-part-3-04-aquarius.png">
+          <img src="export/zodiac-part-3/04-aquarius.png?v=a599f405" width="1080" height="1920" alt="Slide 4: Aquarius" loading="lazy">
         </figure>
-        <figure class="frame" data-label="Pisces" data-png="export/zodiac-part-3/05-pisces.png?v=7f30b9ca" data-name="zodiac-part-3-05-pisces.png">
-          <img src="export/zodiac-part-3/05-pisces.png?v=7f30b9ca" width="1080" height="1920" alt="Slide 5: Pisces" loading="lazy">
+        <figure class="frame" data-label="Pisces" data-png="export/zodiac-part-3/05-pisces.png?v=a599f405" data-name="zodiac-part-3-05-pisces.png">
+          <img src="export/zodiac-part-3/05-pisces.png?v=a599f405" width="1080" height="1920" alt="Slide 5: Pisces" loading="lazy">
         </figure>
-        <figure class="frame" data-label="Closing slide" data-png="export/zodiac-part-3/06-closing.png?v=7f30b9ca" data-name="zodiac-part-3-06-closing.png">
-          <img src="export/zodiac-part-3/06-closing.png?v=7f30b9ca" width="1080" height="1920" alt="Slide 6: Closing slide" loading="lazy">
+        <figure class="frame" data-label="Closing slide" data-png="export/zodiac-part-3/06-closing.png?v=a599f405" data-name="zodiac-part-3-06-closing.png">
+          <img src="export/zodiac-part-3/06-closing.png?v=a599f405" width="1080" height="1920" alt="Slide 6: Closing slide" loading="lazy">
         </figure>
       </div>
     </div>
@@ -136,7 +171,7 @@
       <h2 id="current-label">Cover</h2>
       <div class="actions">
         <button class="btn" id="save-one" type="button" hidden>Save to Photos</button>
-        <a class="btn" id="download-one" href="export/zodiac-part-3/01-cover.png?v=7f30b9ca" download="zodiac-part-3-01-cover.png">Download PNG</a>
+        <a class="btn" id="download-one" href="export/zodiac-part-3/01-cover.png?v=a599f405" download="zodiac-part-3-01-cover.png">Download PNG</a>
       </div>
     </div>
   </section>
@@ -168,45 +203,45 @@ That&#39;s all 12 signs. Which one got the best team? Comment what I should do n
     <ol class="grid">
       <li>
         <button class="thumb" type="button" data-index="0" aria-label="Show slide 1">
-          <img src="export/zodiac-part-3/01-cover.png?v=7f30b9ca" width="1080" height="1920" alt="" loading="lazy">
+          <img src="export/zodiac-part-3/01-cover.png?v=a599f405" width="1080" height="1920" alt="" loading="lazy">
         </button>
         <p><span>1</span> Cover</p>
-        <a href="export/zodiac-part-3/01-cover.png?v=7f30b9ca" download="zodiac-part-3-01-cover.png">Download</a>
+        <a href="export/zodiac-part-3/01-cover.png?v=a599f405" download="zodiac-part-3-01-cover.png">Download</a>
       </li>
       <li>
         <button class="thumb" type="button" data-index="1" aria-label="Show slide 2">
-          <img src="export/zodiac-part-3/02-sagittarius.png?v=7f30b9ca" width="1080" height="1920" alt="" loading="lazy">
+          <img src="export/zodiac-part-3/02-sagittarius.png?v=a599f405" width="1080" height="1920" alt="" loading="lazy">
         </button>
         <p><span>2</span> Sagittarius</p>
-        <a href="export/zodiac-part-3/02-sagittarius.png?v=7f30b9ca" download="zodiac-part-3-02-sagittarius.png">Download</a>
+        <a href="export/zodiac-part-3/02-sagittarius.png?v=a599f405" download="zodiac-part-3-02-sagittarius.png">Download</a>
       </li>
       <li>
         <button class="thumb" type="button" data-index="2" aria-label="Show slide 3">
-          <img src="export/zodiac-part-3/03-capricorn.png?v=7f30b9ca" width="1080" height="1920" alt="" loading="lazy">
+          <img src="export/zodiac-part-3/03-capricorn.png?v=a599f405" width="1080" height="1920" alt="" loading="lazy">
         </button>
         <p><span>3</span> Capricorn</p>
-        <a href="export/zodiac-part-3/03-capricorn.png?v=7f30b9ca" download="zodiac-part-3-03-capricorn.png">Download</a>
+        <a href="export/zodiac-part-3/03-capricorn.png?v=a599f405" download="zodiac-part-3-03-capricorn.png">Download</a>
       </li>
       <li>
         <button class="thumb" type="button" data-index="3" aria-label="Show slide 4">
-          <img src="export/zodiac-part-3/04-aquarius.png?v=7f30b9ca" width="1080" height="1920" alt="" loading="lazy">
+          <img src="export/zodiac-part-3/04-aquarius.png?v=a599f405" width="1080" height="1920" alt="" loading="lazy">
         </button>
         <p><span>4</span> Aquarius</p>
-        <a href="export/zodiac-part-3/04-aquarius.png?v=7f30b9ca" download="zodiac-part-3-04-aquarius.png">Download</a>
+        <a href="export/zodiac-part-3/04-aquarius.png?v=a599f405" download="zodiac-part-3-04-aquarius.png">Download</a>
       </li>
       <li>
         <button class="thumb" type="button" data-index="4" aria-label="Show slide 5">
-          <img src="export/zodiac-part-3/05-pisces.png?v=7f30b9ca" width="1080" height="1920" alt="" loading="lazy">
+          <img src="export/zodiac-part-3/05-pisces.png?v=a599f405" width="1080" height="1920" alt="" loading="lazy">
         </button>
         <p><span>5</span> Pisces</p>
-        <a href="export/zodiac-part-3/05-pisces.png?v=7f30b9ca" download="zodiac-part-3-05-pisces.png">Download</a>
+        <a href="export/zodiac-part-3/05-pisces.png?v=a599f405" download="zodiac-part-3-05-pisces.png">Download</a>
       </li>
       <li>
         <button class="thumb" type="button" data-index="5" aria-label="Show slide 6">
-          <img src="export/zodiac-part-3/06-closing.png?v=7f30b9ca" width="1080" height="1920" alt="" loading="lazy">
+          <img src="export/zodiac-part-3/06-closing.png?v=a599f405" width="1080" height="1920" alt="" loading="lazy">
         </button>
         <p><span>6</span> Closing slide</p>
-        <a href="export/zodiac-part-3/06-closing.png?v=7f30b9ca" download="zodiac-part-3-06-closing.png">Download</a>
+        <a href="export/zodiac-part-3/06-closing.png?v=a599f405" download="zodiac-part-3-06-closing.png">Download</a>
       </li>
     </ol>
   </section>

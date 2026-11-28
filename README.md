@@ -2,7 +2,17 @@
 
 TikTok photo-slideshow series of "your Pokémon team based on …", released in parts. Slides are built as HTML and exported to 1080×1920 PNGs. Sprites and type data come from [PokéAPI](https://pokeapi.co).
 
-**Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Every series and part stays listed down the left side with what it covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it.
+**Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Every series is a dropdown down the left side, listing its parts and what each covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it.
+
+### Birth months (3 parts)
+
+"Your birth month's Pokémon team". Each part is a cover, four months and a closing slide, styled as a calendar: each month in its birthstone's color, with its birthstone, flower and season under a team picked for that month. The months are spread across the parts in a random order, so the cover asks "Is your month in this part?"
+
+| Part | Months |
+| --- | --- |
+| 1 | August, October, March, January |
+| 2 | May, December, February, June |
+| 3 | September, November, July, April |
 
 ### Zodiac signs (3 parts)
 
@@ -31,10 +41,11 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | --- | --- |
 | `scripts/parts/part-<n>.mjs` | One careers part: jobs, teams, colors, cover, closing text and its TikTok title and description |
 | `scripts/zodiac/part-<n>.mjs` | One zodiac part: signs, teams, traits, colors, cover and TikTok copy |
+| `scripts/months/part-<n>.mjs` | One birth-month part: months, teams, colors, cover and TikTok copy |
 | `scripts/slides-data.mjs` | Every series and its parts (which part the home page shows), plus shared icons |
-| `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`, `zodiac.mjs`, which also holds sign dates and constellations) |
-| `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css` for zodiac) |
-| `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers and `zodiac-part-<n>` for zodiac |
+| `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons) |
+| `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`) |
+| `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers, `zodiac-part-<n>` and `months-part-<n>` |
 | `sprites/*.png` | PokéAPI artwork, one per Pokémon (`porygon-z.png`, `sirfetchd.png`, …) |
 | `photos/part-<n>/*.jpg` | Three real-life photos per job from [Pexels](https://www.pexels.com) (free to use), shown under each team |
 | `<slug>.html`, `index.html`, `assets/` | The website: one page per part, with `index.html` showing the newest series' next part (generated), plus its CSS/JS |
