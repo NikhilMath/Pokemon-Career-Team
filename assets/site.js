@@ -8,7 +8,6 @@
   const count = document.getElementById('count');
   const label = document.getElementById('current-label');
   const downloadOne = document.getElementById('download-one');
-  const openOne = document.getElementById('open-one');
   const saveOne = document.getElementById('save-one');
   const saveAll = document.getElementById('save-all');
   const zipAll = document.getElementById('zip-all');
@@ -23,7 +22,6 @@
     label.textContent = text;
     downloadOne.href = png;
     downloadOne.setAttribute('download', fileName(png));
-    openOne.href = png.split('?')[0].replace('export/', 'slides/').replace(/\.png$/, '.html');
     prev.disabled = i === 0;
     next.disabled = i === frames.length - 1;
     dots.forEach((d, n) => d.setAttribute('aria-selected', String(n === i)));

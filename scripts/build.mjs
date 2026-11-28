@@ -144,7 +144,6 @@ ${SLIDES.map((s, i) => `      <button type="button" role="tab" style="--c:${s.co
       <div class="actions">
         <button class="btn" id="save-one" type="button" hidden>Save to Photos</button>
         <a class="btn" id="download-one" href="export/${SLIDES[0].file}.png?v=${V_SLIDES}" download="${SLIDES[0].file}.png">Download PNG</a>
-        <a class="btn ghost" id="open-one" href="slides/${SLIDES[0].file}.html" target="_blank" rel="noopener">Open HTML</a>
       </div>
     </div>
   </section>
