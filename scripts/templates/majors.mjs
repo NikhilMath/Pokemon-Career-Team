@@ -43,7 +43,7 @@ export const coverSlide = (part) => slidePage(`${part.title} (cover)`, `<main cl
     <span class="tape left" aria-hidden="true"></span><span class="tape right" aria-hidden="true"></span>
     <img class="hero" src="../../sprites/cover-${spriteSlug(part.cover.pokemon)}.png" alt="${esc(part.cover.pokemon)}">
   </div>
-  <p class="ask">Is your major in this one?</p>
+  <p class="ask">${esc(part.cover.ask)}</p>
   ${follow(part.n)}
 </main>`, MARKER);
 

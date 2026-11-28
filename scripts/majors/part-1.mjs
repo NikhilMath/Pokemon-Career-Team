@@ -12,7 +12,7 @@ export default {
     title: "Your college major's Pokémon team, Part 1",
     description: `Starting with the most common majors. Is yours in Part 1? Swipe to find out.
 
-Did your major get the right team? Tell me in the comments. Not in this one? Comment your major and like the ones you want to see next. Follow so you don't miss Part 2.`,
+Drop your college degree in the comments and I'll make a video of what your team would be. Follow so you don't miss Part 2.`,
   },
 
   // Oranguru, the sage Pokémon, as the professor.
@@ -21,6 +21,7 @@ Did your major get the right team? Tell me in the comments. Not in this one? Com
     pokemon: 'Oranguru',
     bg: '#1D4ED8',
     lines: ['Your', 'college major’s', 'Pokémon team'],
+    ask: 'Drop your college degree below and I’ll make a video of what your team would be',
   },
 
   majors: [
@@ -89,6 +90,6 @@ Did your major get the right team? Tell me in the comments. Not in this one? Com
   closing: {
     file: '06-closing',
     headline: 'Is your major next?',
-    sub: 'We’re going from the most common majors down. Comment yours and like the ones you want to see.',
+    sub: 'Drop your college degree in the comments and I’ll make a video of what your team would be.',
   },
 };
