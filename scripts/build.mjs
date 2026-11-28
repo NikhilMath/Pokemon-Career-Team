@@ -5,7 +5,7 @@ import { writeFile, mkdir, readdir, rm, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { SERIES_TITLE, TYPE_COLORS, ICONS, BACKDROPS, COVER, JOBS, CLOSING, spriteSlug } from './slides-data.mjs';
+import { SERIES_TITLE, TYPE_COLORS, ICONS, COVER, JOBS, CLOSING, spriteSlug } from './slides-data.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -55,14 +55,13 @@ const member = ([name, types]) => {
     .map((t) => `<span class="type" style="--type:${TYPE_COLORS[t]}">${esc(t)}</span>`)
     .join('');
   return `    <article class="mon">
-      <div class="art"><svg class="backdrop" viewBox="0 0 272 272" aria-hidden="true"><use href="#backdrop"/></svg><img src="../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
+      <div class="art"><img src="../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
       <h2 class="name">${esc(name)}</h2>
       <div class="types">${badges}</div>
     </article>`;
 };
 
 const jobSlide = (j) => slidePage(`Your Pokémon team if you’re a ${j.job}`, `<main class="slide job" style="--bg:${j.bg};--fg:${j.fg}">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="backdrop" viewBox="0 0 272 272">${BACKDROPS[j.backdrop]}</symbol></svg>
   <header>
     <div class="label-row">
       <p class="label">Your Pokémon team if you’re a…</p>
@@ -71,7 +70,7 @@ const jobSlide = (j) => slidePage(`Your Pokémon team if you’re a ${j.job}`, `
     <h1 class="title">${esc(j.job)}</h1>
     <p class="subtitle">${esc(j.subtitle)}</p>
   </header>
-  <section class="team bd-${j.backdrop}">
+  <section class="team">
 ${j.team.map(member).join('\n')}
   </section>
   <footer class="cta">Which team is yours? Drop your job in the comments.</footer>

@@ -35,62 +35,12 @@ export const COVER = {
   lines: ['Your', 'Pokémon', 'team', 'based on', 'your job'],
 };
 
-// Job-themed object drawn behind each Pokémon, on a 272x272 grid. The
-// Pokémon art is drawn at the same 272px box, so it spills over the object.
-export const BACKDROPS = {
-  // IT: a monitor with a light screen and a stand
-  monitor: `
-    <rect x="22" y="38" width="228" height="160" rx="16" fill="#fff"/>
-    <rect x="35" y="51" width="202" height="134" rx="6" fill="#DBEAFE"/>
-    <rect x="48" y="64" width="54" height="8" rx="4" fill="#93C5FD"/>
-    <rect x="48" y="80" width="84" height="8" rx="4" fill="#93C5FD"/>
-    <rect x="48" y="96" width="38" height="8" rx="4" fill="#93C5FD"/>
-    <rect x="120" y="196" width="32" height="28" fill="#fff"/>
-    <rect x="82" y="220" width="108" height="16" rx="8" fill="#fff"/>`,
-  // Nurse: stethoscope (dark tubing, silver earpieces and chest piece)
-  // looped around the Pokémon, with the chest piece in the lower right
-  stethoscope: `
-    <g fill="none" stroke="#1E293B" stroke-width="15" stroke-linecap="round">
-      <path d="M92 24C26 74 38 194 136 202"/>
-      <path d="M180 24C246 74 234 194 136 202"/>
-      <path d="M136 202C136 252 182 264 200 244"/>
-    </g>
-    <circle cx="92" cy="20" r="13" fill="#E2E8F0" stroke="#1E293B" stroke-width="4"/>
-    <circle cx="180" cy="20" r="13" fill="#E2E8F0" stroke="#1E293B" stroke-width="4"/>
-    <circle cx="218" cy="222" r="42" fill="#E2E8F0" stroke="#1E293B" stroke-width="5"/>
-    <circle cx="218" cy="222" r="28" fill="#fff" stroke="#94A3B8" stroke-width="5"/>
-    <circle cx="218" cy="222" r="8" fill="#94A3B8"/>`,
-  // Teacher: chalkboard with a wood frame, chalk tray and a little chalk
-  chalkboard: `
-    <rect x="12" y="44" width="248" height="176" rx="10" fill="#78350F"/>
-    <rect x="25" y="57" width="222" height="150" rx="4" fill="#14532D"/>
-    <text x="40" y="88" font-family="Rubik, sans-serif" font-weight="700" font-size="22" fill="#fff" fill-opacity=".8">ABC</text>
-    <text x="232" y="88" text-anchor="end" font-family="Rubik, sans-serif" font-weight="700" font-size="22" fill="#fff" fill-opacity=".8">2+2</text>
-    <rect x="16" y="220" width="240" height="12" rx="4" fill="#92400E"/>
-    <rect x="44" y="213" width="26" height="8" rx="4" fill="#fff"/>`,
-  // Chef: frying pan with a handle off to the lower right
-  pan: `
-    <path d="M200 200L254 254" stroke="#1F2937" stroke-width="24" stroke-linecap="round"/>
-    <circle cx="126" cy="126" r="106" fill="#1F2937"/>
-    <circle cx="126" cy="126" r="90" fill="#374151"/>
-    <path d="M62 92A72 72 0 0 1 104 50" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="10" stroke-linecap="round"/>`,
-  // Construction: orange work-zone diamond sign
-  workSign: `
-    <path d="M136 10L262 136L136 262L10 136Z" fill="#F97316" stroke="#1C1917" stroke-width="10" stroke-linejoin="round"/>
-    <path d="M136 34L238 136L136 238L34 136Z" fill="none" stroke="#1C1917" stroke-width="4" stroke-linejoin="round"/>`,
-  // Office: sticky note with a folded corner and a strip of tape
-  stickyNote: `
-    <path d="M34 34H238V206L208 236H34Z" fill="#FDE047"/>
-    <path d="M238 206H208V236Z" fill="#CA8A04"/>
-    <rect x="104" y="20" width="64" height="26" rx="2" fill="#fff" fill-opacity=".6" transform="rotate(-4 136 33)"/>`,
-};
-
 export const JOBS = [
   {
     file: '02-it-worker',
     job: 'Information Technology Worker',
     subtitle: 'Help desk, sysadmins & whoever fixes the Wi-Fi',
-    bg: '#2563EB', fg: '#FFFFFF', icon: 'laptop', backdrop: 'monitor',
+    bg: '#2563EB', fg: '#FFFFFF', icon: 'laptop',
     team: [
       ['Porygon-Z', ['Normal']],
       ['Rotom', ['Electric', 'Ghost']],
@@ -104,7 +54,7 @@ export const JOBS = [
     file: '03-nurse',
     job: 'Nurse',
     subtitle: 'Twelve-hour shifts, zero complaints (out loud)',
-    bg: '#DB2777', fg: '#FFFFFF', icon: 'medical', backdrop: 'stethoscope',
+    bg: '#DB2777', fg: '#FFFFFF', icon: 'medical',
     team: [
       ['Blissey', ['Normal']],
       ['Audino', ['Normal']],
@@ -118,7 +68,7 @@ export const JOBS = [
     file: '04-teacher',
     job: 'Teacher',
     subtitle: 'Shaping young minds on a coffee budget',
-    bg: '#C2410C', fg: '#FFFFFF', icon: 'book', backdrop: 'chalkboard',
+    bg: '#C2410C', fg: '#FFFFFF', icon: 'book',
     team: [
       ['Alakazam', ['Psychic']],
       ['Exploud', ['Normal']],
@@ -132,7 +82,7 @@ export const JOBS = [
     file: '05-chef',
     job: 'Chef',
     subtitle: 'Yes, chef. Behind. Hot pan.',
-    bg: '#DC2626', fg: '#FFFFFF', icon: 'chefHat', backdrop: 'pan',
+    bg: '#DC2626', fg: '#FFFFFF', icon: 'chefHat',
     team: [
       ['Magmortar', ['Fire']],
       ["Sirfetch'd", ['Fighting']],
@@ -146,7 +96,7 @@ export const JOBS = [
     file: '06-construction-worker',
     job: 'Construction Worker',
     subtitle: 'Hard hats on, coffee in hand, 6 a.m. start',
-    bg: '#FACC15', fg: '#1C1917', icon: 'hardHat', backdrop: 'workSign',
+    bg: '#FACC15', fg: '#1C1917', icon: 'hardHat',
     team: [
       ['Conkeldurr', ['Fighting']],
       ['Excadrill', ['Ground', 'Steel']],
@@ -160,7 +110,7 @@ export const JOBS = [
     file: '07-office-worker',
     job: 'Office Worker',
     subtitle: 'Per my last email…',
-    bg: '#7C3AED', fg: '#FFFFFF', icon: 'briefcase', backdrop: 'stickyNote',
+    bg: '#7C3AED', fg: '#FFFFFF', icon: 'briefcase',
     team: [
       ['Slowking', ['Water', 'Psychic']],
       ['Gholdengo', ['Steel', 'Ghost']],
