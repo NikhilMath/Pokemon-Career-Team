@@ -27,6 +27,8 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //   prefix    file and URL prefix: careers keep the plain part-<n> they
 //             launched with
 //   total     how many parts the series has, if it's a fixed run
+//   special   every team needs a legendary or mythical (checked by
+//             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
   {
     id: 'majors',
@@ -36,6 +38,7 @@ const SERIES_LIST = [
     css: 'majors.css',
     src: 'scripts/majors',
     prefix: 'majors-part-',
+    special: true,
     parts: [majors1],
     upcoming: 'Next up: the next most common majors.',
   },
@@ -47,6 +50,7 @@ const SERIES_LIST = [
     css: 'months.css',
     src: 'scripts/months',
     prefix: 'months-part-',
+    special: true,
     total: 3,
     parts: [months1, months2, months3],
   },

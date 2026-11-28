@@ -4,7 +4,7 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 **Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Every series is a dropdown down the left side, listing its parts and what each covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it.
 
-**Rule for every series:** a part's cover, closing slide and TikTok caption never say which months, signs or majors are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style.
+**Rule for every series:** a part's cover, closing slide and TikTok caption never say which months, signs or majors are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
 
 ### College majors
 

@@ -154,6 +154,23 @@ for (const pokemon of new Set(PARTS.map((p) => p.cover.pokemon))) {
   }
 }
 
+// Series marked `special` need at least one legendary or mythical per team.
+const species = new Map();
+const isSpecial = async (name) => {
+  const slug = spriteSlug(name);
+  if (!species.has(slug)) {
+    species.set(slug, getJson(`${API}/pokemon-species/${slug}`).catch(() => lookup(slug).then((p) => getJson(p.species.url))));
+  }
+  const s = await species.get(slug);
+  return s.is_legendary || s.is_mythical;
+};
+for (const part of PARTS.filter((p) => p.series.special && !p.frozen)) {
+  for (const item of part.items) {
+    const flags = await Promise.all(item.team.map(([n]) => isSpecial(n)));
+    if (!flags.some(Boolean)) problems.push(`${part.series.name} Part ${part.n}, ${item.label}: no legendary or mythical on the team`);
+  }
+}
+
 if (problems.length) {
   console.warn(`\n${problems.length} issue(s):\n  ${problems.join('\n  ')}`);
   process.exitCode = 1;

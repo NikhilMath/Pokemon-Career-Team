@@ -12,7 +12,7 @@ export default {
     title: "Your college major's Pokémon team, Part 1",
     description: `Starting with the most common majors. Is yours in Part 1? Swipe to find out.
 
-Drop your college degree in the comments and I'll make a video of what your team would be. Follow so you don't miss Part 2.`,
+Drop your major in the comments and follow. Your team could be the next video.`,
   },
 
   // Oranguru, the sage Pokémon, as the professor.
@@ -21,7 +21,7 @@ Drop your college degree in the comments and I'll make a video of what your team
     pokemon: 'Oranguru',
     bg: '#1D4ED8',
     lines: ['Your', 'college major’s', 'Pokémon team'],
-    ask: 'Drop your college degree below and I’ll make a video of what your team would be',
+    ask: 'Drop your major in the comments and follow. Your team could be the next video',
   },
 
   majors: [
@@ -34,7 +34,7 @@ Drop your college degree in the comments and I'll make a video of what your team
       team: [
         ['Empoleon', ['Water', 'Steel']],
         ['Persian', ['Normal']],
-        ['Meowth', ['Normal']],
+        ['Arceus', ['Normal']],
         ['Bisharp', ['Dark', 'Steel']],
         ['Cofagrigus', ['Ghost']],
         ['Mr. Rime', ['Ice', 'Psychic']],
@@ -51,7 +51,7 @@ Drop your college degree in the comments and I'll make a video of what your team
         ['Medicham', ['Fighting', 'Psychic']],
         ['Drowzee', ['Psychic']],
         ['Hatenna', ['Psychic']],
-        ['Clefairy', ['Fairy']],
+        ['Suicune', ['Water']],
         ['Cottonee', ['Grass', 'Fairy']],
       ],
     },
@@ -90,6 +90,6 @@ Drop your college degree in the comments and I'll make a video of what your team
   closing: {
     file: '06-closing',
     headline: 'Is your major next?',
-    sub: 'Drop your college degree in the comments and I’ll make a video of what your team would be.',
+    sub: 'Drop your major in the comments and follow. Your team could be the next video.',
   },
 };
