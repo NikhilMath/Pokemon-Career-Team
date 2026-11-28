@@ -51,12 +51,12 @@ const bars = (items) =>
 
 // Every series and part stays listed down the left side, with what each
 // part covered, so it's easy to see what's been done before planning more.
-// Each series is a dropdown; the one you're looking at starts open.
+// Each series is a dropdown, and they all start closed.
 // A fixed run (like the 3-part zodiac series) reads in order; an open-ended
 // series shows its newest part first.
 const sidebar = (current) => `<aside class="sidebar" aria-label="Series and parts">
   <a class="brand" href="index.html">${esc(SITE_TITLE)}</a>
-${SERIES.map((s) => `  <details class="series"${s === current.series ? ' open' : ''}>
+${SERIES.map((s) => `  <details class="series">
     <summary class="side-label"><span>${esc(s.name)}</span> <span class="count">${s.parts.length} part${s.parts.length === 1 ? '' : 's'}</span></summary>
     <ol class="parts">
 ${(s.total ? s.parts : [...s.parts].reverse()).map((p) => `      <li class="part"${p === current ? ' aria-current="page"' : ''}>
