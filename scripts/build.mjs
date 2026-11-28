@@ -1,13 +1,14 @@
-// Writes slides/*.html (one file per slide) and the website's index.html
-// from slides-data.mjs.
+// Writes slides/part-<n>/*.html (one file per slide) for every part, plus the
+// website: part-<n>.html for each part and index.html (the newest part).
 
 import { writeFile, mkdir, readdir, rm, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { SERIES_TITLE, TYPE_COLORS, ICONS, COVER, JOBS, CLOSING, spriteSlug } from './slides-data.mjs';
+import { SERIES_TITLE, PARTS, TYPE_COLORS, ICONS, spriteSlug } from './slides-data.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const SLIDES_DIR = join(ROOT, 'slides');
 
 // Cache-busting: GitHub Pages lets browsers keep files for 10 minutes, so
 // every asset URL on the site carries a hash of whatever it's made from.
@@ -19,8 +20,10 @@ async function hashOf(paths) {
 }
 const spriteFiles = (await readdir(join(ROOT, 'sprites')).catch(() => []))
   .filter((f) => f.endsWith('.png')).sort().map((f) => `sprites/${f}`);
-// The PNGs are rendered from the slide data, template, styles and sprites.
-const V_SLIDES = await hashOf(['scripts/slides-data.mjs', 'scripts/build.mjs', 'slides/slides.css', ...spriteFiles]);
+// A part's PNGs are rendered from its data, the template, styles and sprites.
+const versionOf = (part) => hashOf([
+  `scripts/parts/${part.slug}.mjs`, 'scripts/slides-data.mjs', 'scripts/build.mjs', 'slides/slides.css', ...spriteFiles,
+]);
 const V_CSS = await hashOf(['assets/site.css']);
 const V_JS = await hashOf(['assets/site.js']);
 
@@ -32,6 +35,8 @@ const FONT_LINKS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">`;
 
+// ---------- Slides (slides/part-<n>/*.html) ----------
+
 const slidePage = (title, body) => `<!doctype html>
 <html lang="en">
 <head>
@@ -39,7 +44,7 @@ const slidePage = (title, body) => `<!doctype html>
 <meta name="viewport" content="width=1080">
 <title>${esc(title)}</title>
 ${FONT_LINKS}
-<link rel="stylesheet" href="slides.css">
+<link rel="stylesheet" href="../slides.css">
 </head>
 <body>
 ${body}
@@ -55,7 +60,7 @@ const member = ([name, types]) => {
     .map((t) => `<span class="type" style="--type:${TYPE_COLORS[t]}">${esc(t)}</span>`)
     .join('');
   return `    <article class="mon">
-      <div class="art"><img src="../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
+      <div class="art"><img src="../../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
       <h2 class="name">${esc(name)}</h2>
       <div class="types">${badges}</div>
     </article>`;
@@ -81,45 +86,81 @@ const POKEBALL = `<svg class="pokeball bleed" viewBox="0 0 100 100" fill="none" 
     <circle cx="50" cy="50" r="45"/><path d="M5 50h31M64 50h31"/><circle cx="50" cy="50" r="13"/>
   </svg>`;
 
-const coverSlide = () => slidePage(`${SERIES_TITLE} (cover)`, `<main class="slide cover" style="--bg:${COVER.bg};--fg:#FFFFFF">
+const coverSlide = ({ title, cover }) => slidePage(`${title} (cover)`, `<main class="slide cover" style="--bg:${cover.bg};--fg:#FFFFFF">
   ${POKEBALL}
-  <h1>${COVER.lines.map(esc).join('<br>')}</h1>
-  <img class="hero" src="../sprites/cover-${spriteSlug(COVER.pokemon)}.png" alt="${esc(COVER.pokemon)}">
+  <h1>${cover.lines.map(esc).join('<br>')}</h1>
+  <img class="hero" src="../../sprites/cover-${spriteSlug(cover.pokemon)}.png" alt="${esc(cover.pokemon)}">
 </main>`);
 
-const closingSlide = () => slidePage(CLOSING.headline, `<main class="slide closing" style="--bg:${CLOSING.bg};--fg:#FFFFFF">
-  <div class="bars" aria-hidden="true">${JOBS.map((j) => `<span style="--c:${j.bg}"></span>`).join('')}</div>
-  <h1>${esc(CLOSING.headline)}</h1>
-  <p>${esc(CLOSING.sub)}</p>
+const closingSlide = ({ jobs, closing }) => slidePage(closing.headline, `<main class="slide closing" style="--bg:${closing.bg};--fg:#FFFFFF">
+  <div class="bars" aria-hidden="true">${jobs.map((j) => `<span style="--c:${j.bg}"></span>`).join('')}</div>
+  <h1>${esc(closing.headline)}</h1>
+  <p>${esc(closing.sub)}</p>
 </main>`);
+
+const slidesOf = (part) => [
+  { file: part.cover.file, label: 'Cover', color: part.cover.bg },
+  ...part.jobs.map((j) => ({ file: j.file, label: j.job, color: j.bg })),
+  { file: part.closing.file, label: 'Closing slide', color: '#FFFFFF' },
+];
 
 // ---------- Website ----------
 
-const SLIDES = [
-  { file: COVER.file, label: 'Cover', color: COVER.bg },
-  ...JOBS.map((j) => ({ file: j.file, label: j.job, color: j.bg })),
-  { file: CLOSING.file, label: 'Closing slide', color: '#FFFFFF' },
-];
+const bars = (jobs) =>
+  `<span class="bars" aria-hidden="true">${jobs.map((j) => `<span style="--c:${j.bg}"></span>`).join('')}</span>`;
 
-const indexPage = () => `<!doctype html>
+// Every part stays listed down the left side, with the jobs it covered, so
+// it's easy to see what's been done before planning the next one.
+const sidebar = (current) => {
+  const next = PARTS.length + 1;
+  return `<aside class="sidebar" aria-label="Parts">
+  <a class="brand" href="index.html">${esc(SERIES_TITLE)}</a>
+  <p class="side-label">Parts</p>
+  <ol class="parts">
+${[...PARTS].reverse().map((p) => `    <li class="part"${p === current ? ' aria-current="page"' : ''}>
+      ${bars(p.jobs)}
+      <a href="${p.slug}.html"><span class="part-n">Part ${p.n}</span> <span class="part-title">${esc(p.title)}</span></a>
+      <ul class="jobs" aria-label="Jobs in Part ${p.n}">
+${p.jobs.map((j) => `        <li style="--c:${j.bg}">${esc(j.short ?? j.job)}</li>`).join('\n')}
+      </ul>
+    </li>`).join('\n')}
+    <li class="part upcoming">
+      <span class="part-n">Part ${next}</span>
+      <p>Next up: the most-liked careers from the comments.</p>
+    </li>
+  </ol>
+</aside>`;
+};
+
+const partPage = (part, v, { isIndex }) => {
+  const slides = slidesOf(part);
+  const png = (s) => `export/${part.slug}/${s.file}.png?v=${v}`;
+  const name = (s) => `${part.slug}-${s.file}.png`;
+  const zip = `pokemon-team-${part.slug}.zip`;
+  return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(SERIES_TITLE)}</title>
-<meta name="description" content="${SLIDES.length} TikTok slideshow slides. Download every slide at 1080×1920.">
-<meta name="theme-color" content="#0F172A">
+<title>Part ${part.n} · ${esc(part.title)}</title>
+<meta name="description" content="Part ${part.n} of ${esc(SERIES_TITLE)}: ${slides.length} TikTok slideshow slides at 1080×1920.">
+<meta name="theme-color" content="#0F172A">${isIndex ? `\n<link rel="canonical" href="${part.slug}.html">` : ''}
 ${FONT_LINKS}
 <link rel="stylesheet" href="assets/site.css?v=${V_CSS}">
 </head>
 <body>
+<div class="layout">
+${sidebar(part)}
+
+<div class="content">
 <header class="intro">
-  <div class="bars" aria-hidden="true">${JOBS.map((j) => `<span style="--c:${j.bg}"></span>`).join('')}</div>
-  <h1>${esc(SERIES_TITLE)}</h1>
-  <p>${SLIDES.length} slides for a TikTok photo slideshow, each one at TikTok’s full 1080×1920 size.</p>
+  ${bars(part.jobs)}
+  <p class="eyebrow">Part ${part.n}</p>
+  <h1>${esc(part.title)}</h1>
+  <p>${slides.length} slides for a TikTok photo slideshow, each one at TikTok’s full 1080×1920 size.</p>
   <div class="actions">
     <button class="btn primary" id="save-all" type="button" hidden>Save all to Photos</button>
-    <a class="btn primary" id="zip-all" href="export/pokemon-team-slides.zip?v=${V_SLIDES}" download="pokemon-team-slides.zip">Download all ${SLIDES.length} (.zip)</a>
+    <a class="btn primary" id="zip-all" href="export/${part.slug}/${zip}?v=${v}" download="${zip}">Download all ${slides.length} (.zip)</a>
   </div>
 </header>
 
@@ -128,34 +169,46 @@ ${FONT_LINKS}
     <button class="nav prev" type="button" aria-label="Previous slide">&larr;</button>
     <div class="phone">
       <div class="track" id="track" tabindex="0">
-${SLIDES.map((s, i) => `        <figure class="frame" data-label="${esc(s.label)}" data-png="export/${s.file}.png?v=${V_SLIDES}">
-          <img src="export/${s.file}.png?v=${V_SLIDES}" width="1080" height="1920" alt="Slide ${i + 1}: ${esc(s.label)}"${i ? ' loading="lazy"' : ''}>
+${slides.map((s, i) => `        <figure class="frame" data-label="${esc(s.label)}" data-png="${png(s)}" data-name="${name(s)}">
+          <img src="${png(s)}" width="1080" height="1920" alt="Slide ${i + 1}: ${esc(s.label)}"${i ? ' loading="lazy"' : ''}>
         </figure>`).join('\n')}
       </div>
     </div>
     <button class="nav next" type="button" aria-label="Next slide">&rarr;</button>
     <div class="dots" role="tablist" aria-label="Choose a slide">
-${SLIDES.map((s, i) => `      <button type="button" role="tab" style="--c:${s.color}" aria-label="Slide ${i + 1}: ${esc(s.label)}"></button>`).join('\n')}
+${slides.map((s, i) => `      <button type="button" role="tab" style="--c:${s.color}" aria-label="Slide ${i + 1}: ${esc(s.label)}"></button>`).join('\n')}
     </div>
     <div class="current">
-      <p class="count"><span id="count">1</span> / ${SLIDES.length}</p>
-      <h2 id="current-label">${esc(SLIDES[0].label)}</h2>
+      <p class="count"><span id="count">1</span> / ${slides.length}</p>
+      <h2 id="current-label">${esc(slides[0].label)}</h2>
       <div class="actions">
         <button class="btn" id="save-one" type="button" hidden>Save to Photos</button>
-        <a class="btn" id="download-one" href="export/${SLIDES[0].file}.png?v=${V_SLIDES}" download="${SLIDES[0].file}.png">Download PNG</a>
+        <a class="btn" id="download-one" href="${png(slides[0])}" download="${name(slides[0])}">Download PNG</a>
       </div>
     </div>
   </section>
-
+${part.tiktok ? `
+  <section class="post" aria-labelledby="post-heading">
+    <h2 id="post-heading">TikTok post</h2>
+    <div class="field">
+      <div class="field-head"><h3>Title</h3><button class="copy" type="button" data-copy="post-title">Copy</button></div>
+      <p id="post-title">${esc(part.tiktok.title)}</p>
+    </div>
+    <div class="field">
+      <div class="field-head"><h3>Description</h3><button class="copy" type="button" data-copy="post-description">Copy</button></div>
+      <p id="post-description" class="description">${esc(part.tiktok.description)}</p>
+    </div>
+  </section>
+` : ''}
   <section class="all" aria-labelledby="all-heading">
     <h2 id="all-heading">All slides</h2>
     <ol class="grid">
-${SLIDES.map((s, i) => `      <li>
+${slides.map((s, i) => `      <li>
         <button class="thumb" type="button" data-index="${i}" aria-label="Show slide ${i + 1}">
-          <img src="export/${s.file}.png?v=${V_SLIDES}" width="1080" height="1920" alt="" loading="lazy">
+          <img src="${png(s)}" width="1080" height="1920" alt="" loading="lazy">
         </button>
         <p><span>${i + 1}</span> ${esc(s.label)}</p>
-        <a href="export/${s.file}.png?v=${V_SLIDES}" download="${s.file}.png">Download</a>
+        <a href="${png(s)}" download="${name(s)}">Download</a>
       </li>`).join('\n')}
     </ol>
   </section>
@@ -164,21 +217,42 @@ ${SLIDES.map((s, i) => `      <li>
 <footer class="credits">
   <p>Sprites and type data from <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>. Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak. Fan-made, not affiliated.</p>
 </footer>
+</div>
+</div>
 
 <script src="assets/site.js?v=${V_JS}"></script>
 </body>
 </html>
 `;
+};
 
-await mkdir(join(ROOT, 'slides'), { recursive: true });
-// Drop slide files left over from an earlier numbering.
-const keep = new Set(SLIDES.map((s) => `${s.file}.html`));
-for (const f of await readdir(join(ROOT, 'slides'))) {
-  if (f.endsWith('.html') && !keep.has(f)) await rm(join(ROOT, 'slides', f));
+// ---------- Write everything ----------
+
+await mkdir(SLIDES_DIR, { recursive: true });
+const partSlugs = new Set(PARTS.map((p) => p.slug));
+
+// Drop slide files and pages left over from an earlier layout or numbering.
+for (const entry of await readdir(SLIDES_DIR, { withFileTypes: true })) {
+  if (entry.isFile() && entry.name.endsWith('.html')) await rm(join(SLIDES_DIR, entry.name));
+  if (entry.isDirectory() && !partSlugs.has(entry.name)) await rm(join(SLIDES_DIR, entry.name), { recursive: true });
 }
-await writeFile(join(ROOT, 'slides', `${COVER.file}.html`), coverSlide());
-for (const j of JOBS) await writeFile(join(ROOT, 'slides', `${j.file}.html`), jobSlide(j));
-await writeFile(join(ROOT, 'slides', `${CLOSING.file}.html`), closingSlide());
-await writeFile(join(ROOT, 'index.html'), indexPage());
+for (const f of await readdir(ROOT)) {
+  if (/^part-\d+\.html$/.test(f) && !partSlugs.has(f.replace(/\.html$/, ''))) await rm(join(ROOT, f));
+}
 
-console.log(`Wrote ${SLIDES.length} slides to slides/ and index.html`);
+for (const part of PARTS) {
+  const dir = join(SLIDES_DIR, part.slug);
+  await mkdir(dir, { recursive: true });
+  const keep = new Set(slidesOf(part).map((s) => `${s.file}.html`));
+  for (const f of await readdir(dir)) if (!keep.has(f)) await rm(join(dir, f));
+
+  await writeFile(join(dir, `${part.cover.file}.html`), coverSlide(part));
+  for (const j of part.jobs) await writeFile(join(dir, `${j.file}.html`), jobSlide(j));
+  await writeFile(join(dir, `${part.closing.file}.html`), closingSlide(part));
+
+  const v = await versionOf(part);
+  await writeFile(join(ROOT, `${part.slug}.html`), partPage(part, v, { isIndex: false }));
+  if (part === PARTS.at(-1)) await writeFile(join(ROOT, 'index.html'), partPage(part, v, { isIndex: true }));
+  console.log(`Part ${part.n}: wrote ${slidesOf(part).length} slides to slides/${part.slug}/ and ${part.slug}.html`);
+}
+console.log(`index.html shows Part ${PARTS.at(-1).n}`);

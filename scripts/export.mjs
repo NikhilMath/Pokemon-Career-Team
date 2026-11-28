@@ -1,5 +1,6 @@
-// Renders every slides/*.html to a 1080x1920 PNG in export/ with Playwright,
-// checks each slide's layout, and bundles the PNGs into one .zip for the site.
+// Renders every slides/part-<n>/*.html to a 1080x1920 PNG in export/part-<n>/
+// with Playwright, checks each slide's layout, and bundles each part's PNGs
+// into one .zip for the site.
 
 import { chromium } from 'playwright';
 import { readdir, mkdir, rm } from 'node:fs/promises';
@@ -10,7 +11,6 @@ import { join } from 'node:path';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SLIDES = join(ROOT, 'slides');
 const EXPORT = join(ROOT, 'export');
-const ZIP = join(EXPORT, 'pokemon-team-slides.zip');
 const W = 1080, H = 1920;
 // TikTok draws its own UI over these edges of a 1080x1920 photo post:
 //   top 160    "Following | For You" tabs
@@ -21,77 +21,94 @@ const W = 1080, H = 1920;
 // stay inside the box that's left over.
 const SAFE = { top: 160, right: W - 180, bottom: H - 400, left: 72 };
 
-const files = (await readdir(SLIDES)).filter((f) => f.endsWith('.html')).sort();
+const parts = (await readdir(SLIDES, { withFileTypes: true }))
+  .filter((e) => e.isDirectory() && /^part-\d+$/.test(e.name))
+  .map((e) => e.name)
+  .sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)));
+
+// Clear anything from an earlier layout or numbering so the site and the
+// .zips only hold current slides.
 await mkdir(EXPORT, { recursive: true });
-// Clear PNGs from an earlier numbering so the site and .zip only hold current slides.
-for (const f of await readdir(EXPORT)) {
-  if (f.endsWith('.png') && !files.includes(f.replace(/\.png$/, '.html'))) await rm(join(EXPORT, f));
+for (const e of await readdir(EXPORT, { withFileTypes: true })) {
+  if (!e.isDirectory() || !parts.includes(e.name)) await rm(join(EXPORT, e.name), { recursive: true });
+}
+
+// Runs in the page: returns layout problems and the area the content uses.
+function checkLayout(SAFE) {
+  const issues = [];
+  const lines = (el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+  if (!document.fonts.check('900 88px Rubik')) issues.push('Rubik did not load (using fallback font)');
+
+  const title = document.querySelector('.title');
+  if (title && lines(title) > 2) issues.push(`title wraps to ${lines(title)} lines`);
+
+  document.querySelectorAll('.mon .name').forEach((n) => {
+    if (lines(n) > 1) issues.push(`name wraps: "${n.textContent}"`);
+  });
+
+  // Everything visible must sit inside TikTok's safe box.
+  const box = { top: Infinity, right: -Infinity, bottom: -Infinity, left: Infinity };
+  for (const el of document.querySelectorAll('.slide *:not(.bleed, .bleed *, br)')) {
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) continue;
+    box.top = Math.min(box.top, r.top); box.left = Math.min(box.left, r.left);
+    box.bottom = Math.max(box.bottom, r.bottom); box.right = Math.max(box.right, r.right);
+    const out = [];
+    if (r.top < SAFE.top - 0.5) out.push(`top ${Math.round(r.top)} < ${SAFE.top}`);
+    if (r.left < SAFE.left - 0.5) out.push(`left ${Math.round(r.left)} < ${SAFE.left}`);
+    if (r.right > SAFE.right + 0.5) out.push(`right ${Math.round(r.right)} > ${SAFE.right}`);
+    if (r.bottom > SAFE.bottom + 0.5) out.push(`bottom ${Math.round(r.bottom)} > ${SAFE.bottom}`);
+    if (out.length) issues.push(`<${el.tagName.toLowerCase()} class="${el.getAttribute('class') ?? ''}"> enters a TikTok UI zone (${out.join(', ')})`);
+  }
+
+  const missing = document.querySelectorAll('.art.missing').length;
+  const used = `x ${Math.round(box.left)}–${Math.round(box.right)}, y ${Math.round(box.top)}–${Math.round(box.bottom)}`;
+  return { issues: [...new Set(issues)], used, missing };
 }
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-
-const pngs = [];
 let warnings = 0;
-for (const file of files) {
-  await page.goto(pathToFileURL(join(SLIDES, file)).href, { waitUntil: 'networkidle' });
-  await page.evaluate(() => document.fonts.ready);
 
-  const report = await page.evaluate((SAFE) => {
-    const issues = [];
-    const lines = (el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
-    if (!document.fonts.check('900 88px Rubik')) issues.push('Rubik did not load (using fallback font)');
+for (const part of parts) {
+  const files = (await readdir(join(SLIDES, part))).filter((f) => f.endsWith('.html')).sort();
+  const outDir = join(EXPORT, part);
+  await mkdir(outDir, { recursive: true });
+  // Also removes the old .zip, which is rebuilt below.
+  for (const f of await readdir(outDir)) {
+    if (!files.includes(f.replace(/\.png$/, '.html'))) await rm(join(outDir, f));
+  }
 
-    const title = document.querySelector('.title');
-    if (title && lines(title) > 2) issues.push(`title wraps to ${lines(title)} lines`);
+  const pngs = [];
+  for (const file of files) {
+    await page.goto(pathToFileURL(join(SLIDES, part, file)).href, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    const report = await page.evaluate(checkLayout, SAFE);
 
-    document.querySelectorAll('.mon .name').forEach((n) => {
-      if (lines(n) > 1) issues.push(`name wraps: "${n.textContent}"`);
-    });
+    const png = file.replace(/\.html$/, '.png');
+    await page.screenshot({ path: join(outDir, png), clip: { x: 0, y: 0, width: W, height: H } });
+    pngs.push(join(outDir, png));
 
-    // Everything visible must sit inside TikTok's safe box.
-    const box = { top: Infinity, right: -Infinity, bottom: -Infinity, left: Infinity };
-    for (const el of document.querySelectorAll('.slide *:not(.bleed, .bleed *, br)')) {
-      const r = el.getBoundingClientRect();
-      if (!r.width && !r.height) continue;
-      box.top = Math.min(box.top, r.top); box.left = Math.min(box.left, r.left);
-      box.bottom = Math.max(box.bottom, r.bottom); box.right = Math.max(box.right, r.right);
-      const out = [];
-      if (r.top < SAFE.top - 0.5) out.push(`top ${Math.round(r.top)} < ${SAFE.top}`);
-      if (r.left < SAFE.left - 0.5) out.push(`left ${Math.round(r.left)} < ${SAFE.left}`);
-      if (r.right > SAFE.right + 0.5) out.push(`right ${Math.round(r.right)} > ${SAFE.right}`);
-      if (r.bottom > SAFE.bottom + 0.5) out.push(`bottom ${Math.round(r.bottom)} > ${SAFE.bottom}`);
-      if (out.length) issues.push(`<${el.tagName.toLowerCase()} class="${el.getAttribute('class') ?? ''}"> enters a TikTok UI zone (${out.join(', ')})`);
+    const notes = [`content ${report.used}`];
+    if (report.missing) notes.push(`${report.missing} sprite placeholder(s)`);
+    console.log(`✓ export/${part}/${png}  (${notes.join(', ')})`);
+    for (const issue of report.issues) {
+      warnings++;
+      console.warn(`    ! ${issue}`);
     }
+  }
 
-    const missing = [...document.querySelectorAll('.sprite.missing')].length;
-    const used = `x ${Math.round(box.left)}–${Math.round(box.right)}, y ${Math.round(box.top)}–${Math.round(box.bottom)}`;
-    return { issues: [...new Set(issues)], used, missing };
-  }, SAFE);
-
-  const out = join(EXPORT, file.replace(/\.html$/, '.png'));
-  await page.screenshot({ path: out, clip: { x: 0, y: 0, width: W, height: H } });
-  pngs.push(out);
-
-  const notes = [`content ${report.used}`];
-  if (report.missing) notes.push(`${report.missing} sprite placeholder(s)`);
-  console.log(`✓ export/${file.replace(/\.html$/, '.png')}  (${notes.join(', ')})`);
-  for (const issue of report.issues) {
-    warnings++;
-    console.warn(`    ! ${issue}`);
+  const zip = `pokemon-team-${part}.zip`;
+  try {
+    execFileSync('zip', ['-j', '-q', join(outDir, zip), ...pngs]);
+    console.log(`✓ export/${part}/${zip}  (${pngs.length} slides)\n`);
+  } catch {
+    console.warn('! Could not build the .zip (is `zip` installed?). PNGs are still exported.\n');
   }
 }
 await browser.close();
 
-try {
-  await rm(ZIP, { force: true });
-  execFileSync('zip', ['-j', '-q', ZIP, ...pngs]);
-  console.log(`✓ export/pokemon-team-slides.zip  (${pngs.length} slides)`);
-} catch {
-  console.warn('! Could not build the .zip (is `zip` installed?). PNGs are still exported.');
-}
-
 if (warnings) {
-  console.warn(`\n${warnings} layout warning(s).`);
+  console.warn(`${warnings} layout warning(s).`);
   process.exitCode = 1;
 }

@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { COVER, JOBS, spriteSlug } from './slides-data.mjs';
+import { PARTS, spriteSlug } from './slides-data.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SPRITES = join(ROOT, 'sprites');
@@ -93,44 +93,49 @@ function shrink(file) {
 await mkdir(SPRITES, { recursive: true });
 const fetched = [];
 
-const problems = [];
-for (const job of JOBS) {
-  await Promise.all(job.team.map(async ([name, types]) => {
-    const slug = spriteSlug(name);
-    const out = join(SPRITES, `${slug}.png`);
-    try {
-      const data = await lookup(slug);
-      const apiTypes = [...data.types].sort((a, b) => a.slot - b.slot).map((t) => cap(t.type.name));
-      if (apiTypes.join('/') !== types.join('/')) {
-        problems.push(`${name}: slides say ${types.join('/')}, PokéAPI says ${apiTypes.join('/')}`);
-      }
-
-      if (!force && await exists(out)) {
-        console.log(`  kept     ${slug}.png`);
-        return;
-      }
-      const art = data.sprites.other?.['official-artwork']?.front_default
-        ?? data.sprites.other?.home?.front_default
-        ?? data.sprites.front_default;
-      if (!art) throw new Error('no artwork listed');
-      const img = await fetch(art);
-      const type = img.headers.get('content-type') ?? '';
-      if (!img.ok || !type.startsWith('image/png')) throw new Error(`artwork download failed (${img.status} ${type})`);
-      await writeFile(out, Buffer.from(await img.arrayBuffer()));
-      fetched.push(out);
-      console.log(`  fetched  ${slug}.png`);
-    } catch (err) {
-      problems.push(`${name}: ${err.message}`);
-    }
-  }));
+// Every Pokémon across all parts, once each (a Pokémon can show up in more
+// than one team).
+const team = new Map();
+for (const part of PARTS) {
+  for (const job of part.jobs) for (const [name, types] of job.team) team.set(name, types);
 }
+
+const problems = [];
+await Promise.all([...team].map(async ([name, types]) => {
+  const slug = spriteSlug(name);
+  const out = join(SPRITES, `${slug}.png`);
+  try {
+    const data = await lookup(slug);
+    const apiTypes = [...data.types].sort((a, b) => a.slot - b.slot).map((t) => cap(t.type.name));
+    if (apiTypes.join('/') !== types.join('/')) {
+      problems.push(`${name}: slides say ${types.join('/')}, PokéAPI says ${apiTypes.join('/')}`);
+    }
+
+    if (!force && await exists(out)) {
+      console.log(`  kept     ${slug}.png`);
+      return;
+    }
+    const art = data.sprites.other?.['official-artwork']?.front_default
+      ?? data.sprites.other?.home?.front_default
+      ?? data.sprites.front_default;
+    if (!art) throw new Error('no artwork listed');
+    const img = await fetch(art);
+    const type = img.headers.get('content-type') ?? '';
+    if (!img.ok || !type.startsWith('image/png')) throw new Error(`artwork download failed (${img.status} ${type})`);
+    await writeFile(out, Buffer.from(await img.arrayBuffer()));
+    fetched.push(out);
+    console.log(`  fetched  ${slug}.png`);
+  } catch (err) {
+    problems.push(`${name}: ${err.message}`);
+  }
+}));
 
 await trim(fetched);
 fetched.forEach(shrink);
 
 // Cover art is kept at full resolution (official artwork is 475px).
-{
-  const slug = spriteSlug(COVER.pokemon);
+for (const pokemon of new Set(PARTS.map((p) => p.cover.pokemon))) {
+  const slug = spriteSlug(pokemon);
   const out = join(SPRITES, `cover-${slug}.png`);
   try {
     if (force || !await exists(out)) {
@@ -145,7 +150,7 @@ fetched.forEach(shrink);
       console.log(`  kept     cover-${slug}.png`);
     }
   } catch (err) {
-    problems.push(`cover ${COVER.pokemon}: ${err.message}`);
+    problems.push(`cover ${pokemon}: ${err.message}`);
   }
 }
 

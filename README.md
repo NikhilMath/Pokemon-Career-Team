@@ -1,18 +1,23 @@
-# Your Pokémon team based on your job
+# Pokémon Career Team
 
-An 8-slide TikTok photo slideshow (cover, six jobs and a closing slide), built as HTML and exported to 1080×1920 PNGs. Sprites and type data come from [PokéAPI](https://pokeapi.co).
+A TikTok photo-slideshow series: "Your Pokémon team based on your job", released in parts. Each part is a cover, six jobs and a closing slide, built as HTML and exported to 1080×1920 PNGs. Sprites and type data come from [PokéAPI](https://pokeapi.co).
 
-**Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Swipe through the slides and download them one at a time or all at once as a `.zip`.
+**Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Every part stays listed down the left side with the jobs it covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that went with it.
+
+| Part | Jobs |
+| --- | --- |
+| 1 | IT Worker, Nurse, Teacher, Chef, Construction Worker, Office Worker |
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `scripts/slides-data.mjs` | All slide content: jobs, teams, jokes, colors, cover and closing text |
-| `slides/*.html` | One HTML file per slide (generated, plus the shared `slides.css`) |
-| `export/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-slides.zip` |
+| `scripts/parts/part-<n>.mjs` | One part's content: jobs, teams, colors, cover, closing text and its TikTok title and description |
+| `scripts/slides-data.mjs` | The list of parts, plus shared type colors and icons |
+| `slides/part-<n>/*.html` | One HTML file per slide (generated; all parts share `slides/slides.css`) |
+| `export/part-<n>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-part-<n>.zip` |
 | `sprites/*.png` | PokéAPI artwork, one per Pokémon (`porygon-z.png`, `sirfetchd.png`, …) |
-| `index.html`, `assets/` | The website (generated `index.html` + its CSS/JS) |
+| `part-<n>.html`, `index.html`, `assets/` | The website: one page per part, with `index.html` showing the newest part (generated), plus its CSS/JS |
 
 ## Making changes
 
@@ -21,7 +26,7 @@ npm install                  # first time only
 npx playwright install chromium
 ```
 
-Edit `scripts/slides-data.mjs`, then:
+Edit a part in `scripts/parts/`, then:
 
 ```bash
 npm run all
@@ -30,8 +35,14 @@ npm run all
 That runs three steps, which you can also run on their own:
 
 - `npm run sprites` downloads any missing sprites from PokéAPI and checks every typing against the API.
-- `npm run build` regenerates `slides/*.html` and `index.html`.
-- `npm run export` renders every slide to `export/*.png` with Playwright, rebuilds the `.zip`, and warns about anything that lands under TikTok's UI.
+- `npm run build` regenerates every part's slides and the website pages.
+- `npm run export` renders every slide to `export/part-<n>/*.png` with Playwright, rebuilds each part's `.zip`, and warns about anything that lands under TikTok's UI.
+
+### Starting a new part
+
+1. Copy `scripts/parts/part-1.mjs` to the next number (for example `part-2.mjs`) and swap in the new jobs, teams, colors and cover Pokémon.
+2. Import it in `scripts/slides-data.mjs` and add it to the end of `PARTS`.
+3. Run `npm run all`. The new part gets its own page, becomes the home page, and joins the list on the left.
 
 ## TikTok safe zones
 

@@ -1,7 +1,15 @@
-// Single source of truth for the slideshow. `npm run build` turns this into
-// slides/*.html and index.html; `npm run export` turns the slides into PNGs.
+// Shared pieces for every part of the series, plus the list of parts.
+// Each part's slides live in scripts/parts/part-<n>.mjs. `npm run build`
+// turns them into slides/part-<n>/*.html and the website pages;
+// `npm run export` turns the slides into PNGs in export/part-<n>/.
 
-export const SERIES_TITLE = 'Your Pokémon team based on your job';
+import part1 from './parts/part-1.mjs';
+
+export const SERIES_TITLE = 'Pokémon Career Team';
+
+// Oldest first. To start a new part, copy parts/part-1.mjs to the next
+// number, change its jobs, and add it here.
+export const PARTS = [part1].map((p, i) => ({ ...p, n: i + 1, slug: `part-${i + 1}` }));
 
 export const TYPE_COLORS = {
   Normal: '#6D6D4E', Fire: '#C2410C', Water: '#1D4ED8', Electric: '#A16207',
@@ -25,110 +33,6 @@ export const ICONS = {
     '<path d="M10 11V5.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V11"/><path d="M4 15v-2.5A6.5 6.5 0 0 1 10 6.2"/><path d="M14 6.2a6.5 6.5 0 0 1 6 6.3V15"/><rect x="2" y="15" width="20" height="3.5" rx="1.2"/>',
   briefcase:
     '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/>',
-};
-
-// Slide 1. The cover Pokémon's full-size artwork is fetched by `npm run sprites`.
-export const COVER = {
-  file: '01-cover',
-  pokemon: 'Rotom',
-  bg: '#E11D74',
-  lines: ['Your', 'Pokémon', 'team', 'based on', 'your job'],
-};
-
-export const JOBS = [
-  {
-    file: '02-it-worker',
-    job: 'Information Technology Worker',
-    subtitle: 'Help desk, sysadmins & whoever fixes the Wi-Fi',
-    bg: '#2563EB', fg: '#FFFFFF', icon: 'laptop',
-    team: [
-      ['Porygon-Z', ['Normal']],
-      ['Rotom', ['Electric', 'Ghost']],
-      ['Magnezone', ['Electric', 'Steel']],
-      ['Ditto', ['Normal']],
-      ['Klinklang', ['Steel']],
-      ['Slowpoke', ['Water', 'Psychic']],
-    ],
-  },
-  {
-    file: '03-nurse',
-    job: 'Nurse',
-    subtitle: 'Twelve-hour shifts, zero complaints (out loud)',
-    bg: '#DB2777', fg: '#FFFFFF', icon: 'medical',
-    team: [
-      ['Blissey', ['Normal']],
-      ['Audino', ['Normal']],
-      ['Alomomola', ['Water']],
-      ['Comfey', ['Fairy']],
-      ['Hatterene', ['Psychic', 'Fairy']],
-      ['Snorlax', ['Normal']],
-    ],
-  },
-  {
-    file: '04-teacher',
-    job: 'Teacher',
-    subtitle: 'Shaping young minds on a coffee budget',
-    bg: '#C2410C', fg: '#FFFFFF', icon: 'book',
-    team: [
-      ['Alakazam', ['Psychic']],
-      ['Exploud', ['Normal']],
-      ['Chatot', ['Normal', 'Flying']],
-      ['Xatu', ['Psychic', 'Flying']],
-      ['Smeargle', ['Normal']],
-      ['Kangaskhan', ['Normal']],
-    ],
-  },
-  {
-    file: '05-chef',
-    job: 'Chef',
-    subtitle: 'Yes, chef. Behind. Hot pan.',
-    bg: '#DC2626', fg: '#FFFFFF', icon: 'chefHat',
-    team: [
-      ['Magmortar', ['Fire']],
-      ["Sirfetch'd", ['Fighting']],
-      ['Slurpuff', ['Fairy']],
-      ['Garganacl', ['Rock']],
-      ['Scovillain', ['Grass', 'Fire']],
-      ['Gyarados', ['Water', 'Flying']],
-    ],
-  },
-  {
-    file: '06-construction-worker',
-    job: 'Construction Worker',
-    subtitle: 'Hard hats on, coffee in hand, 6 a.m. start',
-    bg: '#FACC15', fg: '#1C1917', icon: 'hardHat',
-    team: [
-      ['Conkeldurr', ['Fighting']],
-      ['Excadrill', ['Ground', 'Steel']],
-      ['Tinkaton', ['Fairy', 'Steel']],
-      ['Machamp', ['Fighting']],
-      ['Diggersby', ['Normal', 'Ground']],
-      ['Probopass', ['Rock', 'Steel']],
-    ],
-  },
-  {
-    file: '07-office-worker',
-    job: 'Office Worker',
-    subtitle: 'Per my last email…',
-    bg: '#7C3AED', fg: '#FFFFFF', icon: 'briefcase',
-    team: [
-      ['Slowking', ['Water', 'Psychic']],
-      ['Gholdengo', ['Steel', 'Ghost']],
-      ['Klefki', ['Steel', 'Fairy']],
-      // The brief had Komala as Normal/Dragon and Musharna as Psychic/Fairy;
-      // PokéAPI (and the games) have both as single-type.
-      ['Komala', ['Normal']],
-      ['Musharna', ['Psychic']],
-      ['Pelipper', ['Water', 'Flying']],
-    ],
-  },
-];
-
-export const CLOSING = {
-  file: '08-closing',
-  bg: '#0F172A',
-  headline: 'Most-liked careers make the next round',
-  sub: 'Comment your job and like the ones you want to see. The top comments get their Pokémon team next.',
 };
 
 // "Porygon-Z" -> "porygon-z", "Sirfetch'd" -> "sirfetchd"

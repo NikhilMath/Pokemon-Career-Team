@@ -12,16 +12,15 @@
   const saveAll = document.getElementById('save-all');
   const zipAll = document.getElementById('zip-all');
 
-  const fileName = (png) => png.split('?')[0].split('/').pop();
   let current = 0;
 
   function show(i) {
     current = i;
-    const { label: text, png } = frames[i].dataset;
+    const { label: text, png, name } = frames[i].dataset;
     count.textContent = i + 1;
     label.textContent = text;
     downloadOne.href = png;
-    downloadOne.setAttribute('download', fileName(png));
+    downloadOne.setAttribute('download', name);
     prev.disabled = i === 0;
     next.disabled = i === frames.length - 1;
     dots.forEach((d, n) => d.setAttribute('aria-selected', String(n === i)));
@@ -61,6 +60,22 @@
 
   show(0);
 
+  // Copy buttons for the TikTok title and description.
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    const original = btn.textContent;
+    let timer = 0;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).textContent);
+        btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Couldn’t copy';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { btn.textContent = original; }, 1600);
+    });
+  });
+
   // On phones, the share sheet's "Save Image(s)" puts slides straight into
   // the camera roll, which is where TikTok's photo picker looks.
   const touch = matchMedia('(pointer: coarse)').matches;
@@ -72,19 +87,19 @@
   if (!canShareFiles) return;
 
   const cache = new Map();
-  const fileFor = (png) => {
+  const fileFor = ({ png, name }) => {
     if (!cache.has(png)) {
       cache.set(png, fetch(png)
         .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.blob(); })
-        .then((b) => new File([b], fileName(png), { type: 'image/png' })));
+        .then((b) => new File([b], name, { type: 'image/png' })));
     }
     return cache.get(png);
   };
 
-  async function share(pngs, btn) {
+  async function share(slides, btn) {
     const original = btn.dataset.label ?? (btn.dataset.label = btn.textContent);
     try {
-      const files = await Promise.all(pngs.map(fileFor));
+      const files = await Promise.all(slides.map(fileFor));
       await navigator.share({ files });
       btn.textContent = original;
     } catch (err) {
@@ -99,6 +114,6 @@
   saveAll.hidden = false;
   zipAll.classList.remove('primary');
   zipAll.textContent = 'Get .zip';
-  saveOne.addEventListener('click', () => share([frames[current].dataset.png], saveOne));
-  saveAll.addEventListener('click', () => share(frames.map((f) => f.dataset.png), saveAll));
+  saveOne.addEventListener('click', () => share([frames[current].dataset], saveOne));
+  saveAll.addEventListener('click', () => share(frames.map((f) => f.dataset), saveAll));
 })();
