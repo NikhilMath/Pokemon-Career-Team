@@ -6,24 +6,24 @@ export default {
   title: 'Your Pokémon team based on your job',
 
   tiktok: {
-    title: 'Your job picked your Pokémon team, Part 2 👀',
-    description: `You asked, so here's Part 2 ➡️ Swipe to find your job.
+    title: "Your job's Pokémon team, Part 2",
+    description: `You asked, so here's Part 2. Swipe to find your job.
 
-🚨 911 Dispatcher: Ampharos is the light in everyone's worst night, Hypno keeps every caller calm, and Noctowl hasn't slept since 2015.
+911 Dispatcher: Ampharos is the light in everyone's worst night, Hypno keeps every caller calm, and Noctowl hasn't slept since 2015.
 
-🐄 Ranch Worker: Tauros needs wrangling, Miltank is the real boss, and Stoutland has been herding Wooloo since sunrise.
+Ranch Worker: Tauros needs wrangling, Miltank is the real boss, and Stoutland has been herding Wooloo since sunrise.
 
-☕ Barista: Polteageist is literally made of tea, Coalossal is the espresso machine, and Slakoth is every 6 a.m. customer.
+Barista: Polteageist is literally made of tea, Coalossal is the espresso machine, and Slakoth is every 6 a.m. customer.
 
-⚡ Electrician: Galvantula runs the wiring, Toxtricity is the live wire, and Electivire is why you don't touch anything.
+Electrician: Galvantula runs the wiring, Toxtricity is the live wire, and Electivire is why you don't touch anything.
 
-✈️ Flight Attendant: Togekiss serves with a smile, Jigglypuff puts the whole cabin to sleep, and Corviknight is literally an air taxi.
+Flight Attendant: Togekiss serves with a smile, Jigglypuff puts the whole cabin to sleep, and Corviknight is literally an air taxi.
 
-🛟 Lifeguard: Floatzel is a built-in float, Lapras ferries everyone back to shore, and Palossand is the sandcastle that fights back.
+Lifeguard: Floatzel is a built-in float, Lapras ferries everyone back to shore, and Palossand is the sandcastle that fights back.
 
-Don't see your job? Drop it in the comments 👇 The most-liked careers make Part 3. Follow so you don't miss it.
+Don't see your job? Drop it in the comments. The most-liked careers make Part 3. Follow so you don't miss it.
 
-📸 Photos are NOT AI generated, they come from pexels.com`,
+Photos are NOT AI generated, they come from pexels.com`,
   },
 
   cover: {
