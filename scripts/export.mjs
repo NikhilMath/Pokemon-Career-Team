@@ -36,15 +36,15 @@ for (const e of await readdir(EXPORT, { withFileTypes: true })) {
 // Runs in the page: returns layout problems and the area the content uses.
 function checkLayout(SAFE) {
   const issues = [];
+  for (const img of document.querySelectorAll('.photos img')) {
+    if (!img.naturalWidth) issues.push(`photo missing: ${img.getAttribute('src')}`);
+  }
   const lines = (el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
   if (!document.fonts.check('900 88px Rubik')) issues.push('Rubik did not load (using fallback font)');
 
   const title = document.querySelector('.title');
   if (title && lines(title) > 2) issues.push(`title wraps to ${lines(title)} lines`);
 
-  document.querySelectorAll('.mon .name').forEach((n) => {
-    if (lines(n) > 1) issues.push(`name wraps: "${n.textContent}"`);
-  });
 
   // Everything visible must sit inside TikTok's safe box.
   const box = { top: Infinity, right: -Infinity, bottom: -Infinity, left: Infinity };
@@ -61,7 +61,7 @@ function checkLayout(SAFE) {
     if (out.length) issues.push(`<${el.tagName.toLowerCase()} class="${el.getAttribute('class') ?? ''}"> enters a TikTok UI zone (${out.join(', ')})`);
   }
 
-  const missing = document.querySelectorAll('.art.missing').length;
+  const missing = document.querySelectorAll('.mon.missing').length;
   const used = `x ${Math.round(box.left)}–${Math.round(box.right)}, y ${Math.round(box.top)}–${Math.round(box.bottom)}`;
   return { issues: [...new Set(issues)], used, missing };
 }

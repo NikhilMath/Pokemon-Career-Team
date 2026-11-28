@@ -17,6 +17,7 @@ A TikTok photo-slideshow series: "Your Pokémon team based on your job", release
 | `slides/part-<n>/*.html` | One HTML file per slide (generated; all parts share `slides/slides.css`) |
 | `export/part-<n>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-part-<n>.zip` |
 | `sprites/*.png` | PokéAPI artwork, one per Pokémon (`porygon-z.png`, `sirfetchd.png`, …) |
+| `photos/part-<n>/*.jpg` | Three real-life photos per job from [Pexels](https://www.pexels.com) (free to use), shown under each team |
 | `part-<n>.html`, `index.html`, `assets/` | The website: one page per part, with `index.html` showing the newest part (generated), plus its CSS/JS |
 
 ## Making changes

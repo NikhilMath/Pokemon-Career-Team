@@ -5,7 +5,7 @@ import { writeFile, mkdir, readdir, rm, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { SERIES_TITLE, PARTS, TYPE_COLORS, ICONS, spriteSlug } from './slides-data.mjs';
+import { SERIES_TITLE, PARTS, ICONS, spriteSlug } from './slides-data.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SLIDES_DIR = join(ROOT, 'slides');
@@ -20,9 +20,10 @@ async function hashOf(paths) {
 }
 const spriteFiles = (await readdir(join(ROOT, 'sprites')).catch(() => []))
   .filter((f) => f.endsWith('.png')).sort().map((f) => `sprites/${f}`);
+const photoFiles = (part) => part.jobs.flatMap((j) => (j.photos ?? []).map(([f]) => `photos/${part.slug}/${f}`));
 // A part's PNGs are rendered from its data, the template, styles and sprites.
 const versionOf = (part) => hashOf([
-  `scripts/parts/${part.slug}.mjs`, 'scripts/slides-data.mjs', 'scripts/build.mjs', 'slides/slides.css', ...spriteFiles,
+  `scripts/parts/${part.slug}.mjs`, 'scripts/slides-data.mjs', 'scripts/build.mjs', 'slides/slides.css', ...spriteFiles, ...photoFiles(part),
 ]);
 const V_CSS = await hashOf(['assets/site.css']);
 const V_JS = await hashOf(['assets/site.js']);
@@ -55,18 +56,16 @@ ${body}
 const icon = (name) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
 
-const member = ([name, types]) => {
-  const badges = types
-    .map((t) => `<span class="type" style="--type:${TYPE_COLORS[t]}">${esc(t)}</span>`)
-    .join('');
-  return `    <article class="mon">
-      <div class="art"><img src="../../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
-      <h2 class="name">${esc(name)}</h2>
-      <div class="types">${badges}</div>
-    </article>`;
-};
+// Just the Pokémon, no name or type badges: the art gets the whole cell.
+const member = ([name]) => `    <div class="mon"><img src="../../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>`;
 
-const jobSlide = (j) => slidePage(`Your Pokémon team if you’re a ${j.job}`, `<main class="slide job" style="--bg:${j.bg};--fg:${j.fg}">
+// A row of three real-life photos of the job under the team.
+const photoRow = (part, j) => j.photos?.length ? `
+  <section class="photos">
+${j.photos.map(([file]) => `    <img src="../../photos/${part.slug}/${file}" alt="">`).join('\n')}
+  </section>` : '';
+
+const jobSlide = (part, j) => slidePage(`Your Pokémon team if you’re a ${j.job}`, `<main class="slide job" style="--bg:${j.bg};--fg:${j.fg}">
   <header>
     <div class="label-row">
       <p class="label">Your Pokémon team if you’re a…</p>
@@ -77,7 +76,7 @@ const jobSlide = (j) => slidePage(`Your Pokémon team if you’re a ${j.job}`, `
   </header>
   <section class="team">
 ${j.team.map(member).join('\n')}
-  </section>
+  </section>${photoRow(part, j)}
   <footer class="cta">Which team is yours? Drop your job in the comments.</footer>
 </main>`);
 
@@ -130,6 +129,12 @@ ${p.jobs.map((j) => `        <li style="--c:${j.bg}">${esc(j.short ?? j.job)}</l
     </li>
   </ol>
 </aside>`;
+};
+
+// Pexels doesn't require credit, but it's nice to give.
+const photoCredits = (part) => {
+  const people = [...new Set(part.jobs.flatMap((j) => (j.photos ?? []).map(([, , who]) => who)))];
+  return people.length ? ` Job photos from <a href="https://www.pexels.com" rel="noopener">Pexels</a> by ${people.map(esc).join(', ')}.` : '';
 };
 
 const partPage = (part, v, { isIndex }) => {
@@ -215,7 +220,7 @@ ${slides.map((s, i) => `      <li>
 </main>
 
 <footer class="credits">
-  <p>Sprites and type data from <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>. Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak. Fan-made, not affiliated.</p>
+  <p>Sprites and type data from <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>.${photoCredits(part)} Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak. Fan-made, not affiliated.</p>
 </footer>
 </div>
 </div>
@@ -247,7 +252,7 @@ for (const part of PARTS) {
   for (const f of await readdir(dir)) if (!keep.has(f)) await rm(join(dir, f));
 
   await writeFile(join(dir, `${part.cover.file}.html`), coverSlide(part));
-  for (const j of part.jobs) await writeFile(join(dir, `${j.file}.html`), jobSlide(j));
+  for (const j of part.jobs) await writeFile(join(dir, `${j.file}.html`), jobSlide(part, j));
   await writeFile(join(dir, `${part.closing.file}.html`), closingSlide(part));
 
   const v = await versionOf(part);
