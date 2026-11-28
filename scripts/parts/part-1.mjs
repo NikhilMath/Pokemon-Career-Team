@@ -2,6 +2,10 @@
 // exported to export/part-1/.
 
 export default {
+  // Posted. Frozen parts are never rebuilt or re-exported, so their slides
+  // stay exactly as they went out, whatever changes in later parts.
+  frozen: true,
+
   title: 'Your Pokémon team based on your job',
 
   // What went with the slideshow on TikTok, kept here so the site shows it.

@@ -44,9 +44,10 @@ That runs three steps, which you can also run on their own:
 
 ### Starting a new part
 
-1. Copy `scripts/parts/part-1.mjs` to the next number (for example `part-2.mjs`) and swap in the new jobs, teams, colors and cover Pokémon.
-2. Import it in `scripts/slides-data.mjs` and add it to the end of `PARTS`.
-3. Run `npm run all`. The new part gets its own page, becomes the home page, and joins the list on the left.
+2. Copy `scripts/parts/part-1.mjs` to the next number (for example `part-2.mjs`) and swap in the new jobs, teams, colors and cover Pokémon.
+3. Import it in `scripts/slides-data.mjs` and add it to the end of `PARTS`.
+1. Add `frozen: true` to the previous part once it's posted. Frozen parts are never rebuilt or re-exported, so they stay exactly as posted (each part keeps its own copy of `slides.css`). New features only go into the new part.
+4. Run `npm run all`. The new part gets its own page, becomes the home page, and joins the list on the left.
 
 ## TikTok safe zones
 

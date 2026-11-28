@@ -148,6 +148,15 @@ body {
   text-align: center;
 }
 
+.credit {
+  flex: none;
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0.8;
+}
+
 /* ---------- Follow line (cover + closing) ---------- */
 
 .follow {

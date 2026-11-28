@@ -21,7 +21,9 @@ export default {
 
 🛟 Lifeguard: Floatzel is a built-in float, Lapras ferries everyone back to shore, and Palossand is the sandcastle that fights back.
 
-Don't see your job? Drop it in the comments 👇 The most-liked careers make Part 3. Follow so you don't miss it.`,
+Don't see your job? Drop it in the comments 👇 The most-liked careers make Part 3. Follow so you don't miss it.
+
+📸 Photos are NOT AI generated, they come from pexels.com`,
   },
 
   cover: {

@@ -7,6 +7,7 @@ import { readdir, mkdir, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
+import { PARTS } from './slides-data.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SLIDES = join(ROOT, 'slides');
@@ -21,16 +22,16 @@ const W = 1080, H = 1920;
 // stay inside the box that's left over.
 const SAFE = { top: 160, right: W - 180, bottom: H - 400, left: 72 };
 
-const parts = (await readdir(SLIDES, { withFileTypes: true }))
-  .filter((e) => e.isDirectory() && /^part-\d+$/.test(e.name))
-  .map((e) => e.name)
-  .sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)));
+// Frozen parts keep the PNGs they were posted with and are never re-rendered.
+const frozen = PARTS.filter((p) => p.frozen).map((p) => p.slug);
+const parts = PARTS.filter((p) => !p.frozen).map((p) => p.slug);
+for (const slug of frozen) console.log(`- ${slug} is frozen, keeping its PNGs as posted\n`);
 
 // Clear anything from an earlier layout or numbering so the site and the
 // .zips only hold current slides.
 await mkdir(EXPORT, { recursive: true });
 for (const e of await readdir(EXPORT, { withFileTypes: true })) {
-  if (!e.isDirectory() || !parts.includes(e.name)) await rm(join(EXPORT, e.name), { recursive: true });
+  if (!e.isDirectory() || ![...parts, ...frozen].includes(e.name)) await rm(join(EXPORT, e.name), { recursive: true });
 }
 
 // Runs in the page: returns layout problems and the area the content uses.

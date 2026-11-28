@@ -1,7 +1,7 @@
 // Writes slides/part-<n>/*.html (one file per slide) for every part, plus the
 // website: part-<n>.html for each part and index.html (the newest part).
 
-import { writeFile, mkdir, readdir, rm, readFile } from 'node:fs/promises';
+import { writeFile, mkdir, readdir, rm, readFile, copyFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -22,7 +22,10 @@ const spriteFiles = (await readdir(join(ROOT, 'sprites')).catch(() => []))
   .filter((f) => f.endsWith('.png')).sort().map((f) => `sprites/${f}`);
 const photoFiles = (part) => part.jobs.flatMap((j) => (j.photos ?? []).map(([f]) => `photos/${part.slug}/${f}`));
 // A part's PNGs are rendered from its data, the template, styles and sprites.
-const versionOf = (part) => hashOf([
+// A frozen part's PNGs never change, so its version is the PNGs themselves.
+const versionOf = async (part) => part.frozen
+  ? hashOf((await readdir(join(ROOT, 'export', part.slug))).sort().map((f) => `export/${part.slug}/${f}`))
+  : hashOf([
   `scripts/parts/${part.slug}.mjs`, 'scripts/slides-data.mjs', 'scripts/build.mjs', 'slides/slides.css', ...spriteFiles, ...photoFiles(part),
 ]);
 const V_CSS = await hashOf(['assets/site.css']);
@@ -45,7 +48,7 @@ const slidePage = (title, body) => `<!doctype html>
 <meta name="viewport" content="width=1080">
 <title>${esc(title)}</title>
 ${FONT_LINKS}
-<link rel="stylesheet" href="../slides.css">
+<link rel="stylesheet" href="slides.css">
 </head>
 <body>
 ${body}
@@ -63,7 +66,8 @@ const member = ([name]) => `    <div class="mon"><img src="../../sprites/${sprit
 const photoRow = (part, j) => j.photos?.length ? `
   <section class="photos">
 ${j.photos.map(([file]) => `    <img src="../../photos/${part.slug}/${file}" alt="">`).join('\n')}
-  </section>` : '';
+  </section>
+  <p class="credit">Photos are NOT AI generated, they come from pexels.com</p>` : '';
 
 const jobSlide = (part, j) => slidePage(`Your Pokémon team if you’re a ${j.job}`, `<main class="slide job" style="--bg:${j.bg};--fg:${j.fg}">
   <header>
@@ -139,7 +143,7 @@ ${p.jobs.map((j) => `        <li style="--c:${j.bg}">${esc(j.short ?? j.job)}</l
 // Pexels doesn't require credit, but it's nice to give.
 const photoCredits = (part) => {
   const people = [...new Set(part.jobs.flatMap((j) => (j.photos ?? []).map(([, , who]) => who)))];
-  return people.length ? ` Job photos from <a href="https://www.pexels.com" rel="noopener">Pexels</a> by ${people.map(esc).join(', ')}.` : '';
+  return people.length ? ` Job photos are NOT AI generated, they come from <a href="https://www.pexels.com" rel="noopener">pexels.com</a>, by ${people.map(esc).join(', ')}.` : '';
 };
 
 const partPage = (part, v, { isIndex }) => {
@@ -252,17 +256,32 @@ for (const f of await readdir(ROOT)) {
 
 for (const part of PARTS) {
   const dir = join(SLIDES_DIR, part.slug);
+  const v = () => versionOf(part);
+  const pages = async () => {
+    const ver = await v();
+    await writeFile(join(ROOT, `${part.slug}.html`), partPage(part, ver, { isIndex: false }));
+    if (part === PARTS.at(-1)) await writeFile(join(ROOT, 'index.html'), partPage(part, ver, { isIndex: true }));
+  };
+  // Frozen parts keep the slides they were posted with; only their web page
+  // is regenerated (for the sidebar).
+  if (part.frozen) {
+    await pages();
+    console.log(`Part ${part.n}: frozen, slides left as posted`);
+    continue;
+  }
+
   await mkdir(dir, { recursive: true });
-  const keep = new Set(slidesOf(part).map((s) => `${s.file}.html`));
+  const keep = new Set([...slidesOf(part).map((s) => `${s.file}.html`), 'slides.css']);
   for (const f of await readdir(dir)) if (!keep.has(f)) await rm(join(dir, f));
 
+  // Each part gets its own copy of the shared styles, so freezing it later
+  // also freezes how it looks.
+  await copyFile(join(SLIDES_DIR, 'slides.css'), join(dir, 'slides.css'));
   await writeFile(join(dir, `${part.cover.file}.html`), coverSlide(part));
   for (const j of part.jobs) await writeFile(join(dir, `${j.file}.html`), jobSlide(part, j));
   await writeFile(join(dir, `${part.closing.file}.html`), closingSlide(part));
 
-  const v = await versionOf(part);
-  await writeFile(join(ROOT, `${part.slug}.html`), partPage(part, v, { isIndex: false }));
-  if (part === PARTS.at(-1)) await writeFile(join(ROOT, 'index.html'), partPage(part, v, { isIndex: true }));
+  await pages();
   console.log(`Part ${part.n}: wrote ${slidesOf(part).length} slides to slides/${part.slug}/ and ${part.slug}.html`);
 }
 console.log(`index.html shows Part ${PARTS.at(-1).n}`);
