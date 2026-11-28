@@ -1,37 +1,90 @@
-// Shared pieces for every part of the series, plus the list of parts.
-// Each part's slides live in scripts/parts/part-<n>.mjs. `npm run build`
-// turns them into slides/part-<n>/*.html and the website pages;
-// `npm run export` turns the slides into PNGs in export/part-<n>/.
+// Every series on the site and its parts, plus shared pieces.
+//
+// A series is a run of TikTok slideshows on one theme (careers, zodiac
+// signs, …). Each part's content lives in its own file under the series'
+// folder. `npm run build` turns them into slides/<slug>/*.html and the
+// website pages; `npm run export` turns the slides into PNGs in
+// export/<slug>/.
 
-import part1 from './parts/part-1.mjs';
-import part2 from './parts/part-2.mjs';
+import careers1 from './parts/part-1.mjs';
+import careers2 from './parts/part-2.mjs';
+import zodiac1 from './zodiac/part-1.mjs';
+import zodiac2 from './zodiac/part-2.mjs';
+import zodiac3 from './zodiac/part-3.mjs';
 
-export const SERIES_TITLE = 'Pokémon Career Team';
+export const SITE_TITLE = 'Pokémon Team Series';
 
-// Oldest first. To start a new part, copy parts/part-1.mjs to the next
-// number, change its jobs, and add it here.
-export const PARTS = [part1, part2].map((p, i) => ({ ...p, n: i + 1, slug: `part-${i + 1}` }));
+// Newest series first (that's the order on the site). Inside a series,
+// parts are oldest first. To start a new part, copy the series' last part
+// file to the next number and add it to `parts`.
+//
+//   template  which slide designs it uses (scripts/templates/<template>.mjs)
+//   css       its slide stylesheet in slides/, copied into each part's folder
+//   prefix    file and URL prefix: careers keep the plain part-<n> they
+//             launched with
+//   total     how many parts the series has, if it's a fixed run
+const SERIES_LIST = [
+  {
+    id: 'zodiac',
+    name: 'Zodiac signs',
+    title: 'Your zodiac sign’s Pokémon team',
+    template: 'zodiac',
+    css: 'zodiac.css',
+    src: 'scripts/zodiac',
+    prefix: 'zodiac-part-',
+    total: 3,
+    parts: [zodiac1, zodiac2, zodiac3],
+  },
+  {
+    id: 'careers',
+    name: 'Careers',
+    title: 'Your Pokémon team based on your job',
+    template: 'careers',
+    css: 'slides.css',
+    src: 'scripts/parts',
+    prefix: 'part-',
+    parts: [careers1, careers2],
+    upcoming: 'Next up: the most-liked careers from the comments.',
+  },
+];
 
-// Every career appears once in the whole series. Stop the build if a job
-// title comes back (ignoring case, spacing and punctuation).
-{
+// Each part learns its number, slug and series, and its slides (`items`:
+// jobs or signs) get a common `label` for the site.
+export const SERIES = SERIES_LIST.map((s) => {
+  const series = { ...s };
+  series.parts = s.parts.map((p, i) => ({
+    ...p,
+    n: i + 1,
+    slug: `${s.prefix}${i + 1}`,
+    src: `${s.src}/part-${i + 1}.mjs`,
+    series,
+    items: (p.jobs ?? p.signs).map((it) => ({ ...it, label: it.job ?? it.sign })),
+  }));
+  return series;
+});
+
+export const PARTS = SERIES.flatMap((s) => s.parts);
+
+// The home page shows the newest series' first part that isn't posted yet
+// (or its last part once they all are).
+export const HOME = (() => {
+  const s = SERIES[0];
+  return s.parts.find((p) => !p.frozen) ?? s.parts.at(-1);
+})();
+
+// Nothing repeats inside a series: no career (or sign) gets two slides.
+// Stop the build if a title comes back (ignoring case, spacing and
+// punctuation).
+for (const s of SERIES) {
   const seen = new Map();
-  for (const p of PARTS) {
-    for (const j of p.jobs) {
-      const key = j.job.toLowerCase().replace(/[^a-z0-9]+/g, '');
-      if (seen.has(key)) throw new Error(`"${j.job}" in Part ${p.n} was already done in Part ${seen.get(key)}. Careers can't repeat.`);
+  for (const p of s.parts) {
+    for (const it of p.items) {
+      const key = it.label.toLowerCase().replace(/[^a-z0-9]+/g, '');
+      if (seen.has(key)) throw new Error(`"${it.label}" in ${s.name} Part ${p.n} was already done in Part ${seen.get(key)}. It can't repeat.`);
       seen.set(key, p.n);
     }
   }
 }
-
-export const TYPE_COLORS = {
-  Normal: '#6D6D4E', Fire: '#C2410C', Water: '#1D4ED8', Electric: '#A16207',
-  Grass: '#15803D', Ice: '#0E7490', Fighting: '#B91C1C', Poison: '#7E22CE',
-  Ground: '#92400E', Flying: '#4F46E5', Psychic: '#BE185D', Bug: '#4D7C0F',
-  Rock: '#78716C', Ghost: '#5B21B6', Dragon: '#4338CA', Steel: '#475569',
-  Fairy: '#A21CAF', Dark: '#3F3F46',
-};
 
 // Line icons on a 24x24 grid, stroked with currentColor (the slide background).
 export const ICONS = {

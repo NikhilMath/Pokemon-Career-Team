@@ -1,0 +1,355 @@
+/* Styles for the zodiac series' 1080x1920 slides. Same layout as the
+ * careers slides (slides.css) in a night-sky look: each slide fades from
+ * its sign's color into deep navy, with stars and the sign's constellation
+ * behind the team.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box (export.mjs checks this on every export):
+ * x 72–900, y 160–1520. Only decorative .bleed elements may cross into the
+ * edges.
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:root {
+  --night: #070B1F;
+  --gold: #FDE68A;
+  --ink: #1E1B4B;
+  --glyphs: 'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', sans-serif;
+}
+
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 160px 180px 400px 72px;
+  background:
+    radial-gradient(140% 62% at 50% 0%,
+      var(--bg) 0%,
+      color-mix(in oklab, var(--bg) 45%, var(--night)) 55%,
+      var(--night) 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.slide > *:not(.bleed) { position: relative; }
+
+.sky { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+
+/* ---------- Sign slides ---------- */
+
+.constellation {
+  position: absolute;
+  left: 72px;
+  top: 500px;
+  width: 828px;
+  height: 828px;
+  fill: #fff;
+  fill-opacity: 0.5;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.constellation polyline { fill: none; }
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.label {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* The sign's symbol in a gold tile (the careers slides use a job icon). */
+.glyph {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-family: var(--glyphs);
+  font-size: 46px;
+  line-height: 1;
+  box-shadow: 0 0 0 6px rgba(253, 230, 138, 0.25);
+}
+
+.title {
+  margin-top: 14px;
+  font-size: 104px;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: var(--gold);
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  opacity: 0.92;
+}
+
+/* Three across, two down, filling whatever the header and traits leave. */
+.team {
+  flex: 1;
+  min-height: 0;
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mon { position: relative; min-height: 0; }
+
+.mon img {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  object-fit: contain;
+  filter:
+    drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff)
+    drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
+    drop-shadow(0 8px 0 rgba(0, 0, 0, 0.3));
+}
+
+.mon.missing { display: grid; place-items: center; }
+
+.mon.missing::after {
+  content: 'sprite';
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0F172A;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Three traits where the careers slides have job photos. */
+.traits {
+  flex: none;
+  margin-top: 28px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.traits li {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  padding: 10px 12px;
+  border: 4px solid color-mix(in oklab, var(--bg) 55%, #fff);
+  border-radius: 24px;
+  background: color-mix(in oklab, var(--bg) 40%, transparent);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
+}
+
+.cta {
+  margin-top: 26px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* ---------- Follow line (cover + closing) ---------- */
+
+.follow {
+  flex: none;
+  padding: 18px 34px 17px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Cover ---------- */
+
+.cover {
+  align-items: center;
+  text-align: center;
+}
+
+/* "Part 1 of 3" above the headline: gold, where careers is dark. */
+.part-badge {
+  flex: none;
+  margin-bottom: 30px;
+  padding: 12px 34px 10px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
+}
+
+.cover h1 {
+  font-size: 114px;
+  font-weight: 900;
+  line-height: 0.93;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--gold);
+  -webkit-text-stroke: 20px var(--ink);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 10px 0 var(--ink));
+}
+
+/* The zodiac wheel behind the cover Pokémon; this part's signs glow gold. */
+.wheel {
+  position: absolute;
+  left: 486px;
+  top: 1190px;
+  width: 940px;
+  height: 940px;
+  transform: translate(-50%, -50%);
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 4;
+}
+
+.wheel text {
+  fill: rgba(255, 255, 255, 0.32);
+  stroke: none;
+  font-family: var(--glyphs);
+  font-size: 72px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.wheel text.on { fill: var(--gold); }
+
+.hero {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px 16px 24px;
+  object-fit: contain;
+  filter:
+    drop-shadow(10px 0 0 #fff) drop-shadow(-10px 0 0 #fff)
+    drop-shadow(0 10px 0 #fff) drop-shadow(0 -10px 0 #fff)
+    drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink))
+    drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink))
+    drop-shadow(0 14px 0 rgba(0, 0, 0, 0.3));
+}
+
+/* The four signs in this part, so people know if theirs is in it. */
+.cover-signs {
+  flex: none;
+  margin-top: 8px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  gap: 12px 14px;
+}
+
+.cover-signs li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px 9px 16px;
+  border: 4px solid #fff;
+  border-radius: 999px;
+  background: var(--c);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+.cover-signs span { font-family: var(--glyphs); font-size: 34px; font-weight: 400; }
+
+.cover .follow { margin-top: 22px; }
+
+/* ---------- Closing slide ---------- */
+
+.closing {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.glyphs { display: flex; gap: 18px; }
+
+.glyphs span {
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  background: var(--c);
+  font-family: var(--glyphs);
+  font-size: 68px;
+  line-height: 1;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
+}
+
+.closing h1 {
+  margin-top: 56px;
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--gold);
+  text-wrap: balance;
+}
+
+.closing p {
+  margin-top: 40px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #CBD5E1;
+  text-wrap: balance;
+}
+
+.closing .follow {
+  margin-top: 56px;
+  color: var(--ink);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+}

@@ -1,27 +1,43 @@
-# Pokémon Career Team
+# Pokémon Team Series
 
-A TikTok photo-slideshow series: "Your Pokémon team based on your job", released in parts. Each part is a cover, six jobs and a closing slide, built as HTML and exported to 1080×1920 PNGs. Sprites and type data come from [PokéAPI](https://pokeapi.co).
+TikTok photo-slideshow series of "your Pokémon team based on …", released in parts. Slides are built as HTML and exported to 1080×1920 PNGs. Sprites and type data come from [PokéAPI](https://pokeapi.co).
 
-**Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Every part stays listed down the left side with the jobs it covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that went with it.
+**Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Every series and part stays listed down the left side with what it covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it.
+
+### Zodiac signs (3 parts)
+
+"Your zodiac sign's Pokémon team". Each part is a cover, four signs and a closing slide, in a night-sky look: the sign's constellation behind its team and three personality traits where the careers slides have job photos.
+
+| Part | Signs |
+| --- | --- |
+| 1 | Aries, Taurus, Gemini, Cancer |
+| 2 | Leo, Virgo, Libra, Scorpio |
+| 3 | Sagittarius, Capricorn, Aquarius, Pisces |
+
+### Careers
+
+"Your Pokémon team based on your job". Each part is a cover, six jobs and a closing slide.
 
 | Part | Jobs |
 | --- | --- |
 | 1 | IT Worker, Nurse, Teacher, Chef, Construction Worker, Office Worker |
 | 2 | 911 Dispatcher, Ranch Worker, Barista, Electrician, Flight Attendant, Lifeguard |
 
-Careers never repeat: `npm run build` stops if a job title from an earlier part comes back.
+Nothing repeats inside a series: `npm run build` stops if a job (or sign) from an earlier part comes back.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `scripts/parts/part-<n>.mjs` | One part's content: jobs, teams, colors, cover, closing text and its TikTok title and description |
-| `scripts/slides-data.mjs` | The list of parts, plus shared type colors and icons |
-| `slides/part-<n>/*.html` | One HTML file per slide (generated; all parts share `slides/slides.css`) |
-| `export/part-<n>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-part-<n>.zip` |
+| `scripts/parts/part-<n>.mjs` | One careers part: jobs, teams, colors, cover, closing text and its TikTok title and description |
+| `scripts/zodiac/part-<n>.mjs` | One zodiac part: signs, teams, traits, colors, cover and TikTok copy |
+| `scripts/slides-data.mjs` | Every series and its parts (which part the home page shows), plus shared icons |
+| `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`, `zodiac.mjs`, which also holds sign dates and constellations) |
+| `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css` for zodiac) |
+| `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers and `zodiac-part-<n>` for zodiac |
 | `sprites/*.png` | PokéAPI artwork, one per Pokémon (`porygon-z.png`, `sirfetchd.png`, …) |
 | `photos/part-<n>/*.jpg` | Three real-life photos per job from [Pexels](https://www.pexels.com) (free to use), shown under each team |
-| `part-<n>.html`, `index.html`, `assets/` | The website: one page per part, with `index.html` showing the newest part (generated), plus its CSS/JS |
+| `<slug>.html`, `index.html`, `assets/` | The website: one page per part, with `index.html` showing the newest series' next part (generated), plus its CSS/JS |
 
 ## Making changes
 
@@ -30,7 +46,7 @@ npm install                  # first time only
 npx playwright install chromium
 ```
 
-Edit a part in `scripts/parts/`, then:
+Edit a part in `scripts/parts/` or `scripts/zodiac/`, then:
 
 ```bash
 npm run all
@@ -40,14 +56,18 @@ That runs three steps, which you can also run on their own:
 
 - `npm run sprites` downloads any missing sprites from PokéAPI and checks every typing against the API.
 - `npm run build` regenerates every part's slides and the website pages.
-- `npm run export` renders every slide to `export/part-<n>/*.png` with Playwright, rebuilds each part's `.zip`, and warns about anything that lands under TikTok's UI.
+- `npm run export` renders every slide to `export/<slug>/*.png` with Playwright, rebuilds each part's `.zip`, and warns about anything that lands under TikTok's UI.
 
 ### Starting a new part
 
 1. Add `frozen: true` to the previous part once it's posted. Frozen parts are never rebuilt or re-exported, so they stay exactly as posted (each part keeps its own copy of `slides.css`). New features only go into the new part.
-2. Copy `scripts/parts/part-1.mjs` to the next number (for example `part-2.mjs`) and swap in the new jobs, teams, colors and cover Pokémon.
-3. Import it in `scripts/slides-data.mjs` and add it to the end of `PARTS`.
-4. Run `npm run all`. The new part gets its own page, becomes the home page, and joins the list on the left.
+2. Copy the series' last part file to the next number (for example `scripts/parts/part-3.mjs`) and swap in the new jobs, teams, colors and cover Pokémon.
+3. Import it in `scripts/slides-data.mjs` and add it to the end of that series' `parts`.
+4. Run `npm run all`. The new part gets its own page and joins the list on the left.
+
+### Starting a new series
+
+Add an entry at the top of `SERIES_LIST` in `scripts/slides-data.mjs` with its own folder of part files, a slide template in `scripts/templates/` and a stylesheet in `slides/`. Older series aren't touched.
 
 ## TikTok safe zones
 

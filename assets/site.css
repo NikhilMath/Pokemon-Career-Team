@@ -137,6 +137,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--c);
 }
 
+/* Each series gets its own heading and list of parts. */
+.series + .series { margin-top: 8px; }
+
 .part.upcoming { border-style: dashed; }
 .part.upcoming:hover { background: none; }
 .part.upcoming p { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.4; }

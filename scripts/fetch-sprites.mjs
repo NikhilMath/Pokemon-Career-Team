@@ -97,7 +97,7 @@ const fetched = [];
 // than one team).
 const team = new Map();
 for (const part of PARTS) {
-  for (const job of part.jobs) for (const [name, types] of job.team) team.set(name, types);
+  for (const item of part.items) for (const [name, types] of item.team) team.set(name, types);
 }
 
 const problems = [];
