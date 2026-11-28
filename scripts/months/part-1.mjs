@@ -10,13 +10,13 @@ export default {
     title: "Your birth month's Pokémon team, Part 1",
     description: `Is your birth month in Part 1? The months are in a random order, so keep swiping.
 
-August: It's the dog days of summer, so Houndoom, Yamper and Lycanroc are here, and Maractus and Sandaconda can handle the hottest month.
+August: It's the dog days of summer, so the legendary dog Entei is here with Houndoom, Yamper and Lycanroc, and Maractus and Sandaconda can handle the hottest month.
 
-October: Gourgeist is the jack-o'-lantern, Chandelure lights the haunted house, Crobat is the bat, and Banette is the creepy doll in the attic.
+October: Gourgeist is the jack-o'-lantern, Chandelure lights the haunted house, Crobat is the bat, and Giratina came straight from the Distortion World.
 
-March: Chansey carries a lucky egg for St. Patrick's Day, Leafeon and Celebi are wearing green, and Tornadus and Whimsicott are the March wind.
+March: Chansey carries a lucky egg for St. Patrick's Day, Leafeon and Snivy are wearing green, and the legendary Tornadus is the March wind.
 
-January: Glaceon and Beartic love the cold, Snom is bundled up, and Hariyama is at the gym for its New Year's resolution (until February).
+January: Articuno brings the blizzard, Glaceon and Beartic love the cold, Snom is bundled up, and Hariyama is at the gym for its New Year's resolution (until February).
 
 Did your month get the right team? Tell me in the comments. Part 2 has May, December, February and June. Follow so you don't miss it.`,
   },
@@ -40,7 +40,7 @@ Did your month get the right team? Tell me in the comments. Part 2 has May, Dece
         ['Lycanroc', ['Rock']],
         ['Maractus', ['Grass']],
         ['Sandaconda', ['Ground']],
-        ['Heatmor', ['Fire']],
+        ['Entei', ['Fire']],
       ],
     },
     {
@@ -54,7 +54,7 @@ Did your month get the right team? Tell me in the comments. Part 2 has May, Dece
         ['Chandelure', ['Ghost', 'Fire']],
         ['Spiritomb', ['Ghost', 'Dark']],
         ['Crobat', ['Poison', 'Flying']],
-        ['Houndstone', ['Ghost']],
+        ['Giratina', ['Ghost', 'Dragon']],
       ],
     },
     {
@@ -67,7 +67,7 @@ Did your month get the right team? Tell me in the comments. Part 2 has May, Dece
         ['Leafeon', ['Grass']],
         ['Whimsicott', ['Grass', 'Fairy']],
         ['Tornadus', ['Flying']],
-        ['Celebi', ['Psychic', 'Grass']],
+        ['Snivy', ['Grass']],
         ['Smoliv', ['Grass', 'Normal']],
       ],
     },
@@ -81,7 +81,7 @@ Did your month get the right team? Tell me in the comments. Part 2 has May, Dece
         ['Beartic', ['Ice']],
         ['Snom', ['Ice', 'Bug']],
         ['Piloswine', ['Ice', 'Ground']],
-        ['Cetitan', ['Ice']],
+        ['Articuno', ['Ice', 'Flying']],
         ['Hariyama', ['Fighting']],
       ],
     },

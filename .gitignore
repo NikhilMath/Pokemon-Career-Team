@@ -1,2 +1,4 @@
 node_modules/
 .DS_Store
+# Finder/iCloud duplicate copies ("file 2.zip")
+* 2.*

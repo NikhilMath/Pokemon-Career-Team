@@ -10,13 +10,13 @@ export default {
     title: "Your birth month's Pokémon team, Part 3",
     description: `Is your birth month in Part 3? The months are in a random order, so keep swiping.
 
-September: Kadabra is studying, Applin is the apple for the teacher, Nuzleaf is the first leaf to fall, and Ursaluna is out under the harvest moon.
+September: Uxie is the legendary of knowledge, Kadabra is studying, Applin is the apple for the teacher, Nuzleaf is the first leaf to fall, and Ursaluna is out under the harvest moon.
 
-November: Greedent and Swalot are going back for thirds, Tropius brought the fruit, Dachsbun is the dinner rolls, and Furret is napping it off.
+November: Calyrex is literally the King of Bountiful Harvest, Greedent and Swalot are going back for thirds, Tropius brought the fruit, Dachsbun is the dinner rolls, and Furret is napping it off.
 
-July: Voltorb is the fireworks, Braviary is the bald eagle, Torkoal and Camerupt are the heat wave, and Vanillish is the ice cream that saves you.
+July: Voltorb is the fireworks, Braviary is the bald eagle, Moltres and Torkoal are the heat wave, and Vanillish is the ice cream that saves you.
 
-April: Politoed and Lotad love April showers, Mimikyu and Impidimp are pulling April Fools' pranks, and Buneary and Togepi are the Easter bunny and the egg.
+April: Kyogre brings the April showers, Politoed loves the rain, Mimikyu and Impidimp are pulling April Fools' pranks, and Buneary and Togepi are the Easter bunny and the egg.
 
 Did your month get the right team? Tell me in the comments. That's all 12 months. Comment what series I should do next and follow so you don't miss it.`,
   },
@@ -40,7 +40,7 @@ Did your month get the right team? Tell me in the comments. That's all 12 months
         ['Ursaluna', ['Ground', 'Normal']],
         ['Nuzleaf', ['Grass', 'Dark']],
         ['Rowlet', ['Grass', 'Flying']],
-        ['Hatenna', ['Psychic']],
+        ['Uxie', ['Psychic']],
       ],
     },
     {
@@ -54,7 +54,7 @@ Did your month get the right team? Tell me in the comments. That's all 12 months
         ['Swalot', ['Poison']],
         ['Furret', ['Normal']],
         ['Dachsbun', ['Fairy']],
-        ['Teddiursa', ['Normal']],
+        ['Calyrex', ['Psychic', 'Grass']],
       ],
     },
     {
@@ -68,7 +68,7 @@ Did your month get the right team? Tell me in the comments. That's all 12 months
         ['Torkoal', ['Fire']],
         ['Flareon', ['Fire']],
         ['Vanillish', ['Ice']],
-        ['Camerupt', ['Fire', 'Ground']],
+        ['Moltres', ['Fire', 'Flying']],
       ],
     },
     {
@@ -78,7 +78,7 @@ Did your month get the right team? Tell me in the comments. That's all 12 months
       subtitle: 'Rain showers, pranks and Easter eggs',
       team: [
         ['Politoed', ['Water']],
-        ['Lotad', ['Water', 'Grass']],
+        ['Kyogre', ['Water']],
         ['Mimikyu', ['Ghost', 'Fairy']],
         ['Impidimp', ['Dark', 'Fairy']],
         ['Buneary', ['Normal']],
