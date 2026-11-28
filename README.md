@@ -44,7 +44,7 @@ TikTok draws its own UI over the edges of a photo post, so all slide content sta
 | Bottom | 480px | Username, caption, sound and the bottom bar |
 | Left | 72px | Edge margin |
 
-`npm run export` flags any element that crosses those lines. Only solid backgrounds and the faint Pokéball watermark on the cover run into them. On the website, **Show TikTok zones** overlays the zones on any slide.
+`npm run export` flags any element that crosses those lines. Only solid backgrounds and the faint Pokéball watermark on the cover run into them.
 
 Commit and push to `main`, and GitHub Pages picks it up within a minute or two.
 

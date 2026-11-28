@@ -1,12 +1,28 @@
 // Writes slides/*.html (one file per slide) and the website's index.html
 // from slides-data.mjs.
 
-import { writeFile, mkdir, readdir, rm } from 'node:fs/promises';
+import { writeFile, mkdir, readdir, rm, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { SERIES_TITLE, TYPE_COLORS, ICONS, COVER, JOBS, CLOSING, spriteSlug } from './slides-data.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
+
+// Cache-busting: GitHub Pages lets browsers keep files for 10 minutes, so
+// every asset URL on the site carries a hash of whatever it's made from.
+// A new build changes the hash and phones/browsers fetch the fresh file.
+async function hashOf(paths) {
+  const h = createHash('sha1');
+  for (const p of paths) h.update(await readFile(join(ROOT, p)).catch(() => ''));
+  return h.digest('hex').slice(0, 8);
+}
+const spriteFiles = (await readdir(join(ROOT, 'sprites')).catch(() => []))
+  .filter((f) => f.endsWith('.png')).sort().map((f) => `sprites/${f}`);
+// The PNGs are rendered from the slide data, template, styles and sprites.
+const V_SLIDES = await hashOf(['scripts/slides-data.mjs', 'scripts/build.mjs', 'slides/slides.css', ...spriteFiles]);
+const V_CSS = await hashOf(['assets/site.css']);
+const V_JS = await hashOf(['assets/site.js']);
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -95,7 +111,7 @@ const indexPage = () => `<!doctype html>
 <meta name="description" content="${SLIDES.length} TikTok slideshow slides. Download every slide at 1080×1920.">
 <meta name="theme-color" content="#0F172A">
 ${FONT_LINKS}
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=${V_CSS}">
 </head>
 <body>
 <header class="intro">
@@ -104,7 +120,7 @@ ${FONT_LINKS}
   <p>${SLIDES.length} slides for a TikTok photo slideshow, each one at TikTok’s full 1080×1920 size.</p>
   <div class="actions">
     <button class="btn primary" id="save-all" type="button" hidden>Save all to Photos</button>
-    <a class="btn primary" id="zip-all" href="export/pokemon-team-slides.zip" download>Download all ${SLIDES.length} (.zip)</a>
+    <a class="btn primary" id="zip-all" href="export/pokemon-team-slides.zip?v=${V_SLIDES}" download="pokemon-team-slides.zip">Download all ${SLIDES.length} (.zip)</a>
   </div>
 </header>
 
@@ -113,12 +129,9 @@ ${FONT_LINKS}
     <button class="nav prev" type="button" aria-label="Previous slide">&larr;</button>
     <div class="phone">
       <div class="track" id="track" tabindex="0">
-${SLIDES.map((s, i) => `        <figure class="frame" data-label="${esc(s.label)}" data-png="export/${s.file}.png">
-          <img src="export/${s.file}.png" width="1080" height="1920" alt="Slide ${i + 1}: ${esc(s.label)}"${i ? ' loading="lazy"' : ''}>
+${SLIDES.map((s, i) => `        <figure class="frame" data-label="${esc(s.label)}" data-png="export/${s.file}.png?v=${V_SLIDES}">
+          <img src="export/${s.file}.png?v=${V_SLIDES}" width="1080" height="1920" alt="Slide ${i + 1}: ${esc(s.label)}"${i ? ' loading="lazy"' : ''}>
         </figure>`).join('\n')}
-      </div>
-      <div class="zones" aria-hidden="true">
-        <span class="z-top">Tabs</span><span class="z-right">Buttons</span><span class="z-bottom">Caption &amp; username</span><span class="z-left"></span>
       </div>
     </div>
     <button class="nav next" type="button" aria-label="Next slide">&rarr;</button>
@@ -130,8 +143,7 @@ ${SLIDES.map((s, i) => `      <button type="button" role="tab" style="--c:${s.co
       <h2 id="current-label">${esc(SLIDES[0].label)}</h2>
       <div class="actions">
         <button class="btn" id="save-one" type="button" hidden>Save to Photos</button>
-        <a class="btn" id="download-one" href="export/${SLIDES[0].file}.png" download>Download PNG</a>
-        <button class="btn ghost" id="zones-toggle" type="button" aria-pressed="false">Show TikTok zones</button>
+        <a class="btn" id="download-one" href="export/${SLIDES[0].file}.png?v=${V_SLIDES}" download="${SLIDES[0].file}.png">Download PNG</a>
         <a class="btn ghost" id="open-one" href="slides/${SLIDES[0].file}.html" target="_blank" rel="noopener">Open HTML</a>
       </div>
     </div>
@@ -142,10 +154,10 @@ ${SLIDES.map((s, i) => `      <button type="button" role="tab" style="--c:${s.co
     <ol class="grid">
 ${SLIDES.map((s, i) => `      <li>
         <button class="thumb" type="button" data-index="${i}" aria-label="Show slide ${i + 1}">
-          <img src="export/${s.file}.png" width="1080" height="1920" alt="" loading="lazy">
+          <img src="export/${s.file}.png?v=${V_SLIDES}" width="1080" height="1920" alt="" loading="lazy">
         </button>
         <p><span>${i + 1}</span> ${esc(s.label)}</p>
-        <a href="export/${s.file}.png" download>Download</a>
+        <a href="export/${s.file}.png?v=${V_SLIDES}" download="${s.file}.png">Download</a>
       </li>`).join('\n')}
     </ol>
   </section>
@@ -155,7 +167,7 @@ ${SLIDES.map((s, i) => `      <li>
   <p>Sprites and type data from <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>. Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak. Fan-made, not affiliated.</p>
 </footer>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=${V_JS}"></script>
 </body>
 </html>
 `;

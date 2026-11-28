@@ -13,7 +13,7 @@
   const saveAll = document.getElementById('save-all');
   const zipAll = document.getElementById('zip-all');
 
-  const fileName = (png) => png.split('/').pop();
+  const fileName = (png) => png.split('?')[0].split('/').pop();
   let current = 0;
 
   function show(i) {
@@ -23,7 +23,7 @@
     label.textContent = text;
     downloadOne.href = png;
     downloadOne.setAttribute('download', fileName(png));
-    openOne.href = png.replace('export/', 'slides/').replace(/\.png$/, '.html');
+    openOne.href = png.split('?')[0].replace('export/', 'slides/').replace(/\.png$/, '.html');
     prev.disabled = i === 0;
     next.disabled = i === frames.length - 1;
     dots.forEach((d, n) => d.setAttribute('aria-selected', String(n === i)));
@@ -62,13 +62,6 @@
   window.addEventListener('resize', () => go(current, false));
 
   show(0);
-
-  const zonesToggle = document.getElementById('zones-toggle');
-  zonesToggle.addEventListener('click', () => {
-    const on = document.querySelector('.phone').classList.toggle('show-zones');
-    zonesToggle.setAttribute('aria-pressed', String(on));
-    zonesToggle.textContent = on ? 'Hide TikTok zones' : 'Show TikTok zones';
-  });
 
   // On phones, the share sheet's "Save Image(s)" puts slides straight into
   // the camera roll, which is where TikTok's photo picker looks.
