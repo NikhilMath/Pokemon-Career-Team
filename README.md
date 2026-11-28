@@ -7,6 +7,9 @@ A TikTok photo-slideshow series: "Your Pokémon team based on your job", release
 | Part | Jobs |
 | --- | --- |
 | 1 | IT Worker, Nurse, Teacher, Chef, Construction Worker, Office Worker |
+| 2 | 911 Dispatcher, Ranch Worker, Barista, Electrician, Flight Attendant, Lifeguard |
+
+Careers never repeat: `npm run build` stops if a job title from an earlier part comes back.
 
 ## Layout
 

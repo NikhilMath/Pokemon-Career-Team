@@ -85,16 +85,21 @@ const POKEBALL = `<svg class="pokeball bleed" viewBox="0 0 100 100" fill="none" 
     <circle cx="50" cy="50" r="45"/><path d="M5 50h31M64 50h31"/><circle cx="50" cy="50" r="13"/>
   </svg>`;
 
-const coverSlide = ({ title, cover }) => slidePage(`${title} (cover)`, `<main class="slide cover" style="--bg:${cover.bg};--fg:#FFFFFF">
+// On the cover and closing slide: follow so you see the next part.
+const follow = (n) => `<p class="follow">Follow so you don’t miss Part ${n + 1}</p>`;
+
+const coverSlide = ({ n, title, cover }) => slidePage(`${title} (cover)`, `<main class="slide cover" style="--bg:${cover.bg};--fg:#FFFFFF">
   ${POKEBALL}
   <h1>${cover.lines.map(esc).join('<br>')}</h1>
   <img class="hero" src="../../sprites/cover-${spriteSlug(cover.pokemon)}.png" alt="${esc(cover.pokemon)}">
+  ${follow(n)}
 </main>`);
 
-const closingSlide = ({ jobs, closing }) => slidePage(closing.headline, `<main class="slide closing" style="--bg:${closing.bg};--fg:#FFFFFF">
+const closingSlide = ({ n, jobs, closing }) => slidePage(closing.headline, `<main class="slide closing" style="--bg:${closing.bg};--fg:#FFFFFF">
   <div class="bars" aria-hidden="true">${jobs.map((j) => `<span style="--c:${j.bg}"></span>`).join('')}</div>
   <h1>${esc(closing.headline)}</h1>
   <p>${esc(closing.sub)}</p>
+  ${follow(n)}
 </main>`);
 
 const slidesOf = (part) => [

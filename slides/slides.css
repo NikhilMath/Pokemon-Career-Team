@@ -148,6 +148,24 @@ body {
   text-align: center;
 }
 
+/* ---------- Follow line (cover + closing) ---------- */
+
+.follow {
+  position: relative;
+  flex: none;
+  padding: 18px 34px 17px;
+  border-radius: 999px;
+  background: #fff;
+  color: #1C1917;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.22);
+}
+
+.cover .follow { margin-top: 20px; }
+
+
 /* ---------- Cover ---------- */
 
 .cover {
@@ -229,4 +247,13 @@ body {
   line-height: 1.3;
   color: #CBD5E1;
   text-wrap: balance;
+}
+
+/* After the .closing p rule so the pill keeps its own look. */
+.closing .follow {
+  margin-top: 56px;
+  color: #1C1917;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
 }
