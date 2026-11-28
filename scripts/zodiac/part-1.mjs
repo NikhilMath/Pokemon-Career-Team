@@ -5,19 +5,12 @@
 export default {
   title: 'Your zodiac sign’s Pokémon team',
 
+  // No signs named here: people should swipe to find theirs.
   tiktok: {
     title: "Your zodiac sign's Pokémon team, Part 1",
-    description: `Find your sign. This is Part 1 of 3.
+    description: `Your zodiac sign's Pokémon team, Part 1 of 3. Is your sign in this one? Swipe to find out.
 
-Aries: Rampardos headbutts first and thinks later, Talonflame always moves first, and Scrafty is ready to fight anyone.
-
-Taurus: Bouffalant will not budge, Munchlax is always snacking, and Gimmighoul only wants the finer things.
-
-Gemini: Plusle and Minun are the twins, Girafarig has two heads and two opinions, and Zoroark is a different person every day.
-
-Cancer: Kingler has a hard shell and a soft heart, Sobble cries at every movie, and Dwebble never leaves home without its home.
-
-Did I get your sign right? Tell me in the comments. Part 2 has Leo, Virgo, Libra and Scorpio. Follow so you don't miss it.`,
+Did your sign get the right team? Tell me in the comments. Not in this part? Follow so you don't miss Part 2.`,
   },
 
   // Jirachi, the wishing star. Its full-size artwork is fetched by `npm run sprites`.

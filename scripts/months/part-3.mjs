@@ -6,19 +6,12 @@
 export default {
   title: 'Your birth month’s Pokémon team',
 
+  // No months named here: people should swipe to find theirs.
   tiktok: {
     title: "Your birth month's Pokémon team, Part 3",
-    description: `Is your birth month in Part 3? The months are in a random order, so keep swiping.
+    description: `Part 3 of 3, the last four months. If you haven't found yours yet, it's in here.
 
-September: Uxie is the legendary of knowledge, Kadabra is studying, Applin is the apple for the teacher, Nuzleaf is the first leaf to fall, and Ursaluna is out under the harvest moon.
-
-November: Calyrex is literally the King of Bountiful Harvest, Greedent and Swalot are going back for thirds, Tropius brought the fruit, Dachsbun is the dinner rolls, and Furret is napping it off.
-
-July: Voltorb is the fireworks, Braviary is the bald eagle, Moltres and Torkoal are the heat wave, and Vanillish is the ice cream that saves you.
-
-April: Kyogre brings the April showers, Politoed loves the rain, Mimikyu and Impidimp are pulling April Fools' pranks, and Buneary and Togepi are the Easter bunny and the egg.
-
-Did your month get the right team? Tell me in the comments. That's all 12 months. Comment what series I should do next and follow so you don't miss it.`,
+That's all 12 months. Which one got the best team? Comment what series I should do next and follow so you don't miss it.`,
   },
 
   cover: {

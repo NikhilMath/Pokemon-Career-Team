@@ -6,19 +6,12 @@
 export default {
   title: 'Your birth month’s Pokémon team',
 
+  // No months named here: people should swipe to find theirs.
   tiktok: {
     title: "Your birth month's Pokémon team, Part 2",
-    description: `Is your birth month in Part 2? The months are in a random order, so keep swiping.
+    description: `Part 2 of 3. The months are in a random order, so is yours in this one? Swipe to find out.
 
-May: Xerneas makes everything bloom, Roserade and Flabébé are May flowers, Ribombee and Vespiquen are busy pollinating, and Vivillon is the first butterfly of the year.
-
-December: Delibird delivers the presents, Stantler is the reindeer, Abomasnow is the Christmas tree, Chingling is jingle bells, and Regice is the snowman.
-
-February: Enamorus is the legendary of love, Luvdisc is a literal heart, Smoochum wants a kiss, Swoobat has a heart-shaped nose, and Spritzee is the perfume for date night.
-
-June: Groudon and Sunflora bring the summer sun, Wingull is the seagull stealing your fries, and Pyukumuku is what you step on at the beach.
-
-Did your month get the right team? Tell me in the comments. Part 3 has September, November, July and April. Follow so you don't miss it.`,
+Did your month get the right team? Tell me in the comments. Still waiting on yours? Follow so you don't miss Part 3.`,
   },
 
   cover: {

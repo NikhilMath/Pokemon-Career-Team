@@ -3,11 +3,16 @@
 // cover with a Part badge and a closing slide), styled as a calendar: each
 // month is in its birthstone's color with a tear-off calendar page for an
 // icon, a big faint month number behind the team, and the month's
-// birthstone, flower and season on white cards under it. The months come
-// in a random order across the parts, so the cover asks if yours is in it.
+// birthstone, flower and season on white cards under it. Titles are set in
+// Shrikhand. The months come in a random order across the parts, and the
+// cover, closing slide and caption never say which months are in a part,
+// so people swipe through hoping theirs comes up.
 
 import { spriteSlug } from '../slides-data.mjs';
-import { esc, slidePage, member } from './common.mjs';
+import { esc, slidePage, member, fontLink } from './common.mjs';
+
+// The series' display font, for the cover, month names and closing.
+const DISPLAY = fontLink('Shrikhand');
 
 // Seasons are the Northern Hemisphere's.
 export const MONTHS = {
@@ -52,7 +57,7 @@ ${it.team.map(member).join('\n')}
     <div><dt>Season</dt><dd>${esc(m.season)}</dd></div>
   </dl>
   <footer class="cta">Comment your birthday if this is your team.</footer>
-</main>`);
+</main>`, DISPLAY);
 };
 
 // A faint month grid behind the cover Pokémon.
@@ -64,29 +69,28 @@ const follow = (part) => part.n < part.series.total
   ? `<p class="follow">Follow so you don’t miss Part ${part.n + 1}</p>`
   : '<p class="follow">Follow for the next series</p>';
 
+// The cover is one big wall-calendar page with the cover Pokémon on it.
 export const coverSlide = (part) => slidePage(`${part.title} (cover)`, `<main class="slide cover" style="--bg:${part.cover.bg}">
   ${grid()}
-  <p class="part-badge">Part ${part.n} of ${part.series.total}</p>
-  <h1>${part.cover.lines.map(esc).join('<br>')}</h1>
+  <div class="calendar">
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="cal-head">Part ${part.n} of ${part.series.total}</p>
+    <h1>${part.cover.lines.map(esc).join(' ')}</h1>
+    <img class="hero" src="../../sprites/cover-${spriteSlug(part.cover.pokemon)}.png" alt="${esc(part.cover.pokemon)}">
+  </div>
   <p class="random">Is your month in this part?</p>
-  <img class="hero" src="../../sprites/cover-${spriteSlug(part.cover.pokemon)}.png" alt="${esc(part.cover.pokemon)}">
-  <ul class="cover-months">
-${part.months.map((it) => `    <li style="--c:${it.bg}">${esc(it.month)}</li>`).join('\n')}
-  </ul>
   ${follow(part)}
-</main>`);
+</main>`, DISPLAY);
 
-const list = (names) => `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
-
+// Shows this part's months (already seen) but never what's next.
 export const closingSlide = (part) => {
-  const next = part.series.parts[part.n];
-  const headline = next ? `${list(next.months.map((it) => it.month))} are next` : 'That’s all 12 months';
+  const headline = part.n < part.series.total ? 'Is your month next?' : 'That’s all 12 months';
   return slidePage(headline, `<main class="slide closing" style="--bg:${part.closing.bg}">
   <div class="pages">${part.months.map((it) => page(it.month, it.bg)).join('')}</div>
   <h1>${esc(headline)}</h1>
   <p>${esc(part.closing.sub)}</p>
   ${follow(part)}
-</main>`);
+</main>`, DISPLAY);
 };
 
 export const siteCredits = () => '';

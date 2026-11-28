@@ -6,19 +6,12 @@
 export default {
   title: 'Your birth month’s Pokémon team',
 
+  // No months named here: people should swipe to find theirs.
   tiktok: {
     title: "Your birth month's Pokémon team, Part 1",
-    description: `Is your birth month in Part 1? The months are in a random order, so keep swiping.
+    description: `Your birth month's Pokémon team, Part 1 of 3. The months are in a random order, so is yours in this one? Swipe to find out.
 
-August: It's the dog days of summer, so the legendary dog Entei is here with Houndoom, Yamper and Lycanroc, and Maractus and Sandaconda can handle the hottest month.
-
-October: Gourgeist is the jack-o'-lantern, Chandelure lights the haunted house, Crobat is the bat, and Giratina came straight from the Distortion World.
-
-March: Chansey carries a lucky egg for St. Patrick's Day, Leafeon and Snivy are wearing green, and the legendary Tornadus is the March wind.
-
-January: Articuno brings the blizzard, Glaceon and Beartic love the cold, Snom is bundled up, and Hariyama is at the gym for its New Year's resolution (until February).
-
-Did your month get the right team? Tell me in the comments. Part 2 has May, December, February and June. Follow so you don't miss it.`,
+Did your month get the right team? Tell me in the comments. Not in this part? Follow so you don't miss Part 2.`,
   },
 
   cover: {

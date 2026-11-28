@@ -3,6 +3,8 @@
 // cover with a Part badge and a closing slide), but set in a night sky:
 // every slide has a star field, each sign's constellation sits behind its
 // team, and three personality traits take the place of the job photos.
+// The cover, closing slide and caption never say which signs are in a
+// part, so people swipe through hoping theirs comes up.
 
 import { spriteSlug } from '../slides-data.mjs';
 import { esc, slidePage, member } from './common.mjs';
@@ -78,18 +80,15 @@ ${s.traits.map((t) => `    <li>${esc(t)}</li>`).join('\n')}
   <footer class="cta">Tag ${article(s.sign)} ${esc(s.sign)} who needs to see this.</footer>
 </main>`);
 
-// The 12 signs around the cover Pokémon, this part's four lit up.
-const wheel = (part) => {
-  const all = Object.keys(SIGNS);
-  const here = new Set(part.signs.map((s) => s.sign));
-  return `<svg class="wheel bleed" viewBox="-500 -500 1000 1000" aria-hidden="true">
+// The 12 signs around the cover Pokémon. None is singled out: the cover
+// never says which signs are in the part.
+const wheel = () => `<svg class="wheel bleed" viewBox="-500 -500 1000 1000" aria-hidden="true">
     <circle r="440"/><circle r="300"/>
-    ${all.map((sign, i) => {
+    ${Object.keys(SIGNS).map((sign, i) => {
       const a = ((i + 0.5) / 12) * 2 * Math.PI - Math.PI / 2;
-      return `<text x="${(380 * Math.cos(a)).toFixed(1)}" y="${(380 * Math.sin(a)).toFixed(1)}"${here.has(sign) ? ' class="on"' : ''}>${glyph(sign)}</text>`;
+      return `<text x="${(380 * Math.cos(a)).toFixed(1)}" y="${(380 * Math.sin(a)).toFixed(1)}">${glyph(sign)}</text>`;
     }).join('')}
   </svg>`;
-};
 
 // On the cover and closing slide: follow so you see the next part (or the
 // next series, after the last part).
@@ -99,21 +98,17 @@ const follow = (part) => part.n < part.series.total
 
 export const coverSlide = (part) => slidePage(`${part.title} (cover)`, `<main class="slide cover" style="--bg:${part.cover.bg}">
   ${sky(`cover-${part.n}`, 180)}
-  ${wheel(part)}
+  ${wheel()}
   <p class="part-badge">Part ${part.n} of ${part.series.total}</p>
   <h1>${part.cover.lines.map(esc).join('<br>')}</h1>
   <img class="hero" src="../../sprites/cover-${spriteSlug(part.cover.pokemon)}.png" alt="${esc(part.cover.pokemon)}">
-  <ul class="cover-signs">
-${part.signs.map((s) => `    <li style="--c:${s.bg}"><span aria-hidden="true">${glyph(s.sign)}</span>${esc(s.sign)}</li>`).join('\n')}
-  </ul>
+  <p class="ask">Is your sign in this part?</p>
   ${follow(part)}
 </main>`);
 
-const list = (names) => names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
-
 export const closingSlide = (part) => {
-  const next = part.series.parts[part.n];
-  const headline = next ? `${list(next.signs.map((s) => s.sign))} are next` : 'That’s all 12 signs';
+  // Never says which signs come next, so people keep watching for theirs.
+  const headline = part.n < part.series.total ? 'Is your sign next?' : 'That’s all 12 signs';
   return slidePage(headline, `<main class="slide closing" style="--bg:${part.closing.bg}">
   ${sky(`closing-${part.n}`, 180)}
   <div class="glyphs" aria-hidden="true">${part.signs.map((s) => `<span style="--c:${s.bg}">${glyph(s.sign)}</span>`).join('')}</div>

@@ -3,19 +3,12 @@
 export default {
   title: 'Your zodiac sign’s Pokémon team',
 
+  // No signs named here: people should swipe to find theirs.
   tiktok: {
     title: "Your zodiac sign's Pokémon team, Part 2",
-    description: `Part 2 of 3: Leo, Virgo, Libra and Scorpio. Find your sign.
+    description: `Part 2 of 3. Is your sign in this one? Swipe to find out.
 
-Leo: Pyroar is the king of the jungle, Solgaleo is literally the sun, and Cinderace is always showing off.
-
-Virgo: Metagross has a plan for the plan, Leavanny sews everything by hand, and Indeedee already cleaned up after you.
-
-Libra: Milotic is the prettiest Pokémon there is, Bronzong keeps everything in balance, and Butterfree still can't pick a restaurant.
-
-Scorpio: Drapion has the scorpion stinger, Gengar is lurking in your shadow, and Umbreon only comes out at night.
-
-Did I get your sign right? Part 3 has Sagittarius, Capricorn, Aquarius and Pisces. Follow so you don't miss it.`,
+Did your sign get the right team? Tell me in the comments. Still waiting on yours? Follow so you don't miss Part 3.`,
   },
 
   // Solgaleo, the sun lion, for Leo's part.

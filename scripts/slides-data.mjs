@@ -11,6 +11,7 @@ import careers2 from './parts/part-2.mjs';
 import zodiac1 from './zodiac/part-1.mjs';
 import zodiac2 from './zodiac/part-2.mjs';
 import zodiac3 from './zodiac/part-3.mjs';
+import majors1 from './majors/part-1.mjs';
 import months1 from './months/part-1.mjs';
 import months2 from './months/part-2.mjs';
 import months3 from './months/part-3.mjs';
@@ -27,6 +28,17 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //             launched with
 //   total     how many parts the series has, if it's a fixed run
 const SERIES_LIST = [
+  {
+    id: 'majors',
+    name: 'College majors',
+    title: 'Your college major’s Pokémon team',
+    template: 'majors',
+    css: 'majors.css',
+    src: 'scripts/majors',
+    prefix: 'majors-part-',
+    parts: [majors1],
+    upcoming: 'Next up: the next most common majors.',
+  },
   {
     id: 'months',
     name: 'Birth months',
@@ -63,7 +75,7 @@ const SERIES_LIST = [
 ];
 
 // Each part learns its number, slug and series, and its slides (`items`:
-// jobs, signs or months) get a common `label` for the site.
+// jobs, signs, months or majors) get a common `label` for the site.
 export const SERIES = SERIES_LIST.map((s) => {
   const series = { ...s };
   series.parts = s.parts.map((p, i) => ({
@@ -72,7 +84,7 @@ export const SERIES = SERIES_LIST.map((s) => {
     slug: `${s.prefix}${i + 1}`,
     src: `${s.src}/part-${i + 1}.mjs`,
     series,
-    items: (p.jobs ?? p.signs ?? p.months).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month })),
+    items: (p.jobs ?? p.signs ?? p.months ?? p.majors).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major })),
   }));
   return series;
 });
@@ -126,6 +138,10 @@ export const ICONS = {
     '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
   briefcase:
     '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/>',
+  dna:
+    '<path d="M7 3c0 4.5 10 4.5 10 9s-10 4.5-10 9M17 3c0 4.5-10 4.5-10 9s10 4.5 10 9"/><path d="M8.5 6h7M8.5 18h7M10 9.3h4M10 14.7h4"/>',
+  brain:
+    '<path d="M12 5a3 3 0 0 0-5.6-1.2A3 3 0 0 0 4 8.2a3 3 0 0 0 0 5.6 3 3 0 0 0 2.4 4.4A3 3 0 0 0 12 19z"/><path d="M12 5a3 3 0 0 1 5.6-1.2A3 3 0 0 1 20 8.2a3 3 0 0 1 0 5.6 3 3 0 0 1-2.4 4.4A3 3 0 0 1 12 19z"/><path d="M12 5v14"/>',
 };
 
 // "Porygon-Z" -> "porygon-z", "Sirfetch'd" -> "sirfetchd"

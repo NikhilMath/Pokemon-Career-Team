@@ -3,19 +3,12 @@
 export default {
   title: 'Your zodiac sign’s Pokémon team',
 
+  // No signs named here: people should swipe to find theirs.
   tiktok: {
     title: "Your zodiac sign's Pokémon team, Part 3",
-    description: `Part 3 of 3: the last four signs. Find yours.
+    description: `Part 3 of 3, the last four signs. If you haven't found yours yet, it's in here.
 
-Sagittarius: Decidueye is the archer, Staraptor is booking another flight, and Ludicolo is the life of the party.
-
-Capricorn: Kingambit climbed its way to the top, Lucario never skips training, and Aggron hasn't taken a day off.
-
-Aquarius: Beheeyem might be an alien, no two Spinda are the same, and Iron Valiant came from the future.
-
-Pisces: Lumineon is the fish, Cresselia brings sweet dreams, and Wishiwashi is tiny alone but a whole school with friends.
-
-That's all 12 signs. Which one got the best team? Comment what I should do next and follow so you don't miss it.`,
+That's all 12 signs. Which one got the best team? Comment what series I should do next and follow so you don't miss it.`,
   },
 
   // Lunala, the moon, to close out the series.

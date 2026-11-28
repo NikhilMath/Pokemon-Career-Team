@@ -256,7 +256,6 @@ body {
   dominant-baseline: central;
 }
 
-.wheel text.on { fill: var(--gold); }
 
 .hero {
   flex: 1;
@@ -273,33 +272,19 @@ body {
     drop-shadow(0 14px 0 rgba(0, 0, 0, 0.3));
 }
 
-/* The four signs in this part, so people know if theirs is in it. */
-.cover-signs {
+/* A teaser instead of naming the signs in this part. */
+.ask {
   flex: none;
-  margin-top: 8px;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  justify-content: center;
-  gap: 12px 14px;
-}
-
-.cover-signs li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 22px 9px 16px;
-  border: 4px solid #fff;
+  margin-top: 6px;
+  padding: 10px 28px 9px;
+  border: 4px solid var(--gold);
   border-radius: 999px;
-  background: var(--c);
-  font-size: 32px;
+  color: var(--gold);
+  font-size: 36px;
   font-weight: 900;
-  line-height: 1;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+  line-height: 1.1;
+  background: rgba(7, 11, 31, 0.55);
 }
-
-.cover-signs span { font-family: var(--glyphs); font-size: 34px; font-weight: 400; }
 
 .cover .follow { margin-top: 22px; }
 
