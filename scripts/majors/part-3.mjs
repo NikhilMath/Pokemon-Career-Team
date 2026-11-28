@@ -27,13 +27,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Has watched every true crime documentary',
       bg: '#1E3A8A', icon: 'scale',
       notes: ['Law & Order', 'Forensics', 'Mock trials'],
+      // Cobalion leads the Swords of Justice, Detective Pikachu solves cases, Growlithe is Officer Jenny's partner, Meowth is Team Rocket, Honchkrow is the mob boss, Mightyena is the K9 unit.
       team: [
         ['Cobalion', ['Steel', 'Fighting']],
+        ['Pikachu', ['Electric']],
         ['Growlithe', ['Fire']],
-        ['Mightyena', ['Dark']],
-        ['Dusknoir', ['Ghost']],
+        ['Meowth', ['Normal']],
         ['Honchkrow', ['Dark', 'Flying']],
-        ['Pangoro', ['Fighting', 'Dark']],
+        ['Mightyena', ['Dark']],
       ],
     },
     {
@@ -42,13 +43,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Already planning the law school application',
       bg: '#B91C1C', icon: 'columns',
       notes: ['Debate club', 'Law school', 'Hot takes'],
+      // Rayquaza ended the Groudon-Kyogre war (diplomacy), Nidoking and Nidoqueen are the monarchy, Kingambit climbed to lead its pack, Kecleon changes colors to match any side, Primeape is every debate.
       team: [
-        ['Regigigas', ['Normal']],
+        ['Rayquaza', ['Dragon', 'Flying']],
         ['Nidoking', ['Poison', 'Ground']],
         ['Nidoqueen', ['Poison', 'Ground']],
-        ['Kingdra', ['Water', 'Dragon']],
-        ['Tyrantrum', ['Rock', 'Dragon']],
+        ['Kingambit', ['Dark', 'Steel']],
         ['Kecleon', ['Normal']],
+        ['Primeape', ['Fighting']],
       ],
     },
     {
@@ -57,13 +59,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Will explain inflation to you at a party',
       bg: '#15803D', icon: 'trend',
       notes: ['Supply & demand', 'Graphs', 'Stock tips'],
+      // Meltan eats coins (inflation), Gholdengo is made of coins, Bouffalant and Ursaring are the bull and bear markets, Combee is the workforce, Gimmighoul is saving every coin.
       team: [
-        ['Hoopa', ['Psychic', 'Ghost']],
+        ['Meltan', ['Steel']],
+        ['Gholdengo', ['Steel', 'Ghost']],
+        ['Bouffalant', ['Normal']],
         ['Ursaring', ['Normal']],
         ['Combee', ['Bug', 'Flying']],
-        ['Spoink', ['Psychic']],
-        ['Klink', ['Steel']],
-        ['Purrloin', ['Dark']],
+        ['Gimmighoul', ['Ghost']],
       ],
     },
     {
@@ -72,13 +75,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Can sell you anything, including this video',
       bg: '#C026D3', icon: 'target',
       notes: ['Branding', 'Canva', 'Instagram'],
+      // Ho-Oh is the flashiest brand, Mimikyu rebranded itself as Pikachu, Toucannon is the cereal box mascot, Lopunny is the influencer, Jigglypuff sings the jingle, Sudowoodo fakes it till it makes it.
       team: [
         ['Ho-Oh', ['Fire', 'Flying']],
+        ['Mimikyu', ['Ghost', 'Fairy']],
+        ['Toucannon', ['Normal', 'Flying']],
         ['Lopunny', ['Normal']],
-        ['Beautifly', ['Bug', 'Flying']],
+        ['Jigglypuff', ['Normal', 'Fairy']],
         ['Sudowoodo', ['Rock']],
-        ['Chinchou', ['Water', 'Electric']],
-        ['Cutiefly', ['Bug', 'Fairy']],
       ],
     },
     {
@@ -87,13 +91,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'The numbers always add up (eventually)',
       bg: '#0369A1', icon: 'calculator',
       notes: ['Excel', 'Tax season', 'CPA exam'],
+      // Uxie remembers every number, Porygon is the calculator, Psyduck has tax-season headaches, Noctowl is up all night, Watchog checks every receipt, Slowking calmly balances the books.
       team: [
-        ['Registeel', ['Steel']],
-        ['Magneton', ['Electric', 'Steel']],
-        ['Unown', ['Psychic']],
-        ['Bronzor', ['Steel', 'Psychic']],
+        ['Uxie', ['Psychic']],
+        ['Porygon', ['Normal']],
+        ['Psyduck', ['Water']],
+        ['Noctowl', ['Normal', 'Flying']],
         ['Watchog', ['Normal']],
-        ['Elgyem', ['Psychic']],
+        ['Slowking', ['Water', 'Psychic']],
       ],
     },
     {
@@ -102,13 +107,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Will tell you your squat form is wrong',
       bg: '#EA580C', icon: 'dumbbell',
       notes: ['Anatomy', 'Gym', 'Pre-PT'],
+      // Marshadow copies your form to correct it, Machamp lives at the gym, Hitmonlee and Hitmonchan are kicks and punches, Conkeldurr lifts, Hawlucha does flips.
       team: [
-        ['Terrakion', ['Rock', 'Fighting']],
+        ['Marshadow', ['Fighting', 'Ghost']],
+        ['Machamp', ['Fighting']],
         ['Hitmonlee', ['Fighting']],
         ['Hitmonchan', ['Fighting']],
-        ['Machoke', ['Fighting']],
+        ['Conkeldurr', ['Fighting']],
         ['Hawlucha', ['Fighting', 'Flying']],
-        ['Mienfoo', ['Fighting']],
       ],
     },
     {
@@ -117,13 +123,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Can’t unsee bad kerning',
       bg: '#9333EA', icon: 'pen',
       notes: ['Adobe', 'Fonts', 'Critiques'],
+      // Diancie is jewel-level aesthetic, Smeargle paints, Grafaiai does graffiti, Vivillon is all patterns, Inkay works in ink, Sylveon is the pastel palette.
       team: [
         ['Diancie', ['Rock', 'Fairy']],
+        ['Smeargle', ['Normal']],
         ['Grafaiai', ['Poison', 'Normal']],
+        ['Vivillon', ['Bug', 'Flying']],
         ['Inkay', ['Dark', 'Psychic']],
-        ['Illumise', ['Bug']],
-        ['Volbeat', ['Bug']],
-        ['Kirlia', ['Psychic', 'Fairy']],
+        ['Sylveon', ['Fairy']],
       ],
     },
     {
@@ -132,13 +139,14 @@ Every major in this series comes from your comments. Drop yours below and follow
       subtitle: 'Here for everyone, running on coffee',
       bg: '#0D9488', icon: 'heart',
       notes: ['Case files', 'Empathy', 'Advocacy'],
+      // Latias senses how people feel, Blissey and Audino take care of everyone, Bewear gives hugs, Comfey brings comfort, Togekiss shares happiness.
       team: [
         ['Latias', ['Dragon', 'Psychic']],
+        ['Blissey', ['Normal']],
+        ['Audino', ['Normal']],
         ['Bewear', ['Normal', 'Fighting']],
-        ['Goodra', ['Dragon']],
-        ['Swablu', ['Normal', 'Flying']],
-        ['Teddiursa', ['Normal']],
-        ['Cleffa', ['Fairy']],
+        ['Comfey', ['Fairy']],
+        ['Togekiss', ['Fairy', 'Flying']],
       ],
     },
   ],
