@@ -89,6 +89,9 @@ mark {
   --hl: color-mix(in oklab, var(--c) 35%, transparent);
 }
 
+/* Long majors ("Communications") step down so one word fits the line. */
+.title.long { font-size: 84px; }
+
 .subtitle {
   margin-top: 10px;
   font-size: 28px;
@@ -208,7 +211,7 @@ mark {
   font-size: 60px;
   line-height: 1.1;
   text-transform: uppercase;
-  margin-top: 18px;
+  margin-top: 26px;
   transform: rotate(-5deg);
   opacity: 0.9;
 }

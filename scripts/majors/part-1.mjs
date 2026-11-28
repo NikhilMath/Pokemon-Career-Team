@@ -1,6 +1,6 @@
 // College majors Part 1: the four most common US bachelor's majors
 // (NCES degree counts): Business, Nursing (health), Biology and Psychology.
-// Later parts go down the list: Engineering and Computer Science are next.
+// Part 2 has the next four.
 // Slides are written to slides/majors-part-1/ and exported to
 // export/majors-part-1/.
 

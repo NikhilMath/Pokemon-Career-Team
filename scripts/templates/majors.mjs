@@ -22,7 +22,7 @@ export const itemSlide = (part, it) => slidePage(`Your Pokémon team if you majo
       <p class="label">Your Pokémon team if you major in…</p>
       <div class="icon" aria-hidden="true">${icon(it.icon)}</div>
     </div>
-    <h1 class="title"><mark>${esc(it.major)}</mark></h1>
+    <h1 class="title${it.major.length > 11 ? ' long' : ''}"><mark>${esc(it.major)}</mark></h1>
     <p class="subtitle">${esc(it.subtitle)}</p>
   </header>
   <section class="team">
@@ -31,26 +31,29 @@ ${it.team.map(member).join('\n')}
   <ul class="notes">
 ${it.notes.map((n) => `    <li>${esc(n)}</li>`).join('\n')}
   </ul>
-  <footer class="cta">Not your major? Comment it for the next part.</footer>
+  <footer class="cta">Not your major? Comment it and yours could be next.</footer>
 </main>`);
 
-const follow = (n) => `<p class="follow">Follow so you don’t miss Part ${n + 1}</p>`;
+// Follow for the next part, or for the next series after the last one.
+const follow = (part) => part.n < (part.series.total ?? Infinity)
+  ? `<p class="follow">Follow so you don’t miss Part ${part.n + 1}</p>`
+  : '<p class="follow">Follow for the next series</p>';
 
 export const coverSlide = (part) => slidePage(`${part.title} (cover)`, `<main class="slide cover">
-  <p class="stamp">Part ${part.n}</p>
+  <p class="stamp">Part ${part.n}${part.series.total ? ` of ${part.series.total}` : ''}</p>
   <h1>${part.cover.lines.map((l, i, all) => i === all.length - 1 ? `<mark>${esc(l)}</mark>` : esc(l)).join('<br>')}</h1>
   <div class="photo">
     <span class="tape left" aria-hidden="true"></span><span class="tape right" aria-hidden="true"></span>
     <img class="hero" src="../../sprites/cover-${spriteSlug(part.cover.pokemon)}.png" alt="${esc(part.cover.pokemon)}">
   </div>
   <p class="ask">${esc(part.cover.ask)}</p>
-  ${follow(part.n)}
+  ${follow(part)}
 </main>`, MARKER);
 
 export const closingSlide = (part) => slidePage(part.closing.headline, `<main class="slide closing">
   <h1>${esc(part.closing.headline)}</h1>
   <p>${esc(part.closing.sub)}</p>
-  ${follow(part.n)}
+  ${follow(part)}
 </main>`, MARKER);
 
 export const siteCredits = () => '';

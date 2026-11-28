@@ -12,6 +12,7 @@ import zodiac1 from './zodiac/part-1.mjs';
 import zodiac2 from './zodiac/part-2.mjs';
 import zodiac3 from './zodiac/part-3.mjs';
 import majors1 from './majors/part-1.mjs';
+import majors2 from './majors/part-2.mjs';
 import months1 from './months/part-1.mjs';
 import months2 from './months/part-2.mjs';
 import months3 from './months/part-3.mjs';
@@ -39,8 +40,8 @@ const SERIES_LIST = [
     src: 'scripts/majors',
     prefix: 'majors-part-',
     special: true,
-    parts: [majors1],
-    upcoming: 'Next up: the next most common majors.',
+    total: 2,
+    parts: [majors1, majors2],
   },
   {
     id: 'months',
@@ -140,6 +141,12 @@ export const ICONS = {
     '<path d="M21 4.5c.6-.6.6-1.5 0-2s-1.4-.6-2 0l-4.5 4.5L4 4 2.5 5.5l8.5 5L7.5 14H4.5L3 15.5l4 1.5 1.5 4L10 19.5v-3l3.5-3.5 5 8.5 1.5-1.5L17 9.5z"/>',
   lifebuoy:
     '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
+  gear:
+    '<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>',
+  code:
+    '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  megaphone:
+    '<path d="M3 10v4h4l8 5V5L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/><path d="m7 14 1.5 5H11l-1.5-5"/>',
   briefcase:
     '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/>',
   dna:
