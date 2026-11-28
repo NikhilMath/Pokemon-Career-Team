@@ -1,0 +1,15 @@
+{
+  "name": "pokemon-career-team",
+  "private": true,
+  "type": "module",
+  "description": "TikTok slideshow: Your Pokémon team based on your job",
+  "scripts": {
+    "sprites": "node scripts/fetch-sprites.mjs",
+    "build": "node scripts/build.mjs",
+    "export": "node scripts/export.mjs",
+    "all": "npm run sprites && npm run build && npm run export"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}

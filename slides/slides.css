@@ -1,0 +1,254 @@
+/* Shared styles for every 1080x1920 slide. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 120px 72px 96px; /* a little extra on top clears TikTok's tab bar */
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- Job slides ---------- */
+
+/* Bottom 300px stays empty for TikTok's caption + buttons; the cards
+   stretch to fill whatever room is left so the footer always sits at
+   the same height on every slide. */
+.job { padding-bottom: 300px; }
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.label {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.icon {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  background: var(--fg);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+}
+
+.icon svg { width: 50px; height: 50px; }
+
+.title {
+  margin-top: 20px;
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin-top: 14px;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.3;
+  opacity: 0.92;
+}
+
+.team {
+  flex: 1;
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.sprite {
+  flex: none;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.sprite img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+}
+
+.sprite.missing {
+  background: none;
+  border: 3px dashed #CBD5E1;
+}
+
+.sprite.missing::after {
+  content: 'sprite';
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94A3B8;
+}
+
+.name {
+  margin-top: 8px;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #0F172A;
+}
+
+.types {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.type {
+  background: var(--type);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 15px 6px;
+  border-radius: 999px;
+}
+
+.joke {
+  margin-top: 8px;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.22;
+  color: #1E293B;
+  text-wrap: balance;
+}
+
+.cta {
+  margin-top: 28px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* ---------- Cover ---------- */
+
+.cover {
+  align-items: center;
+  text-align: center;
+  padding-top: 200px; /* below TikTok's tabs and the 1/8 photo counter */
+  padding-bottom: 300px;
+}
+
+.pokeball {
+  position: absolute;
+  left: 50%;
+  top: 640px;
+  width: 1180px;
+  height: 1180px;
+  transform: translate(-50%, -50%);
+  color: rgba(0, 0, 0, 0.09);
+}
+
+.cover h1 {
+  position: relative;
+  font-size: 150px;
+  font-weight: 900;
+  line-height: 0.93;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #fff;
+  -webkit-text-stroke: 22px #1C1917;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 10px 0 #1C1917);
+}
+
+.hero {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: 36px;
+  padding: 16px 0 24px; /* room for the sticker border + shadow */
+  object-fit: contain;
+  /* white sticker border, thin dark rim, then a hard drop shadow */
+  filter:
+    drop-shadow(10px 0 0 #fff) drop-shadow(-10px 0 0 #fff)
+    drop-shadow(0 10px 0 #fff) drop-shadow(0 -10px 0 #fff)
+    drop-shadow(3px 0 0 #1C1917) drop-shadow(-3px 0 0 #1C1917)
+    drop-shadow(0 3px 0 #1C1917) drop-shadow(0 -3px 0 #1C1917)
+    drop-shadow(0 14px 0 rgba(0, 0, 0, 0.22));
+}
+
+/* ---------- Closing slide ---------- */
+
+.closing {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 400px; /* keeps the block above TikTok's caption + buttons */
+}
+
+.bars { display: flex; gap: 14px; }
+
+.bars span {
+  width: 92px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--c);
+}
+
+.closing h1 {
+  margin-top: 64px;
+  font-size: 112px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.closing p {
+  margin-top: 44px;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #CBD5E1;
+  text-wrap: balance;
+}
