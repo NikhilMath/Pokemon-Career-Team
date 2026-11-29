@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Guess the Pokémon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guess.css">
+</head>
+<body style="--line:#3ad1ff;--level:#fb923c">
+<div class="slide">
+  <div class="bleed bg"></div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <canvas id="draw" width="1080" height="1920"></canvas>
+  <h1 class="title">GUESS THE<br>POKÉMON</h1>
+  <div class="level"><span>LEVEL: HARD</span></div>
+  <div class="meter">
+    <div class="stat"><b id="points">0</b><span>POINTS</span></div>
+    <div class="stat"><b id="pct">0.0%</b><span id="pass">PASS 1</span></div>
+  </div>
+  <div id="count">3</div>
+  <div id="answer"><small>IT'S</small>GENGAR</div>
+  <p class="ask">Comment your guess</p>
+  <p id="after">Did you get it? Follow for the next one</p>
+</div>
+<script>window.GUESS = {"sprite":"../../sprites/gengar.png","color":"#3ad1ff","points":[4,6,8,10,12,16,20,24,32,40,48,64,96,128,256,512],"duration":60};</script>
+<script src="guess.js"></script>
+<script>
+(async () => {
+  await document.fonts.ready;
+  await Guess.setup();
+  if (location.search.includes('export')) Guess.render(0); else Guess.play();
+})();
+</script>
+</body>
+</html>

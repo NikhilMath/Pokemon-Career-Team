@@ -1,5 +1,23 @@
 (() => {
+  // Copy buttons for the TikTok title and description (every page).
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    const original = btn.textContent;
+    let timer = 0;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).textContent);
+        btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Couldn’t copy';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { btn.textContent = original; }, 1600);
+    });
+  });
+
+  // Everything below is the slideshow; video pages have none.
   const track = document.getElementById('track');
+  if (!track) return;
   const frames = [...track.querySelectorAll('.frame')];
   const dots = [...document.querySelectorAll('.dots button')];
   const thumbs = [...document.querySelectorAll('.thumb')];
@@ -59,22 +77,6 @@
   window.addEventListener('resize', () => go(current, false));
 
   show(0);
-
-  // Copy buttons for the TikTok title and description.
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    const original = btn.textContent;
-    let timer = 0;
-    btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).textContent);
-        btn.textContent = 'Copied';
-      } catch {
-        btn.textContent = 'Couldn’t copy';
-      }
-      clearTimeout(timer);
-      timer = setTimeout(() => { btn.textContent = original; }, 1600);
-    });
-  });
 
   // On phones, the share sheet's "Save Image(s)" puts slides straight into
   // the camera roll, which is where TikTok's photo picker looks.

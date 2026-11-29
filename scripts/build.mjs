@@ -29,8 +29,9 @@ const spriteFiles = (await readdir(join(ROOT, 'sprites')).catch(() => []))
 const templateFiles = (await readdir(join(ROOT, 'scripts/templates'))).sort().map((f) => `scripts/templates/${f}`);
 // A part's PNGs are rendered from its data, the templates, styles and sprites.
 // A frozen part's PNGs never change, so its version is the PNGs themselves.
-const versionOf = async (part) => part.frozen
-  ? hashOf((await readdir(join(ROOT, 'export', part.slug))).sort().map((f) => `export/${part.slug}/${f}`))
+// A video part's version is its exported MP4 and stills.
+const versionOf = async (part) => part.frozen || part.series.video
+  ? hashOf((await readdir(join(ROOT, 'export', part.slug)).catch(() => [])).sort().map((f) => `export/${part.slug}/${f}`))
   : hashOf([
     part.src, 'scripts/slides-data.mjs', 'scripts/build.mjs', ...templateFiles, `slides/${part.series.css}`,
     ...spriteFiles, ...tpl(part).assets(part),
@@ -56,7 +57,7 @@ const bars = (items) =>
 // series shows its newest part first.
 const sidebar = (current) => `<aside class="sidebar" aria-label="Series and parts">
   <a class="brand" href="index.html">${esc(SITE_TITLE)}</a>
-${SERIES.map((s) => `  <details class="series"${s === current.series ? ' open' : ''}>
+${SERIES.map((s, i) => `${s.group !== SERIES[i - 1]?.group ? `  <p class="side-label group">${esc(s.group)}</p>\n` : ''}  <details class="series"${s === current.series ? ' open' : ''}>
     <summary class="side-label"><span>${esc(s.name)}</span> <span class="count">${s.parts.length} part${s.parts.length === 1 ? '' : 's'}</span></summary>
     <ol class="parts">
 ${(s.total ? s.parts : [...s.parts].reverse()).map((p) => `      <li class="part"${p === current ? ' aria-current="page"' : ''}>
@@ -74,7 +75,78 @@ ${p.items.map((it) => `          <li style="--c:${it.bg}">${esc(it.short ?? it.l
   </details>`).join('\n')}
 </aside>`;
 
-const partPage = (part, v, { isIndex }) => {
+const head = (part, description, isIndex) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(part.series.name)} Part ${part.n} · ${esc(part.title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="theme-color" content="#0F172A">${isIndex ? `\n<link rel="canonical" href="${part.slug}.html">` : ''}
+${FONT_LINKS}
+<link rel="stylesheet" href="assets/site.css?v=${V_CSS}">
+</head>`;
+
+const postSection = (part) => part.tiktok ? `
+  <section class="post" aria-labelledby="post-heading">
+    <h2 id="post-heading">TikTok post</h2>
+    <div class="field">
+      <div class="field-head"><h3>Title</h3><button class="copy" type="button" data-copy="post-title">Copy</button></div>
+      <p id="post-title">${esc(part.tiktok.title)}</p>
+    </div>
+    <div class="field">
+      <div class="field-head"><h3>Description</h3><button class="copy" type="button" data-copy="post-description">Copy</button></div>
+      <p id="post-description" class="description">${esc(part.tiktok.description)}</p>
+    </div>
+  </section>
+` : '';
+
+// A guessing part: one MP4 with its cover image, no slides.
+const videoPage = (part, v, { isIndex }) => {
+  const mp4 = `guess-the-pokemon-${part.slug}.mp4`;
+  const src = (f) => `export/${part.slug}/${f}?v=${v}`;
+  return `${head(part, `${part.series.name}, Part ${part.n}: a 1080×1920 TikTok video.`, isIndex)}
+<body>
+<div class="layout">
+${sidebar(part)}
+
+<div class="content">
+<header class="intro">
+  ${bars(part.items)}
+  <p class="eyebrow">${esc(part.series.name)} · Part ${part.n}</p>
+  <h1>${esc(part.title)}</h1>
+  <p>A 1080×1920 TikTok video, ${part.duration ?? 60} seconds: a blob traced again and again with more points each time, then a countdown and the reveal. No sound, so add a TikTok sound when you post.</p>
+  <div class="actions">
+    <a class="btn primary" href="${src(mp4)}" download="${mp4}">Download video (.mp4)</a>
+    <a class="btn" href="${src('cover.png')}" download="${part.slug}-cover.png">Download cover</a>
+    <a class="btn" href="slides/${part.slug}/video.html">Play it live</a>
+  </div>
+</header>
+
+<main>
+  <section class="viewer video-viewer" aria-label="Video">
+    <div class="phone">
+      <video src="${src(mp4)}" poster="${src('cover.png')}" width="1080" height="1920" controls playsinline loop preload="metadata"></video>
+    </div>
+  </section>
+${postSection(part)}
+</main>
+
+<footer class="credits">
+  <p>Sprites from <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>. Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak. Fan-made, not affiliated.</p>
+</footer>
+</div>
+</div>
+
+<script src="assets/site.js?v=${V_JS}"></script>
+</body>
+</html>
+`;
+};
+
+const partPage = (part, v, opts) => {
+  if (part.series.video) return videoPage(part, v, opts);
+  const { isIndex } = opts;
   const slides = slidesOf(part);
   const s = part.series;
   const png = (sl) => `export/${part.slug}/${sl.file}.png?v=${v}`;
@@ -202,6 +274,18 @@ for (const part of PARTS) {
 
   const t = tpl(part);
   await mkdir(dir, { recursive: true });
+
+  // A video part is one animated page plus its own copy of the engine and styles.
+  if (part.series.video) {
+    const keep = new Set(['video.html', 'guess.js', 'guess.css']);
+    for (const f of await readdir(dir)) if (!keep.has(f)) await rm(join(dir, f));
+    await copyFile(join(SLIDES_DIR, part.series.css), join(dir, 'guess.css'));
+    await copyFile(join(SLIDES_DIR, 'guess.js'), join(dir, 'guess.js'));
+    await writeFile(join(dir, 'video.html'), t.videoPage(part));
+    await pages();
+    console.log(`${who}: wrote slides/${part.slug}/video.html and ${part.slug}.html`);
+    continue;
+  }
   const keep = new Set([...slidesOf(part).map((s) => `${s.file}.html`), 'slides.css']);
   for (const f of await readdir(dir)) if (!keep.has(f)) await rm(join(dir, f));
 
