@@ -4,7 +4,15 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 **Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Every series is a dropdown down the left side, listing its parts and what each covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it.
 
-**Rule for every series** (from college majors and birth months on; zodiac and careers are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states or birthdays are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
+**Rule for every series** (from college majors and birth months on; zodiac and careers are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays or events are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
+
+### Pokémon GO events
+
+"What your favorite Pokémon GO event says about you". Each event's name is on an event pass (punched notches, a tear-off "Admit one" stub and a barcode) with a one-line roast of the people who love it, over a street map in the event's colors; under it is that player's Pokémon team, with a tag under each Pokémon saying why. The cover is the title over a pass for the part number. Ticket names use Bungee.
+
+| Part | Events |
+| --- | --- |
+| 1 | Community Day, Safari Zone, Raid Hour, Halloween, GO Battle Weekend, Spotlight Hour, GO Fest, Holiday Event |
 
 ### Birthdays
 
@@ -76,12 +84,13 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `scripts/zodiac/part-<n>.mjs` | One zodiac part: signs, teams, traits, colors, cover and TikTok copy |
 | `scripts/months/part-<n>.mjs` | One birth-month part: months, teams, colors, cover and TikTok copy |
 | `scripts/majors/part-<n>.mjs` | One college-majors part: majors, teams, sticky notes, colors, cover and TikTok copy |
+| `scripts/goevents/part-<n>.mjs` | One GO-events part: events, roasts, colors, teams (with the reason for each Pokémon), cover and TikTok copy |
 | `scripts/birthdays/part-<n>.mjs` | One birthdays part: dates, cake colors, teams (with the reason for each Pokémon), cover and TikTok copy |
 | `scripts/states/part-<n>.mjs` | One US-states part: states, teams (with the reason for each Pokémon), slide and plate colors, nicknames, cover and TikTok copy |
 | `scripts/slides-data.mjs` | Every series and its parts (which part the home page shows), plus shared icons |
-| `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons; `majors.mjs`; `states.mjs`, with every state's outline in `state-shapes.mjs`; `birthdays.mjs`, which works out each date's sign, birthstone and day of the year) |
-| `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`, `slides/birthdays.css`) |
-| `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers, `zodiac-part-<n>`, `months-part-<n>`, `majors-part-<n>`, `states-part-<n>` and `birthdays-part-<n>` |
+| `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons; `majors.mjs`; `states.mjs`, with every state's outline in `state-shapes.mjs`; `birthdays.mjs`, which works out each date's sign, birthstone and day of the year; `goevents.mjs`) |
+| `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`, `slides/birthdays.css`, `slides/goevents.css`) |
+| `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers, `zodiac-part-<n>`, `months-part-<n>`, `majors-part-<n>`, `states-part-<n>`, `birthdays-part-<n>` and `go-events-part-<n>` |
 | `sprites/*.png` | PokéAPI artwork, one per Pokémon (`porygon-z.png`, `sirfetchd.png`, …) |
 | `photos/part-<n>/*.jpg` | Three real-life photos per job from [Pexels](https://www.pexels.com) (free to use), shown under each team |
 | `<slug>.html`, `index.html`, `assets/` | The website: one page per part, with `index.html` showing the newest series' next part (generated), plus its CSS/JS |

@@ -20,6 +20,7 @@ import months2 from './months/part-2.mjs';
 import months3 from './months/part-3.mjs';
 import states1 from './states/part-1.mjs';
 import birthdays1 from './birthdays/part-1.mjs';
+import goevents1 from './goevents/part-1.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
@@ -32,10 +33,22 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //   prefix    file and URL prefix: careers keep the plain part-<n> they
 //             launched with
 //   total     how many parts the series has, if it's a fixed run (careers,
-//             majors, states and birthdays have none: they keep going)
+//             majors, states, birthdays and GO events have none: they keep going)
 //   special   every team needs a legendary or mythical (checked by
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
+  {
+    id: 'goevents',
+    name: 'Pokémon GO events',
+    title: 'What your favorite GO event says about you',
+    template: 'goevents',
+    css: 'goevents.css',
+    src: 'scripts/goevents',
+    prefix: 'go-events-part-',
+    special: true,
+    parts: [goevents1],
+    upcoming: 'Next up: the events people comment.',
+  },
   {
     id: 'birthdays',
     name: 'Birthdays',
@@ -109,7 +122,7 @@ const SERIES_LIST = [
 ];
 
 // Each part learns its number, slug and series, and its slides (`items`:
-// jobs, signs, months, majors, states or birthdays) get a common `label` for the site.
+// jobs, signs, months, majors, states, birthdays or GO events) get a common `label` for the site.
 export const SERIES = SERIES_LIST.map((s) => {
   const series = { ...s };
   series.parts = s.parts.map((p, i) => ({
@@ -118,7 +131,7 @@ export const SERIES = SERIES_LIST.map((s) => {
     slug: `${s.prefix}${i + 1}`,
     src: `${s.src}/part-${i + 1}.mjs`,
     series,
-    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.birthdays).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.state ?? it.date })),
+    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.birthdays ?? p.events).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.state ?? it.date ?? it.event })),
   }));
   return series;
 });
