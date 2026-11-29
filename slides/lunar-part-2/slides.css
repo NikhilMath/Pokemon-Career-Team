@@ -1,0 +1,296 @@
+/* Styles for the Chinese zodiac series' 1080x1920 slides, dressed for the
+ * Lunar New Year: a gold double frame, faint gold clouds, and a red lantern
+ * in the top-right corner with the animal's character on it. Each animal
+ * slide is in its own colors, with its character brushed huge behind the
+ * team (Ma Shan Zheng), four birth-year chips, and a gold plaque under each
+ * Pokémon saying why it's there. The cover is a red envelope with a gold
+ * seal for the part number. Titles are set in Alfa Slab One.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box (export.mjs checks this on every export):
+ * x 72–900, y 160–1520. Only decorative .bleed elements may cross it.
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:root {
+  --display: 'Alfa Slab One', 'Rubik', serif;
+  --brush: 'Ma Shan Zheng', serif;
+  --gold: #FCD34D;
+  --gold2: #B7791F;
+  --red: #C81E1E;
+  --red2: #5C0A0A;
+}
+
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 160px 180px 400px 72px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bleed { position: absolute; pointer-events: none; }
+.slide > *:not(.bleed) { position: relative; }
+
+.clouds { inset: 0; width: 1080px; height: 1920px; color: var(--gold); opacity: 0.09; }
+
+/* Double gold frame just inside the edge. */
+.frame {
+  inset: 26px;
+  border: 6px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 10px transparent, inset 0 0 0 13px rgba(252, 211, 77, 0.55);
+  opacity: 0.85;
+}
+
+.lantern { top: 26px; right: 14px; width: 170px; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.35)); }
+.lantern.left { right: auto; left: 14px; }
+
+/* ---------- Animal slides ---------- */
+
+.animal { background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%); }
+
+/* The animal's character, brushed huge and faint behind the team. */
+.glyph {
+  left: 0;
+  right: 0;
+  top: 560px;
+  text-align: center;
+  font-family: var(--brush);
+  font-size: 980px;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.13;
+}
+
+.label {
+  max-width: 640px;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  margin-top: 14px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 170px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--gold);
+  text-shadow: 0 8px 0 var(--bg2), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.chips {
+  margin-top: 26px;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chips li {
+  padding: 10px 22px 9px;
+  border-radius: 10px;
+  background: var(--red);
+  border: 3px solid var(--gold);
+  color: var(--gold);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.1;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+}
+
+.team {
+  flex: 1;
+  min-height: 0;
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 26px 16px;
+}
+
+.mon {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.art { position: relative; flex: 1; min-height: 0; width: 100%; }
+
+.art img {
+  position: absolute;
+  inset: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  object-fit: contain;
+  filter:
+    drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff)
+    drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
+    drop-shadow(0 10px 8px rgba(0, 0, 0, 0.35));
+}
+
+.art.missing { display: grid; place-items: center; }
+
+.art.missing::after {
+  content: 'sprite';
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Why it was picked, on a gold plaque with a red edge. */
+.mon figcaption {
+  flex: none;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 11px 16px 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #FDE68A, var(--gold));
+  border: 3px solid var(--red);
+  color: var(--red2);
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.cta {
+  margin-top: 26px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--gold);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Follow line (cover + closing) ---------- */
+
+.follow {
+  flex: none;
+  align-self: center;
+  padding: 18px 34px 17px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--red2);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Cover and closing: a red envelope ---------- */
+
+.envelope {
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, #E02424 0%, var(--red) 45%, #7A0E0E 100%);
+}
+
+/* The envelope's flap, a shade darker, with a gold edge. */
+.flap { inset: 0; width: 1080px; height: 1920px; }
+.flap path { fill: #A31515; stroke: var(--gold); stroke-width: 6; }
+
+/* The gold seal on the flap holds the part number. */
+.seal {
+  flex: none;
+  width: 250px;
+  height: 250px;
+  margin-top: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FEF3C7, var(--gold) 45%, var(--gold2) 100%);
+  border: 8px solid #FEF3C7;
+  box-shadow: 0 0 0 6px var(--gold2), 0 16px 26px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--red2);
+}
+
+.seal .part {
+  font-family: var(--display);
+  font-size: 40px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.seal .num { font-family: var(--display); font-size: 140px; line-height: 0.9; }
+
+.envelope h1 {
+  margin-top: 120px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 62px;
+  line-height: 1.05;
+  color: var(--gold);
+  text-shadow: 0 6px 0 var(--red2);
+}
+
+.envelope h1 span { font-size: 100px; color: #fff; white-space: nowrap; }
+
+.cover .hero {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: 30px;
+  object-fit: contain;
+  filter:
+    drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff)
+    drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
+    drop-shadow(0 16px 14px rgba(0, 0, 0, 0.35));
+}
+
+.ask {
+  flex: none;
+  max-width: 780px;
+  margin-top: 22px;
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-wrap: balance;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.cover .follow { margin-top: 24px; }
+
+.closing h1 { margin-top: 420px; font-size: 130px; max-width: 800px; text-wrap: balance; color: var(--gold); }
+
+.closing .sub {
+  margin-top: 80px;
+  max-width: 780px;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.closing .follow { margin-top: 60px; }

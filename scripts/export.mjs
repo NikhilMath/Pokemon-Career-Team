@@ -42,8 +42,8 @@ function checkLayout(SAFE) {
   }
   const lines = (el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
   if (!document.fonts.check('900 88px Rubik')) issues.push('Rubik did not load (using fallback font)');
-  for (const f of ['Shrikhand', 'Permanent Marker', 'Bebas Neue', 'Lilita One']) {
-    if (document.querySelector(`link[href*="${f.replace(' ', '+')}"]`) && !document.fonts.check(`400 88px "${f}"`)) issues.push(`${f} did not load`);
+  for (const f of ['Shrikhand', 'Permanent Marker', 'Bebas Neue', 'Lilita One', 'Alfa Slab One']) {
+    if (document.querySelector(`link[href*="${f.replaceAll(' ', '+')}"]`) && !document.fonts.check(`400 88px "${f}"`)) issues.push(`${f} did not load`);
   }
 
   const title = document.querySelector('.title');

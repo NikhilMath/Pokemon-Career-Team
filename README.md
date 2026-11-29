@@ -4,7 +4,16 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 **Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Every series is a dropdown down the left side, listing its parts and what each covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it.
 
-**Rule for every series** (from college majors and birth months on; zodiac and careers are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states or birthdays are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
+**Rule for every series** (from college majors and birth months on; zodiac and careers are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays or animals are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
+
+### Chinese zodiac (2 parts)
+
+"Your Chinese zodiac's Pokémon team". Each part is a cover, six animals and a closing slide, in an order drawn at random. Lunar New Year look: a gold double frame, faint gold clouds and a red lantern with the animal's character on it. Every animal slide has its own colors, its Chinese character brushed huge behind the team, and chips with its four latest birth years, and a gold plaque under each Pokémon says why it's there. The cover is a red envelope with the part number on a gold seal. Titles use Alfa Slab One, characters Ma Shan Zheng. Captions remind people born in January or early February that their animal might be the year before.
+
+| Part | Animals |
+| --- | --- |
+| 1 | Dragon, Dog, Horse, Ox, Pig, Rat |
+| 2 | Goat, Rooster, Snake, Tiger, Monkey, Rabbit |
 
 ### Birthdays
 

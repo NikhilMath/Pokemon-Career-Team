@@ -20,6 +20,8 @@ import months2 from './months/part-2.mjs';
 import months3 from './months/part-3.mjs';
 import states1 from './states/part-1.mjs';
 import birthdays1 from './birthdays/part-1.mjs';
+import lunar1 from './lunar/part-1.mjs';
+import lunar2 from './lunar/part-2.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
@@ -36,6 +38,18 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //   special   every team needs a legendary or mythical (checked by
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
+  {
+    id: 'lunar',
+    name: 'Chinese zodiac',
+    title: 'Your Chinese zodiac’s Pokémon team',
+    template: 'lunar',
+    css: 'lunar.css',
+    src: 'scripts/lunar',
+    prefix: 'lunar-part-',
+    special: true,
+    total: 2,
+    parts: [lunar1, lunar2],
+  },
   {
     id: 'birthdays',
     name: 'Birthdays',
@@ -109,7 +123,7 @@ const SERIES_LIST = [
 ];
 
 // Each part learns its number, slug and series, and its slides (`items`:
-// jobs, signs, months, majors, states or birthdays) get a common `label` for the site.
+// jobs, signs, months, majors, states, birthdays or animals) get a common `label` for the site.
 export const SERIES = SERIES_LIST.map((s) => {
   const series = { ...s };
   series.parts = s.parts.map((p, i) => ({
@@ -118,7 +132,7 @@ export const SERIES = SERIES_LIST.map((s) => {
     slug: `${s.prefix}${i + 1}`,
     src: `${s.src}/part-${i + 1}.mjs`,
     series,
-    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.birthdays).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.state ?? it.date })),
+    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.birthdays ?? p.animals).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.state ?? it.date ?? it.animal })),
   }));
   return series;
 });
