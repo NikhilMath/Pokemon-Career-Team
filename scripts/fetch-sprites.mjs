@@ -134,7 +134,7 @@ await trim(fetched);
 fetched.forEach(shrink);
 
 // Cover art is kept at full resolution (official artwork is 475px).
-for (const pokemon of new Set(PARTS.map((p) => p.cover.pokemon))) {
+for (const pokemon of new Set(PARTS.map((p) => p.cover?.pokemon).filter(Boolean))) {
   const slug = spriteSlug(pokemon);
   const out = join(SPRITES, `cover-${slug}.png`);
   try {

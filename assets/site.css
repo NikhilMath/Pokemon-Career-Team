@@ -137,6 +137,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--c);
 }
 
+/* Sidebar headings: guessing series, then team series. */
+.side-label.group { margin-top: 26px; }
+
+/* A guessing part's MP4 fills the phone frame. */
+.phone video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0a0f1c; }
+.viewer.video-viewer { grid-template-columns: var(--phone); }
+
 /* Each series is a dropdown of its parts. */
 .series {
   margin-top: 16px;
@@ -159,6 +166,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .series summary .count {
   margin-left: auto;
+  white-space: nowrap;
   color: var(--muted);
   font-size: 11px;
 }

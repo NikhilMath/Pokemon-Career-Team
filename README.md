@@ -1,10 +1,29 @@
-# Pokémon Team Series
+# Pokémon Series
 
-TikTok photo-slideshow series of "your Pokémon team based on …", released in parts. Slides are built as HTML and exported to 1080×1920 PNGs. Sprites and type data come from [PokéAPI](https://pokeapi.co).
+TikTok series, released in parts. Two kinds:
+
+- **Pokémon Guessing Series:** short videos where people guess a Pokémon. Each is one animated HTML page recorded frame by frame to a 1080×1920 MP4.
+- **Pokémon Team Series:** photo slideshows of "your Pokémon team based on …". Slides are built as HTML and exported to 1080×1920 PNGs.
+
+Sprites and type data come from [PokéAPI](https://pokeapi.co).
 
 **Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Every series is a dropdown down the left side, listing its parts and what each covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it.
 
 **Rule for every series** (from college majors and birth months on; zodiac and careers are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays or animals are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
+
+## Pokémon Guessing Series
+
+### Clearer and Clearer
+
+"Guess the Pokémon", one Pokémon per video and no team. A neon line traces a soft blob, then traces it again and again, each pass with more points, until 512 points gives the true silhouette. Each new pass draws over the last, which fades. Under the drawing, the point count and how much of the pass is traced (0 to 100%) count up. Then a 3-2-1 countdown, and the reveal: the art fades in under the outline with the name. Each video is 60 seconds, 30fps, with no sound (add a TikTok sound when posting). The passes share the time before the last 7 seconds (countdown and reveal), so more passes means each one draws more slowly. The level badge (Easy, Medium, Hard, Expert) sets its color. The line color is a neutral cyan so it doesn't hint at the Pokémon's type. Titles use Orbitron. On the site it's under its own sidebar heading, below the team series.
+
+| Part | Pokémon | Level |
+| --- | --- | --- |
+| 1 | Gengar | Hard (16 passes: 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64, 96, 128, 256, 512 points) |
+
+There's nothing to draw by hand: the page traces the sprite itself (`slides/guess.js`). A part file is just the Pokémon, its types, the level, a line color and the TikTok copy. `points` sets the passes (default 8, 16, 32, 64, 128, 512): more low counts keep it a blob longer, so it's harder. `duration` sets the length (default 60 seconds).
+
+## Pokémon Team Series
 
 ### Chinese zodiac (2 parts)
 
@@ -81,6 +100,9 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 
 | Path | What it is |
 | --- | --- |
+| `scripts/guess/part-<n>.mjs` | One Clearer and Clearer video: the Pokémon, its types, level, line color and TikTok copy |
+| `slides/guess.js`, `slides/guess.css` | The guessing video's engine and look (traces the sprite, draws each pass, plays live or renders frame by frame); each part keeps its own copy |
+| `scripts/export-video.mjs` | Records each guessing part to `export/guess-part-<n>/guess-the-pokemon-guess-part-<n>.mp4`, plus `cover.png` and a still of each pass. `--stills` skips the video for a quick look |
 | `scripts/parts/part-<n>.mjs` | One careers part: jobs, teams, colors, cover, closing text and its TikTok title and description |
 | `scripts/zodiac/part-<n>.mjs` | One zodiac part: signs, teams, traits, colors, cover and TikTok copy |
 | `scripts/months/part-<n>.mjs` | One birth-month part: months, teams, colors, cover and TikTok copy |
@@ -112,7 +134,7 @@ That runs three steps, which you can also run on their own:
 
 - `npm run sprites` downloads any missing sprites from PokéAPI and checks every typing against the API.
 - `npm run build` regenerates every part's slides and the website pages.
-- `npm run export` renders every slide to `export/<slug>/*.png` with Playwright, rebuilds each part's `.zip`, and warns about anything that lands under TikTok's UI.
+- `npm run export` renders every slide to `export/<slug>/*.png` with Playwright, rebuilds each part's `.zip`, and warns about anything that lands under TikTok's UI. Then it records the guessing videos to MP4 (needs `ffmpeg`; about 1.5 minutes per video).
 
 ### Starting a new part
 

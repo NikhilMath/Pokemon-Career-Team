@@ -23,9 +23,10 @@ const W = 1080, H = 1920;
 const SAFE = { top: 160, right: W - 180, bottom: H - 400, left: 72 };
 
 // Frozen parts keep the PNGs they were posted with and are never re-rendered.
-const frozen = PARTS.filter((p) => p.frozen).map((p) => p.slug);
-const parts = PARTS.filter((p) => !p.frozen).map((p) => p.slug);
-for (const slug of frozen) console.log(`- ${slug} is frozen, keeping its PNGs as posted\n`);
+// Video parts (Clearer and Clearer) are recorded by export-video.mjs.
+const frozen = PARTS.filter((p) => p.frozen || p.series.video).map((p) => p.slug);
+const parts = PARTS.filter((p) => !p.frozen && !p.series.video).map((p) => p.slug);
+for (const p of PARTS.filter((p) => p.frozen)) console.log(`- ${p.slug} is frozen, keeping its PNGs as posted\n`);
 
 // Clear anything from an earlier layout or numbering so the site and the
 // .zips only hold current slides.
@@ -42,7 +43,7 @@ function checkLayout(SAFE) {
   }
   const lines = (el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
   if (!document.fonts.check('900 88px Rubik')) issues.push('Rubik did not load (using fallback font)');
-  for (const f of ['Shrikhand', 'Permanent Marker', 'Bebas Neue', 'Lilita One', 'Alfa Slab One']) {
+  for (const f of ['Orbitron', 'Shrikhand', 'Permanent Marker', 'Bebas Neue', 'Lilita One', 'Alfa Slab One']) {
     if (document.querySelector(`link[href*="${f.replaceAll(' ', '+')}"]`) && !document.fonts.check(`400 88px "${f}"`)) issues.push(`${f} did not load`);
   }
 

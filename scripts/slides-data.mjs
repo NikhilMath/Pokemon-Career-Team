@@ -22,10 +22,12 @@ import states1 from './states/part-1.mjs';
 import birthdays1 from './birthdays/part-1.mjs';
 import lunar1 from './lunar/part-1.mjs';
 import lunar2 from './lunar/part-2.mjs';
+import guess1 from './guess/part-1.mjs';
 
-export const SITE_TITLE = 'Pokémon Team Series';
+export const SITE_TITLE = 'Pokémon Series';
 
-// Newest series first (that's the order on the site). Inside a series,
+// Newest team series first, then the guessing series (that's the order
+// on the site). Inside a series,
 // parts are oldest first. To start a new part, copy the series' last part
 // file to the next number and add it to `parts`.
 //
@@ -37,6 +39,8 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //             majors, states and birthdays have none: they keep going)
 //   special   every team needs a legendary or mythical (checked by
 //             `npm run sprites`); the rule for every series from majors on
+//   group     the sidebar heading it sits under (team series by default)
+//   video     each part is one animated MP4 instead of PNG slides
 const SERIES_LIST = [
   {
     id: 'lunar',
@@ -120,29 +124,43 @@ const SERIES_LIST = [
     parts: [careers1, careers2],
     upcoming: 'Next up: the most-liked careers from the comments.',
   },
+  {
+    id: 'guess',
+    name: 'Clearer and Clearer',
+    title: 'Guess the Pokémon from its outline',
+    group: 'Pokémon Guessing Series',
+    template: 'guess',
+    css: 'guess.css',
+    src: 'scripts/guess',
+    prefix: 'guess-part-',
+    video: true,
+    parts: [guess1],
+    upcoming: 'Next up: a harder one.',
+  },
 ];
 
 // Each part learns its number, slug and series, and its slides (`items`:
 // jobs, signs, months, majors, states, birthdays or animals) get a common `label` for the site.
 export const SERIES = SERIES_LIST.map((s) => {
-  const series = { ...s };
+  const series = { group: 'Pokémon Team Series', ...s };
   series.parts = s.parts.map((p, i) => ({
     ...p,
     n: i + 1,
     slug: `${s.prefix}${i + 1}`,
     src: `${s.src}/part-${i + 1}.mjs`,
     series,
-    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.birthdays ?? p.animals).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.state ?? it.date ?? it.animal })),
+    // A guessing part is one Pokémon, so it's its own single item.
+    items: (p.pokemon ? [{ pokemon: p.pokemon, short: `${p.pokemon} · ${p.level}`, bg: p.color, team: [[p.pokemon, p.types]] }] : p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.birthdays ?? p.animals).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.state ?? it.date ?? it.animal ?? it.pokemon })),
   }));
   return series;
 });
 
 export const PARTS = SERIES.flatMap((s) => s.parts);
 
-// The home page shows the newest series' first part that isn't posted yet
+// The home page shows the newest team series' first part that isn't posted yet
 // (or its last part once they all are).
 export const HOME = (() => {
-  const s = SERIES[0];
+  const s = SERIES.find((x) => !x.video);
   return s.parts.find((p) => !p.frozen) ?? s.parts.at(-1);
 })();
 

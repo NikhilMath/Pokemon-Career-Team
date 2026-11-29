@@ -1,0 +1,89 @@
+/* Clearer and Clearer: one 1080x1920 guessing video. Neon lines on a
+   dark scanner screen; everything moving is drawn by guess.js. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body {
+  --line: #3ad1ff;
+  --level: #4ade80;
+  font-family: Rubik, system-ui, sans-serif;
+  color: #fff;
+  background: #0a0f1c;
+}
+
+.slide { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+/* Decorative full-bleed background: a soft glow and a faint dot grid. */
+.bleed.bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 40% at 45% 44%, color-mix(in srgb, var(--line) 16%, transparent), transparent 70%),
+    radial-gradient(circle, rgba(255,255,255,.07) 1.6px, transparent 2px) 0 0 / 36px 36px,
+    linear-gradient(180deg, #0b1222 0%, #0a0f1c 55%, #070a13 100%);
+}
+
+canvas#draw { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+
+.title {
+  position: absolute; left: 72px; width: 828px; top: 196px;
+  text-align: center;
+  font: 900 72px/1.08 Orbitron, Rubik, sans-serif;
+  letter-spacing: 1px;
+  text-shadow: 0 0 22px color-mix(in srgb, var(--line) 70%, transparent);
+}
+.level {
+  position: absolute; left: 72px; width: 828px; top: 366px;
+  display: flex; justify-content: center;
+}
+.level span {
+  font: 700 30px/1 Orbitron, Rubik, sans-serif;
+  padding: 10px 26px 9px; border-radius: 999px;
+  color: var(--level); border: 3px solid var(--level);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--level) 45%, transparent), inset 0 0 18px color-mix(in srgb, var(--level) 25%, transparent);
+  letter-spacing: 2px;
+}
+
+/* Viewfinder corners around the drawing area. */
+.corner { position: absolute; width: 70px; height: 70px; border: 0 solid color-mix(in srgb, var(--line) 55%, transparent); }
+.corner.tl { left: 84px;  top: 440px;  border-width: 5px 0 0 5px; border-top-left-radius: 18px; }
+.corner.tr { left: 818px; top: 440px;  border-width: 5px 5px 0 0; border-top-right-radius: 18px; }
+.corner.bl { left: 84px;  top: 1190px; border-width: 0 0 5px 5px; border-bottom-left-radius: 18px; }
+.corner.br { left: 818px; top: 1190px; border-width: 0 5px 5px 0; border-bottom-right-radius: 18px; }
+
+/* Point count of the current pass and how much of it is traced. */
+.meter {
+  position: absolute; left: 72px; width: 828px; top: 1290px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: center;
+}
+.stat b {
+  display: block; font: 900 92px/1 Orbitron, Rubik, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 20px color-mix(in srgb, var(--line) 70%, transparent);
+}
+.stat span {
+  display: block; margin-top: 12px;
+  font: 700 24px/1 Rubik, sans-serif; letter-spacing: 5px; color: color-mix(in srgb, var(--line) 70%, #fff);
+}
+
+.ask {
+  position: absolute; left: 72px; width: 828px; top: 1452px;
+  text-align: center; font: 700 40px/1 Rubik, sans-serif; color: rgba(255,255,255,.9);
+}
+
+/* Countdown, then the answer, take the meter's place. */
+#count, #answer, #after { position: absolute; left: 72px; width: 828px; text-align: center; opacity: 0; }
+#count {
+  top: 1270px; font: 900 150px/1 Orbitron, Rubik, sans-serif; color: #fff;
+  text-shadow: 0 0 30px var(--line), 0 0 60px var(--line);
+}
+#answer {
+  top: 1290px; font: 900 100px/1.05 Orbitron, Rubik, sans-serif;
+  text-shadow: 0 0 26px color-mix(in srgb, var(--line) 80%, transparent);
+}
+#answer small { display: block; font: 700 36px/1 Rubik, sans-serif; letter-spacing: 6px; color: rgba(255,255,255,.75); margin-bottom: 18px; }
+#after { top: 1452px; font: 700 36px/1.2 Rubik, sans-serif; color: rgba(255,255,255,.85); }
+
+body.counting .meter, body.revealed .meter { opacity: 0; }
+body.counting #count { opacity: 1; }
+body.counting .ask::after { content: ' before the reveal'; }
+body.revealed .ask { opacity: 0; }
