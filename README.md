@@ -59,7 +59,7 @@ Parts 1 to 3 are posted and frozen. From Part 3 on, each part has eight majors (
 
 ### Careers
 
-"Your Pokémon team based on your job". Each part is a cover, six jobs and a closing slide.
+"Your Pokémon team based on your job". Each part is a cover, six jobs and a closing slide. Parts 1 and 2 showed three photos of the job under the team; from Part 3 on, a white tag under each Pokémon says why it's on the team (the third item in its team entry).
 
 | Part | Jobs |
 | --- | --- |
@@ -83,7 +83,7 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`, `slides/birthdays.css`) |
 | `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers, `zodiac-part-<n>`, `months-part-<n>`, `majors-part-<n>`, `states-part-<n>` and `birthdays-part-<n>` |
 | `sprites/*.png` | PokéAPI artwork, one per Pokémon (`porygon-z.png`, `sirfetchd.png`, …) |
-| `photos/part-<n>/*.jpg` | Three real-life photos per job from [Pexels](https://www.pexels.com) (free to use), shown under each team |
+| `photos/part-<n>/*.jpg` | Careers Parts 1 and 2's job photos from [Pexels](https://www.pexels.com) (free to use). Later parts use a reason under each Pokémon instead |
 | `<slug>.html`, `index.html`, `assets/` | The website: one page per part, with `index.html` showing the newest series' next part (generated), plus its CSS/JS |
 
 ## Making changes

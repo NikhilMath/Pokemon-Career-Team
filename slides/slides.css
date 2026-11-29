@@ -90,6 +90,9 @@ body {
   gap: 16px;
 }
 
+/* With tags under each Pokémon the rows need more breathing room. */
+.team:has(.has-why) { row-gap: 40px; margin-top: 40px; }
+
 .mon { position: relative; min-height: 0; }
 
 /* A thin white sticker outline keeps each Pokémon clear against any slide
@@ -119,6 +122,35 @@ body {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* From Part 3 on: a white tag under each Pokémon saying why it's there,
+   in place of the job photos. */
+.mon.has-why {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mon.has-why .art { position: relative; flex: 1; min-height: 0; width: 100%; }
+
+.mon.has-why figcaption {
+  flex: none;
+  width: 100%;
+  min-height: calc(2 * 1.15em + 19px); /* every tag two lines tall, so they line up */
+  display: grid;
+  place-items: center;
+  padding: 10px 16px 9px;
+  border-radius: 14px;
+  background: #fff;
+  color: #1C1917;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
 }
 
 /* Three real-life photos of the job, in white frames. */

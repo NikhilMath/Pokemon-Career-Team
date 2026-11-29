@@ -1,8 +1,9 @@
-// Slide designs for the careers series: a cover, one slide per job (team
-// plus three photos of the job) and a closing slide.
+// Slide designs for the careers series: a cover, one slide per job and a
+// closing slide. Parts 1 and 2 (frozen) showed three photos of the job under
+// the team; from Part 3 on, each Pokémon has a tag under it saying why it's there.
 
 import { ICONS, spriteSlug } from '../slides-data.mjs';
-import { esc, slidePage, member } from './common.mjs';
+import { esc, slidePage, member as plainMember } from './common.mjs';
 
 const icon = (name) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
@@ -14,6 +15,21 @@ ${j.photos.map(([file]) => `    <img src="../../photos/${part.slug}/${file}" alt
   </section>
   <p class="credit">Photos are NOT AI generated, they come from pexels.com</p>` : '';
 
+// A team member with a name-badge tag under it saying why it was picked.
+const reasonMember = ([name, , why]) => `    <figure class="mon has-why">
+      <div class="art"><img src="../../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
+      <figcaption>${esc(why)}</figcaption>
+    </figure>`;
+
+// Jobs with photos are the old look; every other job needs a reason per Pokémon.
+const member = (j) => {
+  if (j.photos?.length) return plainMember;
+  return (m) => {
+    if (!m[2]) throw new Error(`${j.job}: ${m[0]} needs a reason (the third item in its team entry)`);
+    return reasonMember(m);
+  };
+};
+
 export const itemSlide = (part, j) => slidePage(`Your Pokémon team if you’re a ${j.job}`, `<main class="slide job" style="--bg:${j.bg};--fg:${j.fg}">
   <header>
     <div class="label-row">
@@ -24,7 +40,7 @@ export const itemSlide = (part, j) => slidePage(`Your Pokémon team if you’re 
     <p class="subtitle">${esc(j.subtitle)}</p>
   </header>
   <section class="team">
-${j.team.map(member).join('\n')}
+${j.team.map(member(j)).join('\n')}
   </section>${photoRow(part, j)}
   <footer class="cta">Which team is yours? Drop your job in the comments.</footer>
 </main>`);

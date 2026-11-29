@@ -3,6 +3,10 @@
 // export/part-2/. Photos are in photos/part-2/.
 
 export default {
+  // Posted. Frozen parts are never rebuilt or re-exported, so their slides
+  // stay exactly as they went out, whatever changes in later parts.
+  frozen: true,
+
   title: 'Your Pokémon team based on your job',
 
   tiktok: {
