@@ -4,8 +4,8 @@
 // sign had its own color and constellation, every state has its own look:
 // the slide is in the state's colors with the state's outline large behind
 // its team, and the name is on a license plate in the state's plate
-// colors, with its nickname on top and a joke along the bottom. Three green
-// highway signs take the row under the team.
+// colors, with its nickname on top and a joke along the bottom. Under each
+// Pokémon, a green highway sign says why it's on the team.
 //
 // The cover is a highway guide sign with an interstate shield for the part
 // number, over the whole US map with no state singled out. Like every
@@ -13,7 +13,7 @@
 // in a part, so people swipe to find theirs.
 
 import { spriteSlug } from '../slides-data.mjs';
-import { esc, slidePage, member, fontLink } from './common.mjs';
+import { esc, slidePage, fontLink } from './common.mjs';
 import { STATE_SHAPES, US_BORDERS, US_NATION } from './state-shapes.mjs';
 
 const BEBAS = fontLink('Bebas+Neue');
@@ -34,6 +34,15 @@ const usMap = () => `<svg class="usmap bleed" viewBox="-10 -10 1020 640" aria-hi
 // Long names step down so the state fits on one line of the plate.
 const plateSize = (name) => Math.min(190, Math.floor(700 / (name.length * 0.42)));
 
+// A team member with a highway sign under it saying why it was picked.
+const member = ([name, , why]) => {
+  if (!why) throw new Error(`${name} needs a reason (the third item in its team entry)`);
+  return `    <figure class="mon">
+      <div class="art"><img src="../../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
+      <figcaption>${esc(why)}</figcaption>
+    </figure>`;
+};
+
 const bolts = '<span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>';
 
 export const itemSlide = (part, it) => slidePage(`Your Pokémon team if you’re from ${it.state}`, `<main class="slide state" style="--bg:${it.bg};--bg2:${it.bg2};--plate:${it.plate.bg};--plate-ink:${it.plate.ink};--plate-accent:${it.plate.accent}">
@@ -50,9 +59,6 @@ export const itemSlide = (part, it) => slidePage(`Your Pokémon team if you’re
   <section class="team">
 ${it.team.map(member).join('\n')}
   </section>
-  <ul class="signs">
-${it.notes.map((n) => `    <li>${esc(n)}</li>`).join('\n')}
-  </ul>
   <footer class="cta">Not your state? Comment it and yours could be next.</footer>
 </main>`, BEBAS);
 

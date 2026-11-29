@@ -45,7 +45,7 @@ const SERIES_LIST = [
     prefix: 'states-part-',
     special: true,
     parts: [states1],
-    upcoming: 'Next up: the states people comment.',
+    upcoming: 'Next up: the state in the most-liked comment makes Part 2.',
   },
   {
     id: 'majors',

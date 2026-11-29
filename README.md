@@ -8,7 +8,7 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 ### US states
 
-"Your state's Pokémon team", starting with the biggest states; after that, the states people comment. Road-trip look, and every state slide is its own: the state's colors, its outline large behind the team, and its name on a license plate in its plate colors, with its nickname on top and a joke along the bottom. Three green highway signs sit under each team. The cover is a highway guide sign with an interstate shield for the part number, over the US map with no state singled out. Names are set in Bebas Neue.
+"Your state's Pokémon team", starting with the biggest states; after that, the states people comment. Road-trip look, and every state slide is its own: the state's colors, its outline large behind the team, and its name on a license plate in its plate colors, with its nickname on top and a joke along the bottom. A green highway sign under each Pokémon says why it's on the team. The cover is a highway guide sign with an interstate shield for the part number, over the US map with no state singled out. Names are set in Bebas Neue.
 
 | Part | States |
 | --- | --- |
@@ -68,7 +68,7 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `scripts/zodiac/part-<n>.mjs` | One zodiac part: signs, teams, traits, colors, cover and TikTok copy |
 | `scripts/months/part-<n>.mjs` | One birth-month part: months, teams, colors, cover and TikTok copy |
 | `scripts/majors/part-<n>.mjs` | One college-majors part: majors, teams, sticky notes, colors, cover and TikTok copy |
-| `scripts/states/part-<n>.mjs` | One US-states part: states, teams, slide and plate colors, nicknames, highway signs, cover and TikTok copy |
+| `scripts/states/part-<n>.mjs` | One US-states part: states, teams (with the reason for each Pokémon), slide and plate colors, nicknames, cover and TikTok copy |
 | `scripts/slides-data.mjs` | Every series and its parts (which part the home page shows), plus shared icons |
 | `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons; `majors.mjs`; `states.mjs`, with every state's outline in `state-shapes.mjs`) |
 | `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`) |
