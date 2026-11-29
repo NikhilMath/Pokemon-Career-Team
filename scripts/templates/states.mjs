@@ -59,7 +59,7 @@ export const itemSlide = (part, it) => slidePage(`Your Pokémon team if you’re
   <section class="team">
 ${it.team.map(member).join('\n')}
   </section>
-  <footer class="cta">Not your state? Comment it and yours could be next.</footer>
+  <footer class="cta">Comment your state and follow me. I’ll do yours next.</footer>
 </main>`, BEBAS);
 
 // Follow for the next part, or for the next series after the last one.
