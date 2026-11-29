@@ -18,6 +18,7 @@ import majors4 from './majors/part-4.mjs';
 import months1 from './months/part-1.mjs';
 import months2 from './months/part-2.mjs';
 import months3 from './months/part-3.mjs';
+import states1 from './states/part-1.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
@@ -29,11 +30,23 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //   css       its slide stylesheet in slides/, copied into each part's folder
 //   prefix    file and URL prefix: careers keep the plain part-<n> they
 //             launched with
-//   total     how many parts the series has, if it's a fixed run (careers
-//             and majors have none: they keep going)
+//   total     how many parts the series has, if it's a fixed run (careers,
+//             majors and states have none: they keep going)
 //   special   every team needs a legendary or mythical (checked by
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
+  {
+    id: 'states',
+    name: 'US states',
+    title: 'Your state’s Pokémon team',
+    template: 'states',
+    css: 'states.css',
+    src: 'scripts/states',
+    prefix: 'states-part-',
+    special: true,
+    parts: [states1],
+    upcoming: 'Next up: the states people comment.',
+  },
   {
     id: 'majors',
     name: 'College majors',
@@ -83,7 +96,7 @@ const SERIES_LIST = [
 ];
 
 // Each part learns its number, slug and series, and its slides (`items`:
-// jobs, signs, months or majors) get a common `label` for the site.
+// jobs, signs, months, majors or states) get a common `label` for the site.
 export const SERIES = SERIES_LIST.map((s) => {
   const series = { ...s };
   series.parts = s.parts.map((p, i) => ({
@@ -92,7 +105,7 @@ export const SERIES = SERIES_LIST.map((s) => {
     slug: `${s.prefix}${i + 1}`,
     src: `${s.src}/part-${i + 1}.mjs`,
     series,
-    items: (p.jobs ?? p.signs ?? p.months ?? p.majors).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major })),
+    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.state })),
   }));
   return series;
 });

@@ -4,7 +4,17 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 **Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Every series is a dropdown down the left side, listing its parts and what each covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it.
 
-**Rule for every series** (from college majors and birth months on; zodiac and careers are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs or majors are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
+**Rule for every series** (from college majors and birth months on; zodiac and careers are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors or states are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
+
+### US states
+
+"Your state's Pokémon team", starting with the biggest states; after that, the states people comment. Road-trip look, and every state slide is its own: the state's colors, its outline large behind the team, and its name on a license plate in its plate colors, with its nickname on top and a joke along the bottom. Three green highway signs sit under each team. The cover is a highway guide sign with an interstate shield for the part number, over the US map with no state singled out. Names are set in Bebas Neue.
+
+| Part | States |
+| --- | --- |
+| 1 | California, Texas, Florida, New York, Pennsylvania, Illinois, Ohio, Georgia |
+
+State outlines come from [us-atlas](https://github.com/topojson/us-atlas) (US Census Bureau boundaries), simplified into `scripts/templates/state-shapes.mjs` by `scripts/tools/gen-state-shapes.mjs`. All 50 are there, so later parts only need their data file.
 
 ### College majors
 
@@ -17,7 +27,7 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 | 3 | Criminal Justice, Political Science, Economics, Marketing, Accounting, Kinesiology, Graphic Design, Social Work |
 | 4 | English, History, Chemistry, Mathematics, Sociology, Music, Finance, Public Health |
 
-Parts 1 and 2 are posted and frozen. From Part 3 on, each part has eight majors (10 slides), and captions say the majors come from the comments.
+Parts 1 to 3 are posted and frozen. From Part 3 on, each part has eight majors (10 slides), and captions say the majors come from the comments.
 
 ### Birth months (3 parts)
 
@@ -58,10 +68,11 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `scripts/zodiac/part-<n>.mjs` | One zodiac part: signs, teams, traits, colors, cover and TikTok copy |
 | `scripts/months/part-<n>.mjs` | One birth-month part: months, teams, colors, cover and TikTok copy |
 | `scripts/majors/part-<n>.mjs` | One college-majors part: majors, teams, sticky notes, colors, cover and TikTok copy |
+| `scripts/states/part-<n>.mjs` | One US-states part: states, teams, slide and plate colors, nicknames, highway signs, cover and TikTok copy |
 | `scripts/slides-data.mjs` | Every series and its parts (which part the home page shows), plus shared icons |
-| `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons) |
-| `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`) |
-| `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers, `zodiac-part-<n>`, `months-part-<n>` and `majors-part-<n>` |
+| `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons; `majors.mjs`; `states.mjs`, with every state's outline in `state-shapes.mjs`) |
+| `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`) |
+| `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers, `zodiac-part-<n>`, `months-part-<n>`, `majors-part-<n>` and `states-part-<n>` |
 | `sprites/*.png` | PokéAPI artwork, one per Pokémon (`porygon-z.png`, `sirfetchd.png`, …) |
 | `photos/part-<n>/*.jpg` | Three real-life photos per job from [Pexels](https://www.pexels.com) (free to use), shown under each team |
 | `<slug>.html`, `index.html`, `assets/` | The website: one page per part, with `index.html` showing the newest series' next part (generated), plus its CSS/JS |
