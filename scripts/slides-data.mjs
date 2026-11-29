@@ -8,6 +8,7 @@
 
 import careers1 from './parts/part-1.mjs';
 import careers2 from './parts/part-2.mjs';
+import careers3 from './parts/part-3.mjs';
 import zodiac1 from './zodiac/part-1.mjs';
 import zodiac2 from './zodiac/part-2.mjs';
 import zodiac3 from './zodiac/part-3.mjs';
@@ -117,7 +118,8 @@ const SERIES_LIST = [
     css: 'slides.css',
     src: 'scripts/parts',
     prefix: 'part-',
-    parts: [careers1, careers2],
+    special: true,
+    parts: [careers1, careers2, careers3],
     upcoming: 'Next up: the most-liked careers from the comments.',
   },
 ];
@@ -226,6 +228,20 @@ export const ICONS = {
     '<path d="M7 3c0 4.5 10 4.5 10 9s-10 4.5-10 9M17 3c0 4.5-10 4.5-10 9s10 4.5 10 9"/><path d="M8.5 6h7M8.5 18h7M10 9.3h4M10 14.7h4"/>',
   brain:
     '<path d="M12 5a3 3 0 0 0-5.6-1.2A3 3 0 0 0 4 8.2a3 3 0 0 0 0 5.6 3 3 0 0 0 2.4 4.4A3 3 0 0 0 12 19z"/><path d="M12 5a3 3 0 0 1 5.6-1.2A3 3 0 0 1 20 8.2a3 3 0 0 1 0 5.6 3 3 0 0 1-2.4 4.4A3 3 0 0 1 12 19z"/><path d="M12 5v14"/>',
+  flame:
+    '<path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-6.2-4.3-8.2-.4 2-1.4 3.4-2.7 4C12.4 7.6 11 4.6 8.5 2c.2 3.8-3.5 6.6-3.5 12C5 18.6 8 22 12 22z"/><path d="M12 22c-1.8 0-3-1.3-3-3.1 0-2 1.6-3.2 3-4.9 1.4 1.7 3 2.9 3 4.9 0 1.8-1.2 3.1-3 3.1z"/>',
+  stethoscope:
+    '<path d="M6 3H5a1 1 0 0 0-1 1v5a5 5 0 0 0 10 0V4a1 1 0 0 0-1-1h-1"/><path d="M9 14v1a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/>',
+  truck:
+    '<path d="M2 6h12v10H2z"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>',
+  cart:
+    '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/>',
+  wrench:
+    '<path d="M14.7 6.3a4 4 0 0 0 5.3 5.3l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4"/><path d="M14.7 6.3a4 4 0 0 1 5.3-3.3l-2.6 2.6.4 2 2 .4 2.6-2.6a4 4 0 0 1-2.4 4.6"/>',
+  paw:
+    '<circle cx="5.5" cy="10" r="2"/><circle cx="9" cy="5.5" r="2"/><circle cx="15" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3.5 2.3c1.6-.7 3.4-.7 5 0A2.5 2.5 0 0 0 18 18c0-2.5-3-7-6-7z"/>',
+  search:
+    '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
 };
 
 // "Porygon-Z" -> "porygon-z", "Sirfetch'd" -> "sirfetchd"

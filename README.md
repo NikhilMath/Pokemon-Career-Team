@@ -4,7 +4,7 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 **Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. Every series is a dropdown down the left side, listing its parts and what each covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it.
 
-**Rule for every series** (from college majors and birth months on; zodiac and careers are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays or animals are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
+**Rule for every series** (from college majors and birth months on; zodiac and careers Parts 1 and 2 are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays or animals are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
 
 ### Chinese zodiac (2 parts)
 
@@ -68,12 +68,13 @@ Parts 1 to 3 are posted and frozen. From Part 3 on, each part has eight majors (
 
 ### Careers
 
-"Your Pokémon team based on your job". Each part is a cover, six jobs and a closing slide. Parts 1 and 2 showed three photos of the job under the team; from Part 3 on, a white tag under each Pokémon says why it's on the team (the third item in its team entry).
+"Your Pokémon team based on your job". Each part is a cover, its jobs and a closing slide (six jobs in Parts 1 and 2, eight from Part 3 on). Parts 1 and 2 showed three photos of the job under the team; from Part 3 on, a white tag under each Pokémon says why it's on the team (the third item in its team entry), and every team has a legendary or mythical. A slide that isn't a job title (like Unemployed) sets `lead` to change the line above the title to "Your Pokémon team if you're…".
 
 | Part | Jobs |
 | --- | --- |
 | 1 | IT Worker, Nurse, Teacher, Chef, Construction Worker, Office Worker |
 | 2 | 911 Dispatcher, Ranch Worker, Barista, Electrician, Flight Attendant, Lifeguard |
+| 3 | Firefighter, Doctor, Truck Driver, Retail Worker, Mechanic, Veterinarian, On Disability, Unemployed |
 
 Nothing repeats inside a series: `npm run build` stops if a job (or sign) from an earlier part comes back.
 

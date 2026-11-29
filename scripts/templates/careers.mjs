@@ -30,10 +30,13 @@ const member = (j) => {
   };
 };
 
-export const itemSlide = (part, j) => slidePage(`Your Pokémon team if you’re a ${j.job}`, `<main class="slide job" style="--bg:${j.bg};--fg:${j.fg}">
+// `lead` swaps the line above the title for slides that aren't a job title,
+// like "Unemployed" ("Your Pokémon team if you’re…").
+const LEAD = 'Your Pokémon team if you’re a…';
+export const itemSlide = (part, j) => slidePage(`${(j.lead ?? LEAD).replace(/…$/, '')} ${j.job}`, `<main class="slide job" style="--bg:${j.bg};--fg:${j.fg}">
   <header>
     <div class="label-row">
-      <p class="label">Your Pokémon team if you’re a…</p>
+      <p class="label">${esc(j.lead ?? LEAD)}</p>
       <div class="icon" aria-hidden="true">${icon(j.icon)}</div>
     </div>
     <h1 class="title">${esc(j.job)}</h1>
