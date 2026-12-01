@@ -6,7 +6,8 @@
 // Raid-battle look: a dark slide in the team's own colors, its name huge
 // and faint behind the team, and six cards, each with the Pokémon on a
 // glow (gold for Megas, purple for Shadows), its rank, a Mega or Shadow
-// tag and its best fast and charged move.
+// tag and its best fast and charged move. A move marked * in the data
+// needs an Elite TM, and the slide explains the * under the cards.
 //
 // The cover is a Raid Pass with the type stamped on it and the part number
 // in a hexagon. The closing slide asks what type to do next. Like every
@@ -75,6 +76,7 @@ export const itemSlide = (part, it) => slidePage(`Best ${part.type} raid team: $
   <ol class="cards">
 ${it.team.map(card).join('\n')}
   </ol>
+  ${it.team.some(([, , m]) => m.moves.some((mv) => mv.endsWith('*'))) ? '<p class="elite">* Elite TM move</p>' : ''}
   <footer class="cta">Comment what type I should do next</footer>
 </main>`, FONTS);
 

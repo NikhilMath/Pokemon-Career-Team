@@ -171,6 +171,8 @@ body {
 .card-moves { margin-top: 8px; font-size: 23px; font-weight: 700; color: var(--type2); white-space: nowrap; }
 .card-moves span { color: rgba(255, 255, 255, 0.6); }
 
+.elite { margin-top: 16px; font-size: 26px; font-weight: 700; color: rgba(255, 255, 255, 0.75); }
+
 .cta { margin-top: 24px; text-align: center; font-family: var(--display); font-size: 40px; }
 
 /* ---------- Cover: a Raid Pass ---------- */
