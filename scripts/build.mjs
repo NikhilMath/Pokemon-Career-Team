@@ -140,11 +140,9 @@ ${part.tiktok ? `
     </div>
     <div class="field">
       <div class="field-head"><h3>Description</h3><button class="copy" type="button" data-copy="post-description">Copy</button></div>
-      <p id="post-description" class="description">${esc(part.tiktok.description)}</p>
-    </div>
-    <div class="field">
-      <div class="field-head"><h3>Hashtags</h3><button class="copy" type="button" data-copy="post-hashtags">Copy</button></div>
-      <p id="post-hashtags" class="hashtags">${esc(part.tiktok.hashtags)}</p>
+      <p id="post-description" class="description">${esc(part.tiktok.description)}
+
+<span class="hashtags">${esc(part.tiktok.hashtags)}</span></p>
     </div>
   </section>
 ` : ''}
@@ -191,7 +189,13 @@ for (const f of await readdir(ROOT)) {
 for (const part of PARTS) {
   const dir = join(SLIDES_DIR, part.slug);
   const who = `${part.series.name} Part ${part.n}`;
-  if (part.tiktok && !part.tiktok.hashtags) throw new Error(`${who} needs tiktok.hashtags (the third TikTok field, under title and description)`);
+  if (part.tiktok) {
+    // Hashtags go at the end of the description: at most 10, always #pokemon.
+    const tags = (part.tiktok.hashtags || '').split(/\s+/).filter(Boolean);
+    if (!tags.length) throw new Error(`${who} needs tiktok.hashtags (added to the end of the description)`);
+    if (tags.length > 10) throw new Error(`${who} has ${tags.length} hashtags; the most is 10`);
+    if (!tags.includes('#pokemon')) throw new Error(`${who} hashtags must include #pokemon`);
+  }
   const pages = async () => {
     const ver = await versionOf(part);
     await writeFile(join(ROOT, `${part.slug}.html`), partPage(part, ver, { isIndex: false }));
