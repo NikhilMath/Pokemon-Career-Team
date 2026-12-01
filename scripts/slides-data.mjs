@@ -43,7 +43,7 @@ export const SITE_TITLE = 'Pokémon Team Series';
 const SERIES_LIST = [
   {
     // Each part is one type: its best raid teams with no Megas, no Shadows,
-    // Shadows only, Megas only, and overall.
+    // Shadows only, Megas only, no legendaries, and overall.
     id: 'attackers',
     name: 'Pokémon GO best attacking team',
     title: 'Pokémon GO best attacking team',

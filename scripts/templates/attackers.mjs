@@ -1,7 +1,7 @@
 // Slide designs for the Pokémon GO best attacking team series. Each part
-// is one type, with five raid (PvE) teams of its strongest attackers, each
-// ranked #1 to #6: no Megas, no Shadows, Shadows only, Megas only, and best
-// overall.
+// is one type, with six raid (PvE) teams of its strongest attackers, each
+// ranked #1 to #6: no Megas, no Shadows, Shadows only, Megas only, no
+// legendaries, and best overall.
 //
 // Raid-battle look: a dark slide in the team's own colors, its name huge
 // and faint behind the team, and six cards, each with the Pokémon on a
@@ -91,7 +91,7 @@ export const coverSlide = (part) => slidePage(`${part.title} (cover)`, `<main cl
     </div>
     <img class="pass-hero" src="../../sprites/cover-${spriteSlug(part.cover.pokemon)}.png" alt="${esc(part.cover.pokemon)}">
     <div class="stamp"><span class="stamp-icon">${icon(typeOf(part.type).icon)}</span>${esc(part.type)} type</div>
-    <p class="pass-note">5 teams, every Pokémon ranked by damage</p>
+    <p class="pass-note">6 teams, every Pokémon ranked by damage</p>
   </div>
   <p class="ask">${esc(part.cover.ask)}</p>
   ${follow()}

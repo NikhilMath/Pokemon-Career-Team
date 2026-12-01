@@ -8,7 +8,7 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 ### Pokémon GO best attacking team
 
-The best raid (PvE) team for one type per part, from Pokémon GO Hub's attacker rankings. Each part has five teams, each ranked #1 to #6 by damage: no Megas, no Shadows, Shadows only, Megas only, and best overall at the end. You can only Mega one Pokémon at a time in a raid, so every team except Megas only has one Mega at most. Every card shows the Pokémon's rank, a Mega (gold) or Shadow (purple) tag, and its best fast and charged move. Raid-battle look in Russo One; the cover is a Raid Pass stamped with the type, and the closing slide asks people to comment what type to do next. Pokémon may repeat across a part's teams, and the same team names come back for every type.
+The best raid (PvE) team for one type per part, from Pokémon GO Hub's attacker rankings. Each part has six teams, each ranked #1 to #6 by damage: no Megas, no Shadows, Shadows only, Megas only, no legendaries (Ultra Beasts count as legendaries here), and best overall at the end. You can only Mega one Pokémon at a time in a raid, so every team except Megas only has one Mega at most. Every card shows the Pokémon's rank, a Mega (gold) or Shadow (purple) tag, and its best fast and charged move. Raid-battle look in Russo One; the cover is a Raid Pass stamped with the type, and the closing slide asks people to comment what type to do next. Pokémon may repeat across a part's teams, and the same team names come back for every type.
 
 | Part | Type |
 | --- | --- |
