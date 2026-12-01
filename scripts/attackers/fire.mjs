@@ -22,9 +22,6 @@ export const A = {
   'Shadow Moltres':    { art: 'Moltres', types: ['Fire', 'Flying'], form: 'Shadow', moves: ['Fire Spin', 'Overheat'], edps: 26.22 },
   'Shadow Delphox':    { art: 'Delphox', types: ['Fire', 'Psychic'], form: 'Shadow', moves: ['Fire Spin', 'Blast Burn'], edps: 25.98 },
   'Shadow Blaziken':   { art: 'Blaziken', types: ['Fire', 'Fighting'], form: 'Shadow', moves: ['Fire Spin', 'Blast Burn'], edps: 25.85 },
-  'Shadow Emboar':     { art: 'Emboar', types: ['Fire', 'Fighting'], form: 'Shadow', moves: ['Ember', 'Blast Burn'], edps: 25.46 },
-  'Shadow Charizard':  { art: 'Charizard', types: ['Fire', 'Flying'], form: 'Shadow', moves: ['Fire Spin', 'Blast Burn'], edps: 25.43 },
-  'Shadow Entei':      { art: 'Entei', types: ['Fire'], form: 'Shadow', moves: ['Fire Spin', 'Overheat'], edps: 25.28 },
   'Mega Mewtwo X':     { art: 'Mewtwo-Mega-X', types: ['Psychic', 'Fighting'], form: 'Mega', moves: ['Counter', 'Flamethrower'], edps: 24.49 },
   'Heatran':           { art: 'Heatran', types: ['Fire', 'Steel'], form: null, moves: ['Fire Spin', 'Magma Storm'], edps: 23.74 },
   'Volcarona':         { art: 'Volcarona', types: ['Bug', 'Fire'], form: null, moves: ['Fire Spin', 'Overheat'], edps: 23.35 },
@@ -33,6 +30,9 @@ export const A = {
   'Blaziken':          { art: 'Blaziken', types: ['Fire', 'Fighting'], form: null, moves: ['Fire Spin', 'Blast Burn'], edps: 22.43 },
   'Delphox':           { art: 'Delphox', types: ['Fire', 'Psychic'], form: null, moves: ['Fire Spin', 'Blast Burn'], edps: 22.23 },
   'Darmanitan':        { art: 'Darmanitan-Standard', types: ['Fire'], form: null, moves: ['Fire Fang', 'Overheat'], edps: 22.19 },
+  'Moltres':           { art: 'Moltres', types: ['Fire', 'Flying'], form: null, moves: ['Fire Spin', 'Overheat'], edps: 22.43 },
+  'Victini':           { art: 'Victini', types: ['Psychic', 'Fire'], form: null, moves: ['Quick Attack', 'V-create'], edps: 21.63 },
+  'Entei':             { art: 'Entei', types: ['Fire'], form: null, moves: ['Fire Spin', 'Overheat'], edps: 21.55 },
 };
 
 // A team entry in the shape every series uses: [artwork, types, details].

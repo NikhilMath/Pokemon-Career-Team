@@ -1,6 +1,6 @@
 // Pokémon GO best attacking team, Part 1: Fire. One raid (PvE) team per
 // kind of Pokémon, each ranked #1 to #6 by damage: Shadows only, Megas
-// only, Legendaries only (Shadow legendaries and Ultra Beasts count),
+// only, Legendaries only (no Shadows; Ultra Beasts and mythicals count),
 // Regular only (no legendaries, Shadows or Megas), and the best team you
 // could possibly have at the end (with one Mega, since you can only Mega
 // one at a time). Attacker moves and damage are in fire.mjs. Slides are
@@ -31,35 +31,30 @@ Comment what type I should do next and follow so you don't miss it.`,
     {
       file: '02-shadows-only',
       group: 'Shadows only',
-      note: 'Straight from Team GO Rocket',
       bg: '#7C3AED', bg2: '#1A0838',
       team: team('Shadow Reshiram', 'Shadow Heatran', 'Shadow Chandelure', 'Shadow Moltres', 'Shadow Delphox', 'Shadow Blaziken'),
     },
     {
       file: '03-megas-only',
       group: 'Megas only',
-      note: 'You can only Mega one at a time',
       bg: '#CA8A04', bg2: '#3A2A02',
       team: team('Mega Delphox', 'Mega Blaziken', 'Mega Charizard Y', 'Mega Chandelure', 'Mega Charizard X', 'Mega Mewtwo X'),
     },
     {
       file: '04-legendaries-only',
       group: 'Legendaries only',
-      note: 'Shadow legendaries and Ultra Beasts count',
       bg: '#0F766E', bg2: '#032824',
-      team: team('Shadow Reshiram', 'Blacephalon', 'Shadow Heatran', 'Reshiram', 'Shadow Moltres', 'Shadow Entei'),
+      team: team('Blacephalon', 'Reshiram', 'Heatran', 'Moltres', 'Victini', 'Entei'),
     },
     {
       file: '05-regular-only',
       group: 'Regular only',
-      note: 'No legendaries, Shadows or Megas',
       bg: '#EA580C', bg2: '#3B0D02',
       team: team('Volcarona', 'Chandelure', 'Cinderace', 'Blaziken', 'Delphox', 'Darmanitan'),
     },
     {
       file: '06-overall',
       group: 'Best overall',
-      note: 'The best team you could possibly have',
       bg: '#DC2626', bg2: '#3F0808',
       team: team('Mega Delphox', 'Shadow Reshiram', 'Blacephalon', 'Shadow Heatran', 'Shadow Chandelure', 'Reshiram'),
     },

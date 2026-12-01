@@ -71,7 +71,6 @@ export const itemSlide = (part, it) => slidePage(`Best ${part.type} raid team: $
       <p class="label">Best ${esc(part.type)} raid team in Pokémon GO</p>
     </div>
     <h1 class="title" style="font-size:${Math.min(120, Math.floor(800 / (it.label.length * 0.6)))}px">${esc(it.label)}</h1>
-    <p class="note">${esc(it.note)}</p>
   </header>
   <ol class="cards">
 ${it.team.map(card).join('\n')}

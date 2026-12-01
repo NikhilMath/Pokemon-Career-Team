@@ -99,7 +99,6 @@ body {
   text-shadow: 0 6px 0 var(--bg2), 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-.note { margin-top: 14px; font-size: 36px; font-weight: 700; color: rgba(255, 255, 255, 0.85); }
 
 .cards {
   flex: 1;
