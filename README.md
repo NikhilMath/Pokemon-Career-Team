@@ -6,6 +6,16 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 **Rule for every series** (from college majors and birth months on; zodiac and careers Parts 1 and 2 are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays or animals are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
 
+### Pokémon GO best attacking team
+
+The best raid (PvE) team for one type per part, from Pokémon GO Hub's attacker rankings. Each part has five teams, each ranked #1 to #6 by damage: no Megas, no Shadows, Shadows only, Megas only, and best overall at the end. You can only Mega one Pokémon at a time in a raid, so every team except Megas only has one Mega at most. Every card shows the Pokémon's rank, a Mega (gold) or Shadow (purple) tag, and its best fast and charged move. Raid-battle look in Russo One; the cover is a Raid Pass stamped with the type, and the closing slide asks people to comment what type to do next. Pokémon may repeat across a part's teams, and the same team names come back for every type.
+
+| Part | Type |
+| --- | --- |
+| 1 | Fire |
+
+A new type needs its colors and icon in `TYPES` in `scripts/templates/attackers.mjs`.
+
 ### Chinese zodiac (2 parts)
 
 "Your Chinese zodiac's Pokémon team". Each part is a cover, six animals and a closing slide, in an order drawn at random. Lunar New Year look: a gold double frame, faint gold clouds and a red lantern with the animal's character on it. Every animal slide has its own colors, its Chinese character brushed huge behind the team, and chips with its four latest birth years, and a gold plaque under each Pokémon says why it's there. The cover is a red envelope with the part number on a gold seal. Titles use Alfa Slab One, characters Ma Shan Zheng. Captions remind people born in January or early February that their animal might be the year before.
@@ -89,6 +99,7 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `scripts/majors/part-<n>.mjs` | One college-majors part: majors, teams, sticky notes, colors, cover and TikTok copy |
 | `scripts/birthdays/part-<n>.mjs` | One birthdays part: dates, cake colors, teams (with the reason for each Pokémon), cover and TikTok copy |
 | `scripts/states/part-<n>.mjs` | One US-states part: states, teams (with the reason for each Pokémon), slide and plate colors, nicknames, cover and TikTok copy |
+| `scripts/attackers/part-<n>.mjs` | One Pokémon GO raid-team part: its type, each attacker's moves and damage, the four teams, cover and TikTok copy |
 | `scripts/slides-data.mjs` | Every series and its parts (which part the home page shows), plus shared icons |
 | `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons; `majors.mjs`; `states.mjs`, with every state's outline in `state-shapes.mjs`; `birthdays.mjs`, which works out each date's sign, birthstone and day of the year) |
 | `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`, `slides/birthdays.css`) |

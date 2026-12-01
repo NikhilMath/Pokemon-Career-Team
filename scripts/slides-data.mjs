@@ -24,6 +24,7 @@ import states2 from './states/part-2.mjs';
 import birthdays1 from './birthdays/part-1.mjs';
 import lunar1 from './lunar/part-1.mjs';
 import lunar2 from './lunar/part-2.mjs';
+import attackers1 from './attackers/part-1.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
@@ -40,6 +41,19 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //   special   every team needs a legendary or mythical (checked by
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
+  {
+    // Each part is one type: its best raid teams with no Megas, no Shadows,
+    // Shadows only, Megas only, and overall.
+    id: 'attackers',
+    name: 'Pokémon GO best attacking team',
+    title: 'Pokémon GO best attacking team',
+    template: 'attackers',
+    css: 'attackers.css',
+    src: 'scripts/attackers',
+    prefix: 'attackers-part-',
+    parts: [attackers1],
+    upcoming: 'Next up: the type people comment.',
+  },
   {
     id: 'lunar',
     name: 'Chinese zodiac',
@@ -126,7 +140,8 @@ const SERIES_LIST = [
 ];
 
 // Each part learns its number, slug and series, and its slides (`items`:
-// jobs, signs, months, majors, states, birthdays or animals) get a common `label` for the site.
+// jobs, signs, months, majors, states, birthdays, animals or raid
+// teams) get a common `label` for the site.
 export const SERIES = [...SERIES_LIST].sort((a, b) => a.name.localeCompare(b.name)).map((s) => {
   const series = { ...s };
   series.parts = s.parts.map((p, i) => ({
@@ -135,7 +150,7 @@ export const SERIES = [...SERIES_LIST].sort((a, b) => a.name.localeCompare(b.nam
     slug: `${s.prefix}${i + 1}`,
     src: `${s.src}/part-${i + 1}.mjs`,
     series,
-    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.birthdays ?? p.animals).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.state ?? it.date ?? it.animal })),
+    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.birthdays ?? p.animals ?? p.teams).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.state ?? it.date ?? it.animal ?? it.group })),
   }));
   return series;
 });
@@ -143,13 +158,14 @@ export const SERIES = [...SERIES_LIST].sort((a, b) => a.name.localeCompare(b.nam
 export const PARTS = SERIES.flatMap((s) => s.parts);
 
 // Nothing repeats inside a series: no career (or sign) gets two slides.
+// Raid teams are per type, so "No Megas" comes back once per type.
 // Stop the build if a title comes back (ignoring case, spacing and
 // punctuation).
 for (const s of SERIES) {
   const seen = new Map();
   for (const p of s.parts) {
     for (const it of p.items) {
-      const key = it.label.toLowerCase().replace(/[^a-z0-9]+/g, '');
+      const key = `${p.type ?? ''} ${it.label}`.toLowerCase().replace(/[^a-z0-9]+/g, '');
       if (seen.has(key)) throw new Error(`"${it.label}" in ${s.name} Part ${p.n} was already done in Part ${seen.get(key)}. It can't repeat.`);
       seen.set(key, p.n);
     }
