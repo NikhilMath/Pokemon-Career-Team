@@ -27,7 +27,7 @@ import lunar2 from './lunar/part-2.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
-// Newest series first (that's the order on the site). Inside a series,
+// Series are listed on the site alphabetically by name. Inside a series,
 // parts are oldest first. To start a new part, copy the series' last part
 // file to the next number and add it to `parts`.
 //
@@ -127,7 +127,7 @@ const SERIES_LIST = [
 
 // Each part learns its number, slug and series, and its slides (`items`:
 // jobs, signs, months, majors, states, birthdays or animals) get a common `label` for the site.
-export const SERIES = SERIES_LIST.map((s) => {
+export const SERIES = [...SERIES_LIST].sort((a, b) => a.name.localeCompare(b.name)).map((s) => {
   const series = { ...s };
   series.parts = s.parts.map((p, i) => ({
     ...p,
