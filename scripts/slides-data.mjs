@@ -24,7 +24,9 @@ import states2 from './states/part-2.mjs';
 import birthdays1 from './birthdays/part-1.mjs';
 import lunar1 from './lunar/part-1.mjs';
 import lunar2 from './lunar/part-2.mjs';
-import attackers1 from './attackers/part-1.mjs';
+import attackersTest1 from './attackers-test-1/part-1.mjs';
+import attackersTest2 from './attackers-test-2/part-1.mjs';
+import attackersTest3 from './attackers-test-3/part-1.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
@@ -41,18 +43,43 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //   special   every team needs a legendary or mythical (checked by
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
+  // Pokémon GO best attacking team: three test versions of the Fire part,
+  // to pick one layout before the series goes on. Each part is one type.
   {
-    // Each part is one type: its best raid teams with no Megas, no Shadows,
-    // Shadows only, Megas only, no legendaries, and overall.
-    id: 'attackers',
-    name: 'Pokémon GO best attacking team',
+    // TEST 1: no Megas, no Shadows, Shadows only, Megas only, no legendaries,
+    // best overall.
+    id: 'attackers-test-1',
+    name: 'Pokémon GO best attacking team, Test 1',
     title: 'Pokémon GO best attacking team',
     template: 'attackers',
     css: 'attackers.css',
-    src: 'scripts/attackers',
-    prefix: 'attackers-part-',
-    parts: [attackers1],
-    upcoming: 'Next up: the type people comment.',
+    src: 'scripts/attackers-test-1',
+    prefix: 'attackers-test-1-part-',
+    parts: [attackersTest1],
+  },
+  {
+    // TEST 2: a level ladder (Starter, Raid regular, Rocket grinder, Pick your
+    // Mega, Best possible).
+    id: 'attackers-test-2',
+    name: 'Pokémon GO best attacking team, Test 2',
+    title: 'Pokémon GO best attacking team',
+    template: 'attackers',
+    css: 'attackers.css',
+    src: 'scripts/attackers-test-2',
+    prefix: 'attackers-test-2-part-',
+    parts: [attackersTest2],
+  },
+  {
+    // TEST 3: Shadows only, Megas only, Legendaries only, Regular only, best
+    // overall.
+    id: 'attackers-test-3',
+    name: 'Pokémon GO best attacking team, Test 3',
+    title: 'Pokémon GO best attacking team',
+    template: 'attackers',
+    css: 'attackers.css',
+    src: 'scripts/attackers-test-3',
+    prefix: 'attackers-test-3-part-',
+    parts: [attackersTest3],
   },
   {
     id: 'lunar',
