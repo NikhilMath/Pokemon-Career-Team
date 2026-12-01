@@ -5,6 +5,10 @@
 // export/states-part-2/. See part-1.mjs for how a state is laid out.
 
 export default {
+  // Posted. Frozen parts are never rebuilt or re-exported, so their slides
+  // stay exactly as they went out, whatever changes in later parts.
+  frozen: true,
+
   title: 'Your state’s Pokémon team',
 
   // No states named here: people should swipe to find theirs.

@@ -41,6 +41,7 @@ A new type needs its own attacker file like `scripts/attackers/fire.mjs`, and it
 | --- | --- |
 | 1 | California, Texas, Florida, New York, Pennsylvania, Illinois, Ohio, Georgia |
 | 2 | New Jersey, Arizona (from the comments), then the smallest by population going up: Wyoming, Vermont, Alaska, North Dakota, South Dakota, Delaware |
+| 3 | The next smallest by population going up: Montana, Rhode Island, Maine, New Hampshire, Hawaii, West Virginia, Idaho, Nebraska |
 
 State outlines come from [us-atlas](https://github.com/topojson/us-atlas) (US Census Bureau boundaries), simplified into `scripts/templates/state-shapes.mjs` by `scripts/tools/gen-state-shapes.mjs`. All 50 are there, so later parts only need their data file.
 
