@@ -11,7 +11,6 @@ export default {
 
   tiktok: {
     title: "Your zodiac sign's Pokémon team, Part 1",
-    hashtags: '#pokemon #zodiac #zodiacsigns #astrology #pokemonteam #fyp',
     description: `Find your sign. This is Part 1 of 3.
 
 Aries: Rampardos headbutts first and thinks later, Talonflame always moves first, and Scrafty is ready to fight anyone.

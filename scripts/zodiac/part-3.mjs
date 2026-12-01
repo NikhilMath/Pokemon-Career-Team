@@ -9,7 +9,6 @@ export default {
 
   tiktok: {
     title: "Your zodiac sign's Pokémon team, Part 3",
-    hashtags: '#pokemon #zodiac #zodiacsigns #astrology #pokemonteam #fyp',
     description: `Part 3 of 3: the last four signs. Find yours.
 
 Sagittarius: Decidueye is the archer, Staraptor is booking another flight, and Ludicolo is the life of the party.

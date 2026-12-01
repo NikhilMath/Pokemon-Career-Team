@@ -11,7 +11,6 @@ export default {
   // What went with the slideshow on TikTok, kept here so the site shows it.
   tiktok: {
     title: 'Your job picked your Pokémon team 👀',
-    hashtags: '#pokemon #pokemonteam #jobs #worktok #pokemontiktok #fyp',
     description: `Swipe to find your job ➡️ Did I nail yours?
 
 💻 IT Worker: Porygon-Z (made of code, still buggy), Rotom in every broken printer, and Ditto asking if you tried turning it off and on again.

@@ -10,7 +10,6 @@ export default {
   // No states named here: people should swipe to find theirs.
   tiktok: {
     title: "Your state's Pokémon team, Part 3",
-    hashtags: '#pokemon #usstates #montana #rhodeisland #maine #newhampshire #hawaii #westvirginia #idaho #nebraska',
     description: `Is your state in Part 3? Swipe to find out.
 
 Not in here? Comment your state. The state in the most-liked comment gets into Part 4, so like the ones you want to see. Follow so you don't miss it.`,

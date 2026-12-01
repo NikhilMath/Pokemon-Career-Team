@@ -9,7 +9,6 @@ export default {
 
   tiktok: {
     title: "Your zodiac sign's Pokémon team, Part 2",
-    hashtags: '#pokemon #zodiac #zodiacsigns #astrology #pokemonteam #fyp',
     description: `Part 2 of 3: Leo, Virgo, Libra and Scorpio. Find your sign.
 
 Leo: Pyroar is the king of the jungle, Solgaleo is literally the sun, and Cinderace is always showing off.

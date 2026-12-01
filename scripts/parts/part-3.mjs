@@ -10,7 +10,6 @@ export default {
   // The caption never names the jobs, so people swipe to find theirs.
   tiktok: {
     title: "Your job's Pokémon team, Part 3",
-    hashtags: '#pokemon #pokemonteam #jobs #worktok #pokemontiktok #fyp',
     description: `Part 3 is here, with eight jobs this time. Swipe to find yours.
 
 Every Pokémon has a reason it made the team, and every team has a legendary or mythical.

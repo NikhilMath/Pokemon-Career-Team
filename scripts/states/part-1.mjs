@@ -19,7 +19,6 @@ export default {
   // No states named here: people should swipe to find theirs.
   tiktok: {
     title: "Your state's Pokémon team, Part 1",
-    hashtags: '#pokemon #usstates #california #texas #florida #newyork #pennsylvania #illinois #ohio #georgia',
     description: `Is your state in Part 1? Swipe to find out.
 
 Not in here? Comment your state. The state in the most-liked comment gets into Part 2, so like the ones you want to see. Follow so you don't miss it.`,

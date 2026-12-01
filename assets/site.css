@@ -431,7 +431,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .field p { margin-top: 8px; font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
 .field .description { white-space: pre-line; color: #E2E8F0; }
-.field .hashtags { color: #7DD3FC; font-weight: 600; word-spacing: 0.2em; }
 
 /* ---------- All slides ---------- */
 

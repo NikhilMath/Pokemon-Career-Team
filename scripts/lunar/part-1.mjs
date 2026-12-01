@@ -12,7 +12,6 @@ export default {
   // No animals named here: people should swipe to find theirs.
   tiktok: {
     title: "Your Chinese zodiac's Pokémon team, Part 1",
-    hashtags: '#pokemon #chinesezodiac #lunarnewyear #pokemonteam #pokemontiktok #fyp',
     description: `Is your animal in this part? Swipe to find your birth year. Every Pokémon has a reason it's on the team.
 
 Born in January or early February? Your animal might be the year before, since the Lunar New Year starts later.

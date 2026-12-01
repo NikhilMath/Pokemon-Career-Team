@@ -2,7 +2,7 @@
 
 TikTok photo-slideshow series of "your Pokémon team based on …", released in parts. Slides are built as HTML and exported to 1080×1920 PNGs. Sprites and type data come from [PokéAPI](https://pokeapi.co).
 
-**Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. It opens on a home page (the logo and a welcome) with every series closed. Every series is a dropdown down the left side, listing its parts and what each covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it. Each part's `tiktok.hashtags` are added to the end of its description: at most 10, always including `#pokemon` (the build stops otherwise). US states parts tag each state in that part.
+**Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. It opens on a home page (the logo and a welcome) with every series closed. Every series is a dropdown down the left side, listing its parts and what each covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it.
 
 **Rule for every series** (from college majors and birth months on; zodiac and careers Parts 1 and 2 are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays or animals are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
 

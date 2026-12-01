@@ -11,7 +11,6 @@ export default {
   // No majors named here: people should swipe to find theirs.
   tiktok: {
     title: "Your college major's Pokémon team, Part 3",
-    hashtags: '#pokemon #collegemajor #college #studytok #pokemonteam #fyp',
     description: `Part 3, and it's twice as long: eight majors this time. Is yours in here? Swipe to find out.
 
 Every major in this series comes from your comments. Drop yours below and follow. Your team could be the next video.`,

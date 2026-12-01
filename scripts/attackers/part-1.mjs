@@ -14,7 +14,6 @@ export default {
 
   tiktok: {
     title: 'The best Fire raid team in Pokémon GO',
-    hashtags: '#pokemon #pokemongo #pokemongoraids #raids #firetype #pokemongotips #pokemontiktok #fyp',
     description: `The best Fire raid team in Pokémon GO with only Shadows, only Megas, only legendaries and only regular Pokémon, and the best team you could possibly have at the end. Every Pokémon has its best moves, ranked by damage.
 
 Comment what type I should do next and follow so you don't miss it.`,
