@@ -142,13 +142,6 @@ export const SERIES = SERIES_LIST.map((s) => {
 
 export const PARTS = SERIES.flatMap((s) => s.parts);
 
-// The home page shows the newest series' first part that isn't posted yet
-// (or its last part once they all are).
-export const HOME = (() => {
-  const s = SERIES[0];
-  return s.parts.find((p) => !p.frozen) ?? s.parts.at(-1);
-})();
-
 // Nothing repeats inside a series: no career (or sign) gets two slides.
 // Stop the build if a title comes back (ignoring case, spacing and
 // punctuation).

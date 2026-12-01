@@ -5,7 +5,7 @@ import { writeFile, mkdir, readdir, rm, readFile, copyFile } from 'node:fs/promi
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { SITE_TITLE, SERIES, PARTS, HOME } from './slides-data.mjs';
+import { SITE_TITLE, SERIES, PARTS } from './slides-data.mjs';
 import { esc, FONT_LINKS } from './templates/common.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -51,12 +51,13 @@ const bars = (items) =>
 
 // Every series and part stays listed down the left side, with what each
 // part covered, so it's easy to see what's been done before planning more.
-// Each series is a dropdown; only the one you're looking at starts open.
+// Each series is a dropdown; only the one you're looking at starts open
+// (on the home page, current is null, so they all start closed).
 // A fixed run (like the 3-part zodiac series) reads in order; an open-ended
 // series shows its newest part first.
 const sidebar = (current) => `<aside class="sidebar" aria-label="Series and parts">
-  <a class="brand" href="index.html">${esc(SITE_TITLE)}</a>
-${SERIES.map((s) => `  <details class="series"${s === current.series ? ' open' : ''}>
+  <a class="brand" href="index.html"${current ? '' : ' aria-current="page"'}>${esc(SITE_TITLE)}</a>
+${SERIES.map((s) => `  <details class="series"${s === current?.series ? ' open' : ''}>
     <summary class="side-label"><span>${esc(s.name)}</span> <span class="count">${s.parts.length} part${s.parts.length === 1 ? '' : 's'}</span></summary>
     <ol class="parts">
 ${(s.total ? s.parts : [...s.parts].reverse()).map((p) => `      <li class="part"${p === current ? ' aria-current="page"' : ''}>
@@ -73,6 +74,50 @@ ${p.items.map((it) => `          <li style="--c:${it.bg}">${esc(it.short ?? it.l
     </ol>
   </details>`).join('\n')}
 </aside>`;
+
+const HOME_TEAM = ['pikachu', 'eevee', 'bulbasaur', 'squirtle', 'jigglypuff', 'mewtwo'];
+const HOME_BARS = ['#EF4444', '#F59E0B', '#FACC15', '#22C55E', '#3B82F6', '#A855F7'];
+
+const homePage = () => {
+  const parts = PARTS.length;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(SITE_TITLE)}</title>
+<meta name="description" content="${SERIES.length} series of TikTok slideshows: your Pokémon team based on who you are.">
+<meta name="theme-color" content="#0F172A">
+${FONT_LINKS}
+<link rel="stylesheet" href="assets/site.css?v=${V_CSS}">
+</head>
+<body>
+<div class="layout">
+${sidebar(null)}
+
+<div class="content">
+<main class="home">
+  <div class="logo">
+    <span class="bars" aria-hidden="true">${HOME_BARS.map((c) => `<span style="--c:${c}"></span>`).join('')}</span>
+    <h1>${esc(SITE_TITLE)}</h1>
+  </div>
+  <ul class="home-team" aria-hidden="true">
+${HOME_TEAM.map((n) => `    <li><img src="sprites/${n}.png" alt="" width="96" height="96"></li>`).join('\n')}
+  </ul>
+  <p class="welcome">Hey, welcome.</p>
+  <p class="hint"><span class="hint-wide">Pick a series on the left</span><span class="hint-narrow">Pick a series above</span> to swipe through its slides.</p>
+  <p class="stats">${SERIES.length} series · ${parts} parts</p>
+</main>
+
+<footer class="credits">
+  <p>Sprites and type data from <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>. Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak. Fan-made, not affiliated.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>
+`;
+};
 
 const partPage = (part, v, { isIndex }) => {
   const slides = slidesOf(part);
@@ -199,7 +244,6 @@ for (const part of PARTS) {
   const pages = async () => {
     const ver = await versionOf(part);
     await writeFile(join(ROOT, `${part.slug}.html`), partPage(part, ver, { isIndex: false }));
-    if (part === HOME) await writeFile(join(ROOT, 'index.html'), partPage(part, ver, { isIndex: true }));
   };
   // Frozen parts keep the slides they were posted with; only their web page
   // is regenerated (for the sidebar).
@@ -224,4 +268,7 @@ for (const part of PARTS) {
   await pages();
   console.log(`${who}: wrote ${slidesOf(part).length} slides to slides/${part.slug}/ and ${part.slug}.html`);
 }
-console.log(`index.html shows ${HOME.series.name} Part ${HOME.n}`);
+// The home page opens on a welcome, not a series: every dropdown starts
+// closed and you pick one.
+await writeFile(join(ROOT, 'index.html'), homePage());
+console.log('index.html: home page, every series closed');
