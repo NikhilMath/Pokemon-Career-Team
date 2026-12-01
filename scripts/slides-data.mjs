@@ -20,6 +20,7 @@ import months1 from './months/part-1.mjs';
 import months2 from './months/part-2.mjs';
 import months3 from './months/part-3.mjs';
 import states1 from './states/part-1.mjs';
+import states2 from './states/part-2.mjs';
 import birthdays1 from './birthdays/part-1.mjs';
 import lunar1 from './lunar/part-1.mjs';
 import lunar2 from './lunar/part-2.mjs';
@@ -72,8 +73,8 @@ const SERIES_LIST = [
     src: 'scripts/states',
     prefix: 'states-part-',
     special: true,
-    parts: [states1],
-    upcoming: 'Next up: the state in the most-liked comment makes Part 2.',
+    parts: [states1, states2],
+    upcoming: 'Next up: the state in the most-liked comment makes Part 3.',
   },
   {
     id: 'majors',

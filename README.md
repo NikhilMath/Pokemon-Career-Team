@@ -25,11 +25,12 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 ### US states
 
-"Your state's Pokémon team", starting with the biggest states; after that, the states people comment. Road-trip look, and every state slide is its own: the state's colors, its outline large behind the team, and its name on a license plate in its plate colors, with its nickname on top and a joke along the bottom. A green highway sign under each Pokémon says why it's on the team. The cover is a highway guide sign with an interstate shield for the part number, over the US map with no state singled out. Names are set in Bebas Neue.
+"Your state's Pokémon team", starting with the biggest states; after that, the states people comment, filled out with the smallest states going up. Road-trip look, and every state slide is its own: the state's colors, its outline large behind the team, and its name on a license plate in its plate colors, with its nickname on top and a joke along the bottom. A green highway sign under each Pokémon says why it's on the team. The cover is a highway guide sign with an interstate shield for the part number, over the US map with no state singled out. Names are set in Bebas Neue.
 
 | Part | States |
 | --- | --- |
 | 1 | California, Texas, Florida, New York, Pennsylvania, Illinois, Ohio, Georgia |
+| 2 | New Jersey, Arizona (from the comments), then the smallest by population going up: Wyoming, Vermont, Alaska, North Dakota, South Dakota, Delaware |
 
 State outlines come from [us-atlas](https://github.com/topojson/us-atlas) (US Census Bureau boundaries), simplified into `scripts/templates/state-shapes.mjs` by `scripts/tools/gen-state-shapes.mjs`. All 50 are there, so later parts only need their data file.
 
