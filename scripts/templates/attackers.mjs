@@ -1,8 +1,7 @@
 // Slide designs for the Pokémon GO best attacking team series. Each part
-// is one type: a ladder of raid (PvE) teams of its strongest attackers,
-// each ranked #1 to #6, where each level adds something harder to get
-// (legendaries, then Shadows), a "Pick your Mega" list, and the best team
-// possible at the end. A team's level goes in the hexagon.
+// is one type, with raid (PvE) teams of its strongest attackers, each ranked
+// #1 to #6: Shadows only, Megas only, Legendaries only, Regular only, and
+// the best team possible at the end.
 //
 // Raid-battle look: a dark slide in the team's own colors, its name huge
 // and faint behind the team, and six cards, each with the Pokémon on a
@@ -68,7 +67,7 @@ export const itemSlide = (part, it) => slidePage(`Best ${part.type} raid team: $
   <div class="big-word bleed" aria-hidden="true">${esc(it.label)}</div>
   <header>
     <div class="top">
-      ${it.level ? hex(`<small>Level</small>${it.level}`, 'type-hex level') : hex(icon(typeOf(part.type).icon), 'type-hex')}
+      ${hex(icon(typeOf(part.type).icon), 'type-hex')}
       <p class="label">Best ${esc(part.type)} raid team in Pokémon GO</p>
     </div>
     <h1 class="title" style="font-size:${Math.min(120, Math.floor(800 / (it.label.length * 0.6)))}px">${esc(it.label)}</h1>
@@ -92,7 +91,7 @@ export const coverSlide = (part) => slidePage(`${part.title} (cover)`, `<main cl
     </div>
     <img class="pass-hero" src="../../sprites/cover-${spriteSlug(part.cover.pokemon)}.png" alt="${esc(part.cover.pokemon)}">
     <div class="stamp"><span class="stamp-icon">${icon(typeOf(part.type).icon)}</span>${esc(part.type)} type</div>
-    <p class="pass-note">${esc(part.cover.note ?? 'From a team anyone can build to the best possible')}</p>
+    <p class="pass-note">${esc(part.cover.note)}</p>
   </div>
   <p class="ask">${esc(part.cover.ask)}</p>
   ${follow()}

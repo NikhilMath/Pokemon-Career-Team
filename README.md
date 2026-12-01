@@ -6,19 +6,15 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 **Rule for every series** (from college majors and birth months on; zodiac and careers Parts 1 and 2 are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays or animals are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
 
-### Pokémon GO best attacking team (testing three layouts)
+### Pokémon GO best attacking team
 
-The best raid (PvE) team for one type per part, from Pokémon GO Hub's attacker rankings, with every Pokémon's rank, a Mega (gold) or Shadow (purple) tag, and its best fast and charged move. Raid-battle look in Russo One; the cover is a Raid Pass stamped with the type, and every slide asks people to comment what type to do next. You can only Mega one Pokémon at a time in a raid, so a mixed team has one Mega at most.
+The best raid (PvE) team for one type per part, from Pokémon GO Hub's attacker rankings. Each part has five teams, each ranked #1 to #6 by damage: Shadows only, Megas only, Legendaries only (Shadow legendaries and Ultra Beasts count), Regular only (no legendaries, Shadows or Megas), and the best team you could possibly have at the end, with one Mega since you can only Mega one at a time. Every card shows the Pokémon's rank, a Mega (gold) or Shadow (purple) tag, and its best fast and charged move. Raid-battle look in Russo One; the cover is a Raid Pass stamped with the type, and every slide asks people to comment what type to do next. Three layouts were tried for Fire before picking this one.
 
-The Fire part is being tried three ways before the series goes on. Each is its own series on the site (Test 1, 2 and 3) and shares the attacker data in `scripts/attackers/fire.mjs`:
-
-| Test | Teams |
+| Part | Type |
 | --- | --- |
-| 1 | No Megas, No Shadows, Shadows only, Megas only, No legendaries, Best overall |
-| 2 | A ladder: Level 1 Starter (no legendaries, Shadows or Megas), Level 2 Raid regular (adds legendaries), Level 3 Rocket grinder (adds Shadows), Pick your Mega, Level 4 Best possible |
-| 3 | Shadows only, Megas only, Legendaries only, Regular only, Best overall |
+| 1 | Fire |
 
-A new type needs its colors and icon in `TYPES` in `scripts/templates/attackers.mjs`.
+A new type needs its own attacker file like `scripts/attackers/fire.mjs`, and its colors and icon in `TYPES` in `scripts/templates/attackers.mjs`.
 
 ### Chinese zodiac (2 parts)
 
@@ -103,7 +99,7 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `scripts/majors/part-<n>.mjs` | One college-majors part: majors, teams, sticky notes, colors, cover and TikTok copy |
 | `scripts/birthdays/part-<n>.mjs` | One birthdays part: dates, cake colors, teams (with the reason for each Pokémon), cover and TikTok copy |
 | `scripts/states/part-<n>.mjs` | One US-states part: states, teams (with the reason for each Pokémon), slide and plate colors, nicknames, cover and TikTok copy |
-| `scripts/attackers-test-<n>/part-1.mjs` | The three test versions of the Pokémon GO Fire part: its teams, cover and TikTok copy. Attacker moves and damage are in `scripts/attackers/fire.mjs` |
+| `scripts/attackers/part-<n>.mjs` | One Pokémon GO part: its type, five teams, cover and TikTok copy. Each attacker's moves and damage are in a file per type (`fire.mjs`) |
 | `scripts/slides-data.mjs` | Every series and its parts (which part the home page shows), plus shared icons |
 | `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons; `majors.mjs`; `states.mjs`, with every state's outline in `state-shapes.mjs`; `birthdays.mjs`, which works out each date's sign, birthstone and day of the year) |
 | `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`, `slides/birthdays.css`) |

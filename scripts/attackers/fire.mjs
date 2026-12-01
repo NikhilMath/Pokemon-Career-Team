@@ -1,4 +1,4 @@
-// Every Fire raid attacker the Fire test parts use, strongest first, by
+// Every Fire raid attacker the Fire part's teams use, strongest first, by
 // the name on the slide. From Pokémon GO Hub's Fire attacker list
 // (db.pokemongohub.net/pokemon-list/best-per-type/fire, updated
 // 2026-11-30). Dittobase's list (2026-11-23) agrees on the top group.

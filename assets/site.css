@@ -35,16 +35,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
   min-height: 100vh;
 }
 
-.content { min-width: 0; }
+.content { grid-column: 2; min-width: 0; }
 
 /* ---------- Sidebar ---------- */
 
+/* Pinned to the window's top and bottom edges, so it's always as tall as
+   the window (100vh/100svh can come out shorter in some browsers) and its
+   own scroll reaches the last series. */
 .sidebar {
-  position: sticky;
+  position: fixed;
   top: 0;
-  height: 100vh;
-  height: 100svh;
+  bottom: 0;
+  left: 0;
+  width: var(--side);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 28px 20px 32px;
   border-right: 1px solid var(--line);
   background: #0B1120;
@@ -189,7 +194,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   .sidebar {
     position: static;
-    height: auto;
+    width: auto;
     padding: 16px 0 18px;
     border-right: 0;
     border-bottom: 1px solid var(--line);

@@ -79,15 +79,6 @@ body {
   color: #fff;
 }
 .hex.type-hex svg { width: 56px; height: 56px; }
-.hex.type-hex.level {
-  grid-auto-flow: row;
-  align-content: center;
-  gap: 0;
-  padding: 0;
-  font-size: 50px;
-  color: var(--bg2);
-}
-.hex.type-hex.level small { font-family: 'Rubik', sans-serif; font-weight: 900; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; }
 
 .label {
   font-size: 30px;

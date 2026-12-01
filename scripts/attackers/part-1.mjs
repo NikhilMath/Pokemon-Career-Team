@@ -1,13 +1,15 @@
-// Pokémon GO best attacking team, TEST 3: Fire with one team per kind of
-// Pokémon, each ranked #1 to #6: Shadows only, Megas only, Legendaries only
-// (Shadow legendaries count), Regular only (no legendaries, Shadows or
-// Megas), and the best overall team at the end (with one Mega, since you can
-// only Mega one at a time). Compare with Tests 1 and 2.
+// Pokémon GO best attacking team, Part 1: Fire. One raid (PvE) team per
+// kind of Pokémon, each ranked #1 to #6 by damage: Shadows only, Megas
+// only, Legendaries only (Shadow legendaries and Ultra Beasts count),
+// Regular only (no legendaries, Shadows or Megas), and the best team you
+// could possibly have at the end (with one Mega, since you can only Mega
+// one at a time). Attacker moves and damage are in fire.mjs. Slides are
+// written to slides/attackers-part-1/ and exported to export/attackers-part-1/.
 
-import { team } from '../attackers/fire.mjs';
+import { team } from './fire.mjs';
 
 export default {
-  title: 'Best Fire raid teams (Test 3)',
+  title: 'Best Fire raid teams',
   type: 'Fire',
 
   tiktok: {
