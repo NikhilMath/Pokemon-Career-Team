@@ -7,6 +7,7 @@ export default {
 
   tiktok: {
     title: "Your Chinese zodiac's Pokémon team, Part 2",
+    hashtags: '#pokemon #chinesezodiac #lunarnewyear #pokemonteam #pokemontiktok #fyp',
     description: `The other six animals. Swipe to find your birth year. Every Pokémon has a reason it's on the team.
 
 Born in January or early February? Your animal might be the year before, since the Lunar New Year starts later.

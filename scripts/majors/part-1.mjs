@@ -14,6 +14,7 @@ export default {
   // No majors named here: people should swipe to find theirs.
   tiktok: {
     title: "Your college major's Pokémon team, Part 1",
+    hashtags: '#pokemon #collegemajor #college #studytok #pokemonteam #fyp',
     description: `Starting with the most common majors. Is yours in Part 1? Swipe to find out.
 
 Drop your major in the comments and follow. Your team could be the next video.`,

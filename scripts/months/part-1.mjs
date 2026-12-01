@@ -9,6 +9,7 @@ export default {
   // No months named here: people should swipe to find theirs.
   tiktok: {
     title: "Your birth month's Pokémon team, Part 1",
+    hashtags: '#pokemon #birthmonth #pokemonteam #pokemontiktok #fyp',
     description: `Your birth month's Pokémon team, Part 1 of 3. The months are in a random order, so is yours in this one? Swipe to find out.
 
 Did your month get the right team? Tell me in the comments. Not in this part? Follow so you don't miss Part 2.`,

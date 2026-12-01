@@ -11,6 +11,7 @@ export default {
 
   tiktok: {
     title: "Your job's Pokémon team, Part 2",
+    hashtags: '#pokemon #pokemonteam #jobs #worktok #pokemontiktok #fyp',
     description: `You asked, so here's Part 2. Swipe to find your job.
 
 911 Dispatcher: Ampharos is the light in everyone's worst night, Hypno keeps every caller calm, and Noctowl hasn't slept since 2015.

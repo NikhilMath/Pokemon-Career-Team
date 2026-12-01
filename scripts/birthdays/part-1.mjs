@@ -14,6 +14,7 @@ export default {
   // No dates named here: people should swipe to find theirs.
   tiktok: {
     title: "Your birthday's Pokémon team, Part 1",
+    hashtags: '#pokemon #birthday #pokedex #pokemonteam #pokemontiktok #fyp',
     description: `Is your birthday in here? Swipe to find out. Every date has its own birthday Pokémon: the one whose Pokédex number matches the day of the year.
 
 Comment your birthday and it'll be in the next video. Don't forget to follow so you see it.`,

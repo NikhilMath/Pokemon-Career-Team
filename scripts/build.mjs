@@ -142,6 +142,10 @@ ${part.tiktok ? `
       <div class="field-head"><h3>Description</h3><button class="copy" type="button" data-copy="post-description">Copy</button></div>
       <p id="post-description" class="description">${esc(part.tiktok.description)}</p>
     </div>
+    <div class="field">
+      <div class="field-head"><h3>Hashtags</h3><button class="copy" type="button" data-copy="post-hashtags">Copy</button></div>
+      <p id="post-hashtags" class="hashtags">${esc(part.tiktok.hashtags)}</p>
+    </div>
   </section>
 ` : ''}
   <section class="all" aria-labelledby="all-heading">
@@ -187,6 +191,7 @@ for (const f of await readdir(ROOT)) {
 for (const part of PARTS) {
   const dir = join(SLIDES_DIR, part.slug);
   const who = `${part.series.name} Part ${part.n}`;
+  if (part.tiktok && !part.tiktok.hashtags) throw new Error(`${who} needs tiktok.hashtags (the third TikTok field, under title and description)`);
   const pages = async () => {
     const ver = await versionOf(part);
     await writeFile(join(ROOT, `${part.slug}.html`), partPage(part, ver, { isIndex: false }));
