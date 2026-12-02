@@ -11,6 +11,7 @@ import { team } from './fire.mjs';
 export default {
   title: 'Best Fire raid teams',
   type: 'Fire',
+  frozen: true, // posted
 
   tiktok: {
     title: 'The best Fire raid team in Pokémon GO',
