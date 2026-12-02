@@ -1,4 +1,5 @@
-// Birthdays Part 2: June 2 and April 12, the birthdays people commented.
+// Birthdays Part 2: June 2 and April 12 first (the birthdays people
+// commented), then six more random dates.
 // Slides are written to slides/birthdays-part-2/ and exported to
 // export/birthdays-part-2/.
 //
@@ -58,10 +59,94 @@ Comment your birthday and it'll be in the next video. Don't forget to follow so 
         ['Lotad', ['Water', 'Grass'], 'April showers'],
       ],
     },
+    {
+      file: '04-october-27',
+      date: 'October 27',
+      bg: '#FB923C', bg2: '#9A3412', // fire opal
+      // Day 301 is #301 Delcatty; reverse #725 is Litten. Opal shows every color, like Ho-Oh's rainbow wings. Skorupi is Scorpio's scorpion, Gourgeist is the pumpkin for Halloween week, and Mimikyu already has its costume on.
+      team: [
+        ['Delcatty', ['Normal']],
+        ['Litten', ['Fire']],
+        ['Ho-Oh', ['Fire', 'Flying'], 'Opal rainbow'],
+        ['Skorupi', ['Poison', 'Bug'], 'Scorpio scorpion'],
+        ['Gourgeist', ['Ghost', 'Grass'], 'Halloween week'],
+        ['Mimikyu', ['Ghost', 'Fairy'], 'Costume ready'],
+      ],
+    },
+    {
+      file: '05-february-9',
+      date: 'February 9',
+      bg: '#9333EA', bg2: '#3B0764', // amethyst
+      // Day 40 is #040 Wigglytuff; reverse #986 is Brute Bonnet. Latias, red and white with a heart-like shape, is Valentine's week. Gengar is amethyst purple, Azumarill carries water for Aquarius, and Cubchoo means it's still winter.
+      team: [
+        ['Wigglytuff', ['Normal', 'Fairy']],
+        ['Brute Bonnet', ['Grass', 'Dark']],
+        ['Latias', ['Dragon', 'Psychic'], 'Valentine’s week'],
+        ['Gengar', ['Ghost', 'Poison'], 'Amethyst purple'],
+        ['Azumarill', ['Water', 'Fairy'], 'Aquarius water'],
+        ['Cubchoo', ['Ice'], 'Still winter'],
+      ],
+    },
+    {
+      file: '06-july-29',
+      date: 'July 29',
+      bg: '#E11D48', bg2: '#881337', // ruby
+      // Day 211 is #211 Qwilfish; reverse #815 is Cinderace. Ruby is the birthstone, so Groudon from Pokémon Ruby. Litleo is Leo's lion, Psyduck is pool days, and Torkoal is the summer heat.
+      team: [
+        ['Qwilfish', ['Water', 'Poison']],
+        ['Cinderace', ['Fire']],
+        ['Groudon', ['Ground'], 'Pokémon Ruby'],
+        ['Litleo', ['Fire', 'Normal'], 'Leo lion'],
+        ['Psyduck', ['Water'], 'Pool days'],
+        ['Torkoal', ['Fire'], 'Summer heat'],
+      ],
+    },
+    {
+      file: '07-september-3',
+      date: 'September 3',
+      bg: '#2563EB', bg2: '#172554', // sapphire
+      // Day 247 is #247 Pupitar; reverse #779 is Bruxish. Sapphire is the birthstone, so Kyogre from Pokémon Sapphire and Mudkip, its starter. Gardevoir is Virgo's maiden, and Sunflora is the last of summer.
+      team: [
+        ['Pupitar', ['Rock', 'Ground']],
+        ['Bruxish', ['Water', 'Psychic']],
+        ['Kyogre', ['Water'], 'Pokémon Sapphire'],
+        ['Mudkip', ['Water'], 'Sapphire’s starter'],
+        ['Gardevoir', ['Psychic', 'Fairy'], 'Virgo maiden'],
+        ['Sunflora', ['Grass'], 'Last of summer'],
+      ],
+    },
+    {
+      file: '08-january-18',
+      date: 'January 18',
+      bg: '#991B1B', bg2: '#3F0A0A', // garnet
+      // Day 18 is #018 Pidgeot; reverse #1008 is Miraidon, the legendary. Skiddo is Capricorn's goat, Beartic is deep winter, Machamp is the New Year gym crowd, and Sableye snacks on gems like garnet.
+      team: [
+        ['Pidgeot', ['Normal', 'Flying']],
+        ['Miraidon', ['Electric', 'Dragon']],
+        ['Skiddo', ['Grass'], 'Capricorn goat'],
+        ['Beartic', ['Ice'], 'Deep winter'],
+        ['Machamp', ['Fighting'], 'New Year gym'],
+        ['Sableye', ['Dark', 'Ghost'], 'Garnet snack'],
+      ],
+    },
+    {
+      file: '09-december-22',
+      date: 'December 22',
+      bg: '#06B6D4', bg2: '#164E63', // turquoise
+      // Day 357 is #357 Tropius; reverse #669 is Flabébé. Regice is the first day of winter, Delibird is Christmas week, Gogoat is Capricorn's goat, and Vaporeon is turquoise blue.
+      team: [
+        ['Tropius', ['Grass', 'Flying']],
+        ['Flabébé', ['Fairy']],
+        ['Regice', ['Ice'], 'First day of winter'],
+        ['Delibird', ['Ice', 'Flying'], 'Christmas week'],
+        ['Gogoat', ['Grass'], 'Capricorn goat'],
+        ['Vaporeon', ['Water'], 'Turquoise blue'],
+      ],
+    },
   ],
 
   closing: {
-    file: '04-closing',
+    file: '10-closing',
     headline: 'Is your birthday next?',
     sub: 'Comment your birthday and it’ll be in the next video. Don’t forget to follow so you see it.',
   },
