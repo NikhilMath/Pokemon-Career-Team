@@ -1,14 +1,10 @@
-// Birthdays Part 3: every date came from the comments: May 1, August 11,
-// November 25, February 25, February 21 and June 28. More dates are coming
-// before it's posted.
+// Birthdays Part 3: May 1, August 11, November 25, February 25, February 21
+// and June 28 came from the comments, then two random dates: March 17 and
+// October 9.
 // Slides are written to slides/birthdays-part-3/ and exported to
 // export/birthdays-part-3/. See part-2.mjs for how a date is laid out.
 
 export default {
-  // Still being filled in: the sidebar marks it with a yield sign until
-  // this is removed.
-  wip: true,
-
   title: 'Your birthday’s Pokémon team',
   reverse: true,
 
@@ -16,7 +12,7 @@ export default {
   // birthday Pokémon is explained here, once.
   tiktok: {
     title: "Your birthday's Pokémon team, Part 3",
-    description: `Every birthday in Part 3 came from your comments. Is yours here? Swipe to find out. Every date has a birthday Pokémon, the one whose Pokédex number matches the day of the year, and a reverse birthday Pokémon, counting the same day back from the end of the Pokédex.
+    description: `Lots of the birthdays in Part 3 came from your comments. Is yours here? Swipe to find out. Every date has a birthday Pokémon, the one whose Pokédex number matches the day of the year, and a reverse birthday Pokémon, counting the same day back from the end of the Pokédex.
 
 Not in here? Comment your birthday and it'll be in the next video. Don't forget to follow so you see it.`,
   },
@@ -114,10 +110,38 @@ Not in here? Comment your birthday and it'll be in the next video. Don't forget 
         ['Ludicolo', ['Water', 'Grass'], 'Summer vacation'],
       ],
     },
+    {
+      file: '08-march-17',
+      date: 'March 17',
+      bg: '#2DD4BF', bg2: '#134E4A', // aquamarine
+      // Day 77 is #077 Ponyta; reverse #949 is Toedscruel. Virizion is St. Patrick's Day green, Lapras is aquamarine blue, Wishiwashi is Pisces' school of fish, and Cherubi blooms for the first day of spring.
+      team: [
+        ['Ponyta', ['Fire']],
+        ['Toedscruel', ['Ground', 'Grass']],
+        ['Virizion', ['Grass', 'Fighting'], 'St. Patrick’s Day green'],
+        ['Lapras', ['Water', 'Ice'], 'Aquamarine blue'],
+        ['Wishiwashi', ['Water'], 'Pisces school of fish'],
+        ['Cherubi', ['Grass'], 'First day of spring'],
+      ],
+    },
+    {
+      file: '09-october-9',
+      date: 'October 9',
+      bg: '#FB7185', bg2: '#881337', // opal and pink tourmaline
+      // Day 283 is #283 Surskit; reverse #743 is Ribombee. Ho-Oh's rainbow wings are opal's play of color, Sylveon is pink tourmaline, Hitmontop balances on its head like Libra's scales, and Pumpkaboo is pumpkin patch season.
+      team: [
+        ['Surskit', ['Bug', 'Water']],
+        ['Ribombee', ['Bug', 'Fairy']],
+        ['Ho-Oh', ['Fire', 'Flying'], 'Opal rainbow'],
+        ['Sylveon', ['Fairy'], 'Pink tourmaline'],
+        ['Hitmontop', ['Fighting'], 'Libra balance'],
+        ['Pumpkaboo', ['Ghost', 'Grass'], 'Pumpkin patch'],
+      ],
+    },
   ],
 
   closing: {
-    file: '08-closing',
+    file: '10-closing',
     headline: 'Is your birthday next?',
     sub: 'Comment your birthday and it’ll be in the next video. Don’t forget to follow so you see it.',
   },
