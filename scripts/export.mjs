@@ -46,6 +46,24 @@ function checkLayout(SAFE) {
     if (document.querySelector(`link[href*="${f.replaceAll(' ', '+')}"]`) && !document.fonts.check(`400 88px "${f}"`)) issues.push(`${f} did not load`);
   }
 
+  // Birthdays: the title sits wholly on the frosting (its straight edge is
+  // below the title), and the drips stop clear of the Pokémon, never
+  // touching one (20px of cake between them at least).
+  const frost = document.querySelector('.frosting[data-base]');
+  const art = [...document.querySelectorAll('.mon img, .hero')];
+  if (frost) {
+    const base = Number(frost.dataset.base);
+    for (const t of document.querySelectorAll('header, .cover h1')) {
+      const bottom = t.getBoundingClientRect().bottom;
+      if (bottom > base) issues.push(`the frosting edge (y ${base}) cuts through the title (ends at y ${Math.round(bottom)})`);
+    }
+    if (art.length) {
+      const end = frost.querySelector('path').getBoundingClientRect().bottom;
+      const top = Math.min(...art.map((i) => i.getBoundingClientRect().top));
+      if (end > top - 20) issues.push(`frosting reaches y ${Math.round(end)}, too close to the Pokémon (art starts at y ${Math.round(top)})`);
+    }
+  }
+
   const title = document.querySelector('.title');
   if (title && lines(title) > 2) issues.push(`title wraps to ${lines(title)} lines`);
 

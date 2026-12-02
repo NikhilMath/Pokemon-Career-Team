@@ -29,9 +29,12 @@ A new type needs its own attacker file like `scripts/attackers/fire.mjs`, and it
 
 "Your birthday's Pokémon team". Every slide is a birthday cake: cream frosting drips over the date, and the cake below is in the date's birthstone color with rainbow sprinkles and the date huge behind the team. Chips give the date's zodiac sign, birthstone and day of the year. Every date has a birthday Pokémon, the one whose National Pokédex number is its day of the year (counting Feb 29, so July 14 is day 196: #196 Espeon); it leads the team with a gold tag, and every other Pokémon has a tag saying why it's there. The cover's part number is a striped number candle, and titles use Lilita One. Captions ask people to comment their birthday for the next video.
 
+From Part 2 on, every date also has a **reverse birthday Pokémon**: the same day counted back from the end of the National Pokédex, fixed at 1025 so new games don't change it (#1026 minus the day: April 4 is day 95, so #95 Onix and reverse #931 Squawkabilly). It's second on the team with a dark tag, gold on black, and a part turns it on with `reverse: true`. The idea gets explained once, on the cover or in the caption. The frosting's straight edge always sits below the title, so the whole title is on cream (under the chips on date slides, under "Pokémon team" on the cover), and its drips never touch a Pokémon. `npm run export` flags any slide where the edge cuts through the title or the drips come within 20px of a Pokémon.
+
 | Part | Dates |
 | --- | --- |
-| 1 | July 14, March 31, November 16, August 19, June 14, May 6, January 1, December 4 (drawn at random) |
+| 1 | July 14, March 31, November 16, August 19, June 14, May 6, January 1, December 4 (drawn at random; posted and frozen, no reverse Pokémon) |
+| 2 | June 2, April 12 |
 
 ### US states
 

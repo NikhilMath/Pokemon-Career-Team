@@ -105,7 +105,7 @@ body {
 .team {
   flex: 1;
   min-height: 0;
-  margin-top: 70px;
+  margin-top: 96px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -166,6 +166,9 @@ body {
 
 /* The birthday Pokémon's tag is gold. */
 .mon.star figcaption { background: var(--gold); color: #3B2A00; }
+
+/* The reverse birthday Pokémon's tag is its dark mirror: gold on black. */
+.mon.rev figcaption { background: #17111F; color: var(--gold); }
 
 .cta {
   margin-top: 26px;
@@ -253,7 +256,7 @@ body {
   flex: 1;
   min-height: 0;
   width: 100%;
-  margin-top: 70px;
+  margin-top: 110px;
   object-fit: contain;
   filter:
     drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff)

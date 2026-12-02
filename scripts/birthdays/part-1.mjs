@@ -10,6 +10,7 @@
 
 export default {
   title: 'Your birthday’s Pokémon team',
+  frozen: true, // posted; Part 2 on adds the reverse birthday Pokémon
 
   // No dates named here: people should swipe to find theirs.
   tiktok: {

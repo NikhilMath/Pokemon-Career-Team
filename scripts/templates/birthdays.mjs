@@ -74,14 +74,15 @@ const sprinkles = (seed, count = 150) => {
 };
 
 // Cream frosting from the top of the slide down to `base`, dripping
-// unevenly below it (seeded, so each slide keeps its own drips).
-const frosting = (seed, base) => {
+// unevenly below it, by up to `maxDrop` (seeded, so each slide keeps its
+// own drips).
+const frosting = (seed, base, maxDrop = 160) => {
   const r = rng(`drip-${seed}`);
   let d = `M0 0H1080V${base}`;
   let x = 1080;
   while (x > 0) {
     const w = Math.min(x, 70 + Math.round(r() * 90));
-    const drop = r() < 0.75 ? 30 + Math.round(r() * 130) : 0;
+    const drop = r() < 0.75 ? Math.round(maxDrop * (0.2 + r() * 0.8)) : 0;
     const x1 = x - w;
     // A rounded drip hanging from the middle of this stretch.
     d += drop
@@ -89,7 +90,7 @@ const frosting = (seed, base) => {
       : `L${x1} ${base}`;
     x = x1;
   }
-  return `<svg class="frosting bleed" viewBox="0 0 1080 1920" aria-hidden="true"><path d="${d}Z"/></svg>`;
+  return `<svg class="frosting bleed" data-base="${base}" viewBox="0 0 1080 1920" aria-hidden="true"><path d="${d}Z"/></svg>`;
 };
 
 // A giant striped number candle, lit, for the part number.
@@ -102,11 +103,20 @@ const candle = (n) => `<div class="candle" aria-label="Part ${n}">
 // Long dates step down so they fit one line.
 const titleSize = (date) => Math.min(160, Math.floor(800 / (date.length * 0.56)));
 
-// A team member with a tag under it: the birthday Pokémon's is gold.
-const member = (dayOfYear) => ([name, , why], i) => {
-  const tag = i === 0 ? `Birthday Pokémon #${dayOfYear}` : why;
+// From Part 2 on (parts with `reverse: true`), every date also has a
+// reverse birthday Pokémon: the same day counted back from the end of the
+// National Pokédex, fixed at 1025 so later games don't shift it (day 1 is
+// #1025, day 196 is #830). It's second on the team with a dark tag.
+const DEX_SIZE = 1025;
+export const reverseNumber = (dayOfYear) => DEX_SIZE + 1 - dayOfYear;
+
+// A team member with a tag under it: the birthday Pokémon's is gold, the
+// reverse birthday Pokémon's is its dark mirror.
+const member = (dayOfYear, reverse) => ([name, , why], i) => {
+  const rev = reverse && i === 1;
+  const tag = i === 0 ? `Birthday Pokémon #${dayOfYear}` : rev ? `Reverse birthday #${reverseNumber(dayOfYear)}` : why;
   if (!tag) throw new Error(`${name} needs a reason (the third item in its team entry)`);
-  return `    <figure class="mon${i === 0 ? ' star' : ''}">
+  return `    <figure class="mon${i === 0 ? ' star' : rev ? ' rev' : ''}">
       <div class="art"><img src="../../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
       <figcaption>${esc(tag)}</figcaption>
     </figure>`;
@@ -116,7 +126,8 @@ export const itemSlide = (part, it) => {
   const info = dateInfo(it.date);
   return slidePage(`Your Pokémon team if your birthday is ${it.date}`, `<main class="slide day" style="--bg:${it.bg};--bg2:${it.bg2}">
   ${sprinkles(it.date)}
-  ${frosting(it.date, 540)}
+  ${/* Ends under the chips, clear of the team's top row. */''}
+  ${frosting(it.date, 450, 48)}
   <div class="numerals bleed" aria-hidden="true">${info.month}/${info.day}</div>
   <header>
     <p class="label">Your Pokémon team if your birthday is…</p>
@@ -128,7 +139,7 @@ export const itemSlide = (part, it) => {
     </ul>
   </header>
   <section class="team">
-${it.team.map(member(info.dayOfYear)).join('\n')}
+${it.team.map(member(info.dayOfYear, part.reverse)).join('\n')}
   </section>
   <footer class="cta">Comment your birthday and it’ll be in the next video. Follow to see it.</footer>
 </main>`, LILITA);
@@ -141,7 +152,8 @@ const follow = (part) => part.n < (part.series.total ?? Infinity)
 
 export const coverSlide = (part) => slidePage(`${part.title} (cover)`, `<main class="slide cake cover">
   ${sprinkles(`cover-${part.n}`)}
-  ${frosting(`cover-${part.n}`, 700)}
+  ${/* Ends under the title (cream behind all of it), clear of the hero. */''}
+  ${frosting(`cover-${part.n}`, 755, 66)}
   ${candle(part.n)}
   <h1>${part.cover.lines.map((l, i, all) => i === all.length - 1 ? `<span>${esc(l)}</span>` : esc(l)).join('<br>')}</h1>
   <img class="hero" src="../../sprites/cover-${spriteSlug(part.cover.pokemon)}.png" alt="${esc(part.cover.pokemon)}">
