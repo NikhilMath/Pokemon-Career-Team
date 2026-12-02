@@ -44,6 +44,8 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //             launched with
 //   total     how many parts the series has, if it's a fixed run (careers,
 //             majors, states and birthdays have none: they keep going)
+//   finished  every part is out: listed under Finished at the bottom of the
+//             sidebar
 //   special   every team needs a legendary or mythical (checked by
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
@@ -71,6 +73,7 @@ const SERIES_LIST = [
     special: true,
     total: 2,
     parts: [lunar1, lunar2],
+    finished: true,
   },
   {
     id: 'birthdays',
@@ -119,6 +122,7 @@ const SERIES_LIST = [
     special: true,
     total: 3,
     parts: [months1, months2, months3],
+    finished: true,
   },
   {
     id: 'zodiac',
@@ -130,6 +134,7 @@ const SERIES_LIST = [
     prefix: 'zodiac-part-',
     total: 3,
     parts: [zodiac1, zodiac2, zodiac3],
+    finished: true,
   },
   {
     id: 'careers',

@@ -59,9 +59,8 @@ const bars = (items) =>
 // sits on its series title and on the part itself until it's finished.
 const yieldSign = (what) => `<svg class="wip" viewBox="0 0 24 22" role="img" aria-label="${esc(what)}"><title>${esc(what)}</title><path d="M2 2h20L12 20Z" fill="#FACC15" stroke="#DC2626" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 
-const sidebar = (current) => `<aside class="sidebar" aria-label="Series and parts">
-  <a class="brand" href="index.html"${current ? '' : ' aria-current="page"'}>${esc(SITE_TITLE)}</a>
-${SERIES.map((s) => `  <details class="series"${s === current?.series ? ' open' : ''}>
+// One series' dropdown of its parts.
+const seriesBlock = (s, current) => `  <details class="series"${s === current?.series ? ' open' : ''}>
     <summary class="side-label"><span>${esc(s.name)}</span>${s.parts.some((p) => p.wip) ? ` ${yieldSign('Not finished yet')}` : ''} <span class="count">${s.parts.length} part${s.parts.length === 1 ? '' : 's'}</span></summary>
     <ol class="parts">
 ${(s.total ? s.parts : [...s.parts].reverse()).map((p) => `      <li class="part"${p === current ? ' aria-current="page"' : ''}>
@@ -76,7 +75,13 @@ ${p.items.map((it) => `          <li style="--c:${it.bg}">${esc(it.short ?? it.l
         <p>${esc(s.upcoming)}</p>
       </li>` : ''}
     </ol>
-  </details>`).join('\n')}
+  </details>`;
+
+const sidebar = (current) => `<aside class="sidebar" aria-label="Series and parts">
+  <a class="brand" href="index.html"${current ? '' : ' aria-current="page"'}>${esc(SITE_TITLE)}</a>
+${SERIES.filter((s) => !s.finished).map((s) => seriesBlock(s, current)).join('\n')}
+  <p class="side-label side-section">Finished</p>
+${SERIES.filter((s) => s.finished).map((s) => seriesBlock(s, current)).join('\n')}
 </aside>`;
 
 const HOME_TEAM = ['pikachu', 'eevee', 'bulbasaur', 'squirtle', 'jigglypuff', 'mewtwo'];

@@ -574,3 +574,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .home-team li { width: min(52px, calc((100vw - 60px) / 6)); height: auto; aspect-ratio: 1; }
   .home-team img { width: 82%; height: 82%; }
 }
+
+/* Series with every part out sit under their own heading at the bottom. */
+.side-section { margin-top: 40px; }
