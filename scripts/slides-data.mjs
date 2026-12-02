@@ -30,6 +30,7 @@ import birthdays3 from './birthdays/part-3.mjs';
 import lunar1 from './lunar/part-1.mjs';
 import lunar2 from './lunar/part-2.mjs';
 import attackers1 from './attackers/part-1.mjs';
+import attackers2 from './attackers/part-2.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
@@ -56,7 +57,7 @@ const SERIES_LIST = [
     css: 'attackers.css',
     src: 'scripts/attackers',
     prefix: 'attackers-part-',
-    parts: [attackers1],
+    parts: [attackers1, attackers2],
     upcoming: 'Next up: the type people comment.',
   },
   {
@@ -243,6 +244,8 @@ export const ICONS = {
     '<path d="M7 3c0 4.5 10 4.5 10 9s-10 4.5-10 9M17 3c0 4.5-10 4.5-10 9s10 4.5 10 9"/><path d="M8.5 6h7M8.5 18h7M10 9.3h4M10 14.7h4"/>',
   brain:
     '<path d="M12 5a3 3 0 0 0-5.6-1.2A3 3 0 0 0 4 8.2a3 3 0 0 0 0 5.6 3 3 0 0 0 2.4 4.4A3 3 0 0 0 12 19z"/><path d="M12 5a3 3 0 0 1 5.6-1.2A3 3 0 0 1 20 8.2a3 3 0 0 1 0 5.6 3 3 0 0 1-2.4 4.4A3 3 0 0 1 12 19z"/><path d="M12 5v14"/>',
+  claw:
+    '<path d="M7 3c2.5 5 2.5 11-1.5 18M12.5 3c2.5 5 2.5 11-1.5 18M18 3c2.5 5 2.5 11-1.5 18"/>',
   flame:
     '<path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-6.2-4.3-8.2-.4 2-1.4 3.4-2.7 4C12.4 7.6 11 4.6 8.5 2c.2 3.8-3.5 6.6-3.5 12C5 18.6 8 22 12 22z"/><path d="M12 22c-1.8 0-3-1.3-3-3.1 0-2 1.6-3.2 3-4.9 1.4 1.7 3 2.9 3 4.9 0 1.8-1.2 3.1-3 3.1z"/>',
   stethoscope:

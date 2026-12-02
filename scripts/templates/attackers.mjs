@@ -21,6 +21,7 @@ const FONTS = fontLink('Russo+One');
 // Each type's colors. Add a type here when its part is made.
 const TYPES = {
   Fire: { c: '#F97316', c2: '#FDBA74', icon: ICONS.flame },
+  Dragon: { c: '#6366F1', c2: '#A5B4FC', icon: ICONS.claw },
 };
 const typeOf = (t) => {
   if (!TYPES[t]) throw new Error(`No colors for the ${t} type yet (add it to TYPES in templates/attackers.mjs)`);
@@ -57,7 +58,7 @@ const card = ([sprite, , m], i) => {
       ${m.form ? `<span class="form">${esc(m.form)}</span>` : ''}
       <div class="art"><img src="${art(sprite)}" alt="${esc([m.form, m.name].filter(Boolean).join(' '))}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
       <p class="card-name">${esc(m.name)}</p>
-      <p class="card-moves">${esc(m.moves[0])} <span>+</span> ${esc(m.moves[1])}</p>
+      <p class="card-moves${m.moves.join(' + ').length > 30 ? ' long' : ''}">${esc(m.moves[0])} <span>+</span> ${esc(m.moves[1])}</p>
     </li>`;
 };
 
@@ -69,7 +70,7 @@ export const itemSlide = (part, it) => slidePage(`Best ${part.type} raid team: $
   <header>
     <div class="top">
       ${hex(icon(typeOf(part.type).icon), 'type-hex')}
-      <p class="label">Best ${esc(part.type)} raid team in Pokémon GO</p>
+      <p class="label${part.type.length > 4 ? ' long' : ''}">Best ${esc(part.type)} raid team in Pokémon GO</p>
     </div>
     <h1 class="title" style="font-size:${Math.min(120, Math.floor(800 / (it.label.length * 0.6)))}px">${esc(it.label)}</h1>
   </header>
