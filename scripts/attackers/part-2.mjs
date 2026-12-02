@@ -8,6 +8,7 @@ import { team } from './dragon.mjs';
 export default {
   title: 'Best Dragon raid teams',
   type: 'Dragon',
+  frozen: true, // posted
 
   tiktok: {
     title: 'The best Dragon raid team in Pokémon GO',
