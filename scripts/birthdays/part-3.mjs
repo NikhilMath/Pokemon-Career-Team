@@ -5,6 +5,10 @@
 // export/birthdays-part-3/. See part-2.mjs for how a date is laid out.
 
 export default {
+  // Posted. Frozen parts are never rebuilt or re-exported, so their slides
+  // stay exactly as they went out, whatever changes in later parts.
+  frozen: true,
+
   title: 'Your birthday’s Pokémon team',
   reverse: true,
 
