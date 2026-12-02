@@ -34,7 +34,7 @@ From Part 2 on, every date also has a **reverse birthday Pokémon**: the same da
 | Part | Dates |
 | --- | --- |
 | 1 | July 14, March 31, November 16, August 19, June 14, May 6, January 1, December 4 (drawn at random; posted and frozen, no reverse Pokémon) |
-| 2 | June 2, April 12 (commented), then October 27, February 9, July 29, September 3, January 18, December 22 (drawn at random) |
+| 2 | June 2, April 12 (commented), then April 13, February 9, July 29, September 3, January 18, December 22 (drawn at random) |
 
 ### US states
 

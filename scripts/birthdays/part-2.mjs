@@ -60,17 +60,17 @@ Comment your birthday and it'll be in the next video. Don't forget to follow so 
       ],
     },
     {
-      file: '04-october-27',
-      date: 'October 27',
-      bg: '#FB923C', bg2: '#9A3412', // fire opal
-      // Day 301 is #301 Delcatty; reverse #725 is Litten. Opal shows every color, like Ho-Oh's rainbow wings. Skorupi is Scorpio's scorpion, Gourgeist is the pumpkin for Halloween week, and Mimikyu already has its costume on.
+      file: '04-april-13',
+      date: 'April 13',
+      bg: '#38BDF8', bg2: '#0C4A6E', // icy diamond (April 12 has the slate one)
+      // Day 104 is #104 Cubone; reverse #922 is Pawmo (the day before has Pawmot). Diancie is a diamond jewel, Mareep is Aries' ram, Cherrim opens for spring, and Sceptile is spring green.
       team: [
-        ['Delcatty', ['Normal']],
-        ['Litten', ['Fire']],
-        ['Ho-Oh', ['Fire', 'Flying'], 'Opal rainbow'],
-        ['Skorupi', ['Poison', 'Bug'], 'Scorpio scorpion'],
-        ['Gourgeist', ['Ghost', 'Grass'], 'Halloween week'],
-        ['Mimikyu', ['Ghost', 'Fairy'], 'Costume ready'],
+        ['Cubone', ['Ground']],
+        ['Pawmo', ['Electric', 'Fighting']],
+        ['Diancie', ['Rock', 'Fairy'], 'Diamond jewel'],
+        ['Mareep', ['Electric'], 'Aries ram'],
+        ['Cherrim', ['Grass'], 'Spring blossoms'],
+        ['Sceptile', ['Grass'], 'Spring green'],
       ],
     },
     {
