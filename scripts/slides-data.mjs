@@ -26,6 +26,7 @@ import states4 from './states/part-4.mjs';
 import states5 from './states/part-5.mjs';
 import birthdays1 from './birthdays/part-1.mjs';
 import birthdays2 from './birthdays/part-2.mjs';
+import birthdays3 from './birthdays/part-3.mjs';
 import lunar1 from './lunar/part-1.mjs';
 import lunar2 from './lunar/part-2.mjs';
 import attackers1 from './attackers/part-1.mjs';
@@ -79,7 +80,7 @@ const SERIES_LIST = [
     src: 'scripts/birthdays',
     prefix: 'birthdays-part-',
     special: true,
-    parts: [birthdays1, birthdays2],
+    parts: [birthdays1, birthdays2, birthdays3],
     upcoming: 'Next up: the birthdays people comment.',
   },
   {
