@@ -55,14 +55,18 @@ const bars = (items) =>
 // (on the home page, current is null, so they all start closed).
 // A fixed run (like the 3-part zodiac series) reads in order; an open-ended
 // series shows its newest part first.
+// A part marked `wip: true` is still being filled in: a yellow yield sign
+// sits on its series title and on the part itself until it's finished.
+const yieldSign = (what) => `<svg class="wip" viewBox="0 0 24 22" role="img" aria-label="${esc(what)}"><title>${esc(what)}</title><path d="M2 2h20L12 20Z" fill="#FACC15" stroke="#DC2626" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+
 const sidebar = (current) => `<aside class="sidebar" aria-label="Series and parts">
   <a class="brand" href="index.html"${current ? '' : ' aria-current="page"'}>${esc(SITE_TITLE)}</a>
 ${SERIES.map((s) => `  <details class="series"${s === current?.series ? ' open' : ''}>
-    <summary class="side-label"><span>${esc(s.name)}</span> <span class="count">${s.parts.length} part${s.parts.length === 1 ? '' : 's'}</span></summary>
+    <summary class="side-label"><span>${esc(s.name)}</span>${s.parts.some((p) => p.wip) ? ` ${yieldSign('Not finished yet')}` : ''} <span class="count">${s.parts.length} part${s.parts.length === 1 ? '' : 's'}</span></summary>
     <ol class="parts">
 ${(s.total ? s.parts : [...s.parts].reverse()).map((p) => `      <li class="part"${p === current ? ' aria-current="page"' : ''}>
         ${bars(p.items)}
-        <a href="${p.slug}.html"><span class="part-n">Part ${p.n}</span> <span class="part-title">${esc(p.title)}</span></a>
+        <a href="${p.slug}.html"><span class="part-n">Part ${p.n}${p.wip ? ` ${yieldSign('Not finished yet')}` : ''}</span> <span class="part-title">${esc(p.title)}</span></a>
         <ul class="jobs" aria-label="${esc(s.name)} in Part ${p.n}">
 ${p.items.map((it) => `          <li style="--c:${it.bg}">${esc(it.short ?? it.label)}</li>`).join('\n')}
         </ul>

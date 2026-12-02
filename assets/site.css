@@ -184,6 +184,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .series summary:hover::after { border-color: var(--text); }
 .series .parts { margin-top: 12px; }
 
+/* Yield sign on a series or part that isn't finished yet. */
+.wip { flex: none; width: 16px; height: 15px; vertical-align: -2px; }
+.part-n .wip { width: 13px; height: 12px; margin-left: 2px; }
+
 .part.upcoming { border-style: dashed; }
 .part.upcoming:hover { background: none; }
 .part.upcoming p { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.4; }
