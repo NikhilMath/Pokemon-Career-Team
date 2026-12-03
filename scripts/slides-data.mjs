@@ -46,6 +46,8 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //             majors, states and birthdays have none: they keep going)
 //   finished  every part is out: listed under Finished at the bottom of the
 //             sidebar
+//   size      how many items a full part has: a part with fewer shows the
+//             yellow yield sign on the site until it's full
 //   special   every team needs a legendary or mythical (checked by
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
@@ -83,6 +85,7 @@ const SERIES_LIST = [
     css: 'birthdays.css',
     src: 'scripts/birthdays',
     prefix: 'birthdays-part-',
+    size: 8,
     special: true,
     parts: [birthdays1, birthdays2, birthdays3],
     upcoming: 'Next up: the birthdays people comment.',
