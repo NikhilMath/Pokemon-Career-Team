@@ -577,3 +577,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Series with every part out sit under their own heading at the bottom. */
 .side-section { margin-top: 40px; }
+.side-ready { color: #22C55E; }
+.side-finished { color: #EF4444; }

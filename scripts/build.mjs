@@ -82,9 +82,9 @@ ${p.items.map((it) => `          <li style="--c:${it.bg}">${esc(it.short ?? it.l
 
 const sidebar = (current) => `<aside class="sidebar" aria-label="Series and parts">
   <a class="brand" href="index.html"${current ? '' : ' aria-current="page"'}>${esc(SITE_TITLE)}</a>
-  <p class="side-label side-section">Ready to grow</p>
+  <p class="side-label side-section side-ready">Ready to grow</p>
 ${SERIES.filter((s) => !s.finished).map((s) => seriesBlock(s, current)).join('\n')}
-  <p class="side-label side-section">Finished</p>
+  <p class="side-label side-section side-finished">Finished</p>
 ${SERIES.filter((s) => s.finished).map((s) => seriesBlock(s, current)).join('\n')}
 </aside>`;
 
