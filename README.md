@@ -27,7 +27,7 @@ A new type needs its own attacker file like `scripts/attackers/fire.mjs`, and it
 
 ### Cities
 
-"Your city's Pokémon team", starting with Logan, Utah and eight big US cities drawn at random; after that, the cities people comment. Unlike every other series (dark slides, team in a 2x3 grid), it's a subway map on light map paper: each city is its own transit line, in its own color, snaking across the slide with six stops, one per Pokémon, each with its name and a few words on why it was picked. A white inset shows where the city is (the US, its state lit in the line's color, a pin on the city), with its nickname and metro population as route tags. The cover and closing slide are a whole transit map with no names under a black station sign, with the part number in a round line bullet. Names are set in Big Shoulders Display.
+"Your city's Pokémon team", starting with Logan, Utah and eight big US cities drawn at random; after that, the cities people comment. Unlike every other series (dark slides, team in a 2x3 grid), it's a subway map on light map paper: each city is its own transit line, in its own color, snaking across the slide with six stops, one per Pokémon, each with its name and a short sentence on why it was picked. A white inset shows where the city is (the US, its state lit in the line's color, a pin on the city), with its nickname and metro population as route tags. The cover and closing slide are a whole transit map with no names under a black station sign, with the part number in a round line bullet. Names are set in Big Shoulders Display.
 
 | Part | Cities |
 | --- | --- |
@@ -115,7 +115,7 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `scripts/months/part-<n>.mjs` | One birth-month part: months, teams, colors, cover and TikTok copy |
 | `scripts/majors/part-<n>.mjs` | One college-majors part: majors, teams, sticky notes, colors, cover and TikTok copy |
 | `scripts/birthdays/part-<n>.mjs` | One birthdays part: dates, cake colors, teams (with the reason for each Pokémon), cover and TikTok copy |
-| `scripts/cities/part-<n>.mjs` | One cities part: cities, teams (a few words on why for each Pokémon), line color, map point, metro population, nickname, cover and TikTok copy |
+| `scripts/cities/part-<n>.mjs` | One cities part: cities, teams (a short sentence on why for each Pokémon), line color, map point, metro population, nickname, cover and TikTok copy |
 | `scripts/states/part-<n>.mjs` | One US-states part: states, teams (with the reason for each Pokémon), slide and plate colors, nicknames, cover and TikTok copy |
 | `scripts/attackers/part-<n>.mjs` | One Pokémon GO part: its type, five teams, cover and TikTok copy. Each attacker's moves and damage are in a file per type (`fire.mjs`) |
 | `scripts/slides-data.mjs` | Every series and its parts (which part the home page shows), plus shared icons |
