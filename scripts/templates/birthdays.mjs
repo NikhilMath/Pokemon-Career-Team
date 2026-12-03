@@ -126,8 +126,9 @@ export const itemSlide = (part, it) => {
   const info = dateInfo(it.date);
   return slidePage(`Your Pokémon team if your birthday is ${it.date}`, `<main class="slide day" style="--bg:${it.bg};--bg2:${it.bg2}">
   ${sprinkles(it.date)}
-  ${/* Ends under the chips, clear of the team's top row. */''}
-  ${frosting(it.date, 450, 48)}
+  ${/* Ends under the chips, clear of the team's top row. A date whose top
+     row has tall art (like Castform) can set a shorter \`drop\`. */''}
+  ${frosting(it.date, 450, it.drop ?? 48)}
   <div class="numerals bleed" aria-hidden="true">${info.month}/${info.day}</div>
   <header>
     <p class="label">Your Pokémon team if your birthday is…</p>
