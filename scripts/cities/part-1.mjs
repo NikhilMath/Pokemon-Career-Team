@@ -10,7 +10,7 @@
 // map: get it from its longitude and latitude with
 // scripts/tools/gen-city-map.mjs. `metro` is the metro area's population,
 // rounded. Each team member is [name, types, why]: six per city, one per
-// stop, and the why is a short sentence under its name.
+// stop, and the why is a few words under its name.
 
 export default {
   title: 'Your city’s Pokémon team',
@@ -18,7 +18,7 @@ export default {
   // No cities named here: people should swipe to find theirs.
   tiktok: {
     title: "Your city's Pokémon team, Part 1",
-    description: `Is your city in Part 1? Swipe to find out why every Pokémon made the team.
+    description: `Is your city in Part 1? Swipe to find out.
 
 Not in here? Comment your city. The city in the most-liked comment gets into Part 2, so like the ones you want to see. Follow so you don't miss it.`,
   },
@@ -28,7 +28,7 @@ Not in here? Comment your city. The city in the most-liked comment gets into Par
     file: '01-cover',
     pokemon: 'Rayquaza',
     lines: ['Your city’s', 'Pokémon', 'team'],
-    ask: 'Every Pokémon has a reason. Is your city here?',
+    ask: 'Comment your city. The most liked one makes Part 2',
   },
 
   cities: [
@@ -42,12 +42,12 @@ Not in here? Comment your city. The city in the most-liked comment gets into Par
       map: [286.6, 215.2], // -111.834, 41.737
       bg: '#0F3B7A',
       team: [
-        ['Uxie', ['Psychic'], 'A lake guardian for Bear Lake, the bright blue lake up Logan Canyon.'],
-        ['Ursaluna', ['Ground', 'Normal'], 'Old Ephraim, the giant grizzly whose grave is up the canyon.'],
-        ['Tauros', ['Normal'], 'Big Blue, the bull who cheers on the Utah State Aggies.'],
-        ['Vanilluxe', ['Ice'], 'Aggie Ice Cream, made right on campus. Get the Aggie Bull Tracks.'],
-        ['Miltank', ['Normal'], 'Cache Valley dairy farms, and the squeaky cheese curds they make.'],
-        ['Luvdisc', ['Water'], 'True Aggie Night: a kiss on the Block A under a full moon.'],
+        ['Uxie', ['Psychic'], 'Bear Lake'],
+        ['Ursaluna', ['Ground', 'Normal'], 'Old Ephraim'],
+        ['Tauros', ['Normal'], 'Big Blue'],
+        ['Vanilluxe', ['Ice'], 'Aggie Ice Cream'],
+        ['Miltank', ['Normal'], 'Cheese curds'],
+        ['Luvdisc', ['Water'], 'True Aggie Night'],
       ],
     },
     {
@@ -60,12 +60,12 @@ Not in here? Comment your city. The city in the most-liked comment gets into Par
       map: [761.4, 404.2], // -84.388, 33.749
       bg: '#D62839',
       team: [
-        ['Ho-Oh', ['Fire', 'Flying'], 'The phoenix on the city seal. Atlanta rose from the ashes.'],
-        ['Talonflame', ['Fire', 'Flying'], 'A bird of prey for the Atlanta Falcons.'],
-        ['Corviknight', ['Flying', 'Steel'], 'The Flying Taxi Pokémon, for the busiest airport in the world.'],
-        ['Slowpoke', ['Water', 'Psychic'], 'Moves exactly as fast as I-285 at 5 p.m.'],
-        ['Trevenant', ['Ghost', 'Grass'], 'Atlanta is the City in a Forest, with trees everywhere.'],
-        ['Toxtricity', ['Electric', 'Poison'], 'A rock star for the hip-hop capital of the South.'],
+        ['Ho-Oh', ['Fire', 'Flying'], 'Rose from the ashes'],
+        ['Talonflame', ['Fire', 'Flying'], 'Falcons'],
+        ['Corviknight', ['Flying', 'Steel'], 'Busiest airport'],
+        ['Slowpoke', ['Water', 'Psychic'], 'I-285 traffic'],
+        ['Trevenant', ['Ghost', 'Grass'], 'City in a forest'],
+        ['Toxtricity', ['Electric', 'Poison'], 'Hip-hop'],
       ],
     },
     {
@@ -78,12 +78,12 @@ Not in here? Comment your city. The city in the most-liked comment gets into Par
       map: [913.9, 217.5], // -74.006, 40.713
       bg: '#00933C',
       team: [
-        ['Darkrai', ['Dark'], 'Gives everyone nightmares, so it’s the city that never sleeps.'],
-        ['Applin', ['Grass', 'Dragon'], 'A Pokémon living in an apple, for the Big Apple.'],
-        ['Copperajah', ['Steel'], 'Green copper and huge, like the Statue of Liberty.'],
-        ['Rattata', ['Normal'], 'The subway rats. You will see one carrying a pizza slice.'],
-        ['Pidove', ['Normal', 'Flying'], 'The pigeons that run every park bench in the city.'],
-        ['Meloetta', ['Normal', 'Psychic'], 'The Melody Pokémon sings and dances, so it’s Broadway.'],
+        ['Darkrai', ['Dark'], 'Never sleeps'],
+        ['Applin', ['Grass', 'Dragon'], 'The Big Apple'],
+        ['Copperajah', ['Steel'], 'Statue of Liberty'],
+        ['Rattata', ['Normal'], 'Subway rats'],
+        ['Pidove', ['Normal', 'Flying'], 'Pigeons'],
+        ['Meloetta', ['Normal', 'Psychic'], 'Broadway'],
       ],
     },
     {
@@ -96,12 +96,12 @@ Not in here? Comment your city. The city in the most-liked comment gets into Par
       map: [877.7, 258.4], // -76.612, 39.290
       bg: '#5B2C83',
       team: [
-        ['Jirachi', ['Steel', 'Psychic'], 'A star for the Star-Spangled Banner, written at Fort McHenry.'],
-        ['Kingler', ['Water'], 'Steamed blue crabs, covered in Old Bay.'],
-        ['Murkrow', ['Dark', 'Flying'], 'A black bird for the Ravens.'],
-        ['Fletchinder', ['Fire', 'Flying'], 'Orange and black, just like the Orioles.'],
-        ['Sylveon', ['Fairy'], 'It always knows the move Charm, for Charm City.'],
-        ['Mantine', ['Water', 'Flying'], 'Glides past the boats in the Inner Harbor.'],
+        ['Jirachi', ['Steel', 'Psychic'], 'Star-Spangled Banner'],
+        ['Kingler', ['Water'], 'Old Bay crabs'],
+        ['Murkrow', ['Dark', 'Flying'], 'Ravens'],
+        ['Fletchinder', ['Fire', 'Flying'], 'Orioles'],
+        ['Sylveon', ['Fairy'], 'Charm City'],
+        ['Mantine', ['Water', 'Flying'], 'Inner Harbor'],
       ],
     },
     {
@@ -114,12 +114,12 @@ Not in here? Comment your city. The city in the most-liked comment gets into Par
       map: [712.2, 354.8], // -86.782, 36.163
       bg: '#E0457B',
       team: [
-        ['Regigigas', ['Normal'], 'A literal titan, for the Tennessee Titans.'],
-        ['Exploud', ['Normal'], 'The loudest Pokémon there is, for Music City.'],
-        ['Blaziken', ['Fire', 'Fighting'], 'A fiery chicken, for Nashville hot chicken.'],
-        ['Spinda', ['Normal'], 'Wobbles everywhere it goes, like closing time on Broadway.'],
-        ['Cyclizar', ['Dragon', 'Normal'], 'You ride it like a bike, so it’s the pedal taverns.'],
-        ['Kricketune', ['Bug'], 'It plays its arms like a fiddle, for country music.'],
+        ['Regigigas', ['Normal'], 'Titans'],
+        ['Exploud', ['Normal'], 'Music City'],
+        ['Blaziken', ['Fire', 'Fighting'], 'Hot chicken'],
+        ['Spinda', ['Normal'], 'Honky-tonks'],
+        ['Cyclizar', ['Dragon', 'Normal'], 'Pedal taverns'],
+        ['Kricketune', ['Bug'], 'Country music'],
       ],
     },
     {
@@ -132,12 +132,12 @@ Not in here? Comment your city. The city in the most-liked comment gets into Par
       map: [97.5, 274.6], // -121.886, 37.338
       bg: '#0EA5E9',
       team: [
-        ['Magearna', ['Steel', 'Fairy'], 'A machine built by a genius, the heart of Silicon Valley.'],
-        ['Porygon-Z', ['Normal'], 'Made of pure code, for all the software engineers.'],
-        ['Sharpedo', ['Water', 'Dark'], 'A shark, for the San Jose Sharks.'],
-        ['Gengar', ['Ghost', 'Poison'], 'Haunts the Winchester Mystery House and its stairs to nowhere.'],
-        ['Donphan', ['Ground'], 'Its Earthquake is for the soccer team, the San Jose Earthquakes.'],
-        ['Minior', ['Rock', 'Flying'], 'A shooting star, seen from Lick Observatory on Mount Hamilton.'],
+        ['Magearna', ['Steel', 'Fairy'], 'Silicon Valley'],
+        ['Porygon-Z', ['Normal'], 'Coders'],
+        ['Sharpedo', ['Water', 'Dark'], 'Sharks'],
+        ['Gengar', ['Ghost', 'Poison'], 'Winchester Mystery House'],
+        ['Donphan', ['Ground'], 'Earthquakes'],
+        ['Minior', ['Rock', 'Flying'], 'Lick Observatory'],
       ],
     },
     {
@@ -150,12 +150,12 @@ Not in here? Comment your city. The city in the most-liked comment gets into Par
       map: [153, 50.6], // -122.332, 47.606
       bg: '#0E8A94',
       team: [
-        ['Kyogre', ['Water'], 'It makes it rain, and in Seattle the rain never stops.'],
-        ['Jolteon', ['Electric'], 'Wired like the city on its third coffee of the day.'],
-        ['Magikarp', ['Water'], 'The fish they throw at Pike Place Market.'],
-        ['Staraptor', ['Normal', 'Flying'], 'A sharp-eyed hawk for the Seahawks.'],
-        ['Avalugg', ['Ice'], 'A snowy mountain of ice, like Mount Rainier.'],
-        ['Obstagoon', ['Dark', 'Normal'], 'Loud and in ripped clothes, for grunge.'],
+        ['Kyogre', ['Water'], 'Rain, all year'],
+        ['Jolteon', ['Electric'], 'Coffee buzz'],
+        ['Magikarp', ['Water'], 'Pike Place fish toss'],
+        ['Staraptor', ['Normal', 'Flying'], 'Seahawks'],
+        ['Avalugg', ['Ice'], 'Mount Rainier'],
+        ['Obstagoon', ['Dark', 'Normal'], 'Grunge'],
       ],
     },
     {
@@ -168,12 +168,12 @@ Not in here? Comment your city. The city in the most-liked comment gets into Par
       map: [784.4, 224.5], // -81.694, 41.499
       bg: '#8B5E34',
       team: [
-        ['Volcanion', ['Fire', 'Water'], 'Fire and water at once, like the Cuyahoga River that caught fire.'],
-        ['Rillaboom', ['Grass'], 'The drummer, for the Rock and Roll Hall of Fame.'],
-        ['Abomasnow', ['Grass', 'Ice'], 'Brings snowstorms, like the lake-effect snow off Lake Erie.'],
-        ['Mightyena', ['Dark'], 'Barks louder than anyone in the Browns’ Dawg Pound.'],
-        ['Golurk', ['Ground', 'Ghost'], 'A stone guardian, like the bridge statues the Guardians are named after.'],
-        ['Delibird', ['Ice', 'Flying'], 'Delivers presents, for the A Christmas Story house.'],
+        ['Volcanion', ['Fire', 'Water'], 'River on fire'],
+        ['Rillaboom', ['Grass'], 'Rock and Roll Hall of Fame'],
+        ['Abomasnow', ['Grass', 'Ice'], 'Lake-effect snow'],
+        ['Mightyena', ['Dark'], 'Dawg Pound'],
+        ['Golurk', ['Ground', 'Ghost'], 'Guardians'],
+        ['Delibird', ['Ice', 'Flying'], 'A Christmas Story house'],
       ],
     },
     {
@@ -186,12 +186,12 @@ Not in here? Comment your city. The city in the most-liked comment gets into Par
       map: [514, 495.1], // -97.743, 30.267
       bg: '#BF5700',
       team: [
-        ['Hoopa', ['Psychic', 'Ghost'], 'A mischief maker, keeping Austin weird.'],
-        ['Crobat', ['Poison', 'Flying'], 'For the bats that fly out from under the Congress Avenue bridge.'],
-        ['Torkoal', ['Fire'], 'Smokes all day, like a Texas barbecue pit.'],
-        ['Bouffalant', ['Normal'], 'Big horns, for the Texas Longhorns.'],
-        ['Chatot', ['Normal', 'Flying'], 'It never stops singing, for the Live Music Capital.'],
-        ['Floatzel', ['Water'], 'Floats through Barton Springs all summer.'],
+        ['Hoopa', ['Psychic', 'Ghost'], 'Keep Austin Weird'],
+        ['Crobat', ['Poison', 'Flying'], 'Bridge bats'],
+        ['Torkoal', ['Fire'], 'BBQ smokers'],
+        ['Bouffalant', ['Normal'], 'Longhorns'],
+        ['Chatot', ['Normal', 'Flying'], 'Live music'],
+        ['Floatzel', ['Water'], 'Barton Springs'],
       ],
     },
   ],
