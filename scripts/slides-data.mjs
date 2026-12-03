@@ -32,6 +32,7 @@ import lunar1 from './lunar/part-1.mjs';
 import lunar2 from './lunar/part-2.mjs';
 import attackers1 from './attackers/part-1.mjs';
 import attackers2 from './attackers/part-2.mjs';
+import cities1 from './cities/part-1.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
@@ -52,6 +53,21 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //   special   every team needs a legendary or mythical (checked by
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
+  {
+    // Big US cities: Part 1 was drawn at random, later parts are the
+    // cities people comment.
+    id: 'cities',
+    name: 'Cities',
+    title: 'Your city’s Pokémon team',
+    template: 'cities',
+    css: 'cities.css',
+    src: 'scripts/cities',
+    prefix: 'cities-part-',
+    size: 8,
+    special: true,
+    parts: [cities1],
+    upcoming: 'Next up: the city in the most-liked comment makes Part 2.',
+  },
   {
     // Each part is one type: its best raid team of Shadows only, Megas only,
     // Legendaries only and Regular only, then the best team possible.
@@ -155,7 +171,7 @@ const SERIES_LIST = [
 ];
 
 // Each part learns its number, slug and series, and its slides (`items`:
-// jobs, signs, months, majors, states, birthdays, animals or raid
+// jobs, signs, months, majors, states, cities, birthdays, animals or raid
 // teams) get a common `label` for the site.
 export const SERIES = [...SERIES_LIST].sort((a, b) => a.name.localeCompare(b.name)).map((s) => {
   const series = { ...s };
@@ -165,7 +181,7 @@ export const SERIES = [...SERIES_LIST].sort((a, b) => a.name.localeCompare(b.nam
     slug: `${s.prefix}${i + 1}`,
     src: `${s.src}/part-${i + 1}.mjs`,
     series,
-    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.birthdays ?? p.animals ?? p.teams).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.state ?? it.date ?? it.animal ?? it.group })),
+    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.cities ?? p.birthdays ?? p.animals ?? p.teams).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.city ?? it.state ?? it.date ?? it.animal ?? it.group })),
   }));
   return series;
 });

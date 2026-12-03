@@ -25,6 +25,16 @@ A new type needs its own attacker file like `scripts/attackers/fire.mjs`, and it
 | 1 | Dragon, Dog, Horse, Ox, Pig, Rat |
 | 2 | Goat, Rooster, Snake, Tiger, Monkey, Rabbit |
 
+### Cities
+
+"Your city's Pokémon team", starting with eight big US cities drawn at random; after that, the cities people comment. A city at night: each city slide is in the city's colors with a lit-up skyline along the bottom and its name huge in Anton, and a map card shows where it is (the US with its state lit up and a pin on the city) next to its state, metro population and nickname. A black subway-style sign under each Pokémon says why it's on the team. The cover is a station sign with a round line bullet for the part number, over a night skyline.
+
+| Part | Cities |
+| --- | --- |
+| 1 | Atlanta, New York, Baltimore, Nashville, San Jose, Seattle, Cleveland, Austin (drawn at random) |
+
+The map reuses the US map from the states series. A new city needs its `map` point: run `scripts/tools/gen-city-map.mjs point <longitude> <latitude>` (instructions at the top of the file).
+
 ### Birthdays
 
 "Your birthday's Pokémon team". Every slide is a birthday cake: cream frosting drips over the date, and the cake below is in the date's birthstone color with rainbow sprinkles and the date huge behind the team. Chips give the date's zodiac sign, birthstone and day of the year. Every date has a birthday Pokémon, the one whose National Pokédex number is its day of the year (counting Feb 29, so July 14 is day 196: #196 Espeon); it leads the team with a gold tag, and every other Pokémon has a tag saying why it's there. The cover's part number is a striped number candle, and titles use Lilita One. Captions ask people to comment their birthday for the next video.
@@ -105,6 +115,7 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `scripts/months/part-<n>.mjs` | One birth-month part: months, teams, colors, cover and TikTok copy |
 | `scripts/majors/part-<n>.mjs` | One college-majors part: majors, teams, sticky notes, colors, cover and TikTok copy |
 | `scripts/birthdays/part-<n>.mjs` | One birthdays part: dates, cake colors, teams (with the reason for each Pokémon), cover and TikTok copy |
+| `scripts/cities/part-<n>.mjs` | One cities part: cities, teams (with the reason for each Pokémon), colors, map point, metro population, nickname, cover and TikTok copy |
 | `scripts/states/part-<n>.mjs` | One US-states part: states, teams (with the reason for each Pokémon), slide and plate colors, nicknames, cover and TikTok copy |
 | `scripts/attackers/part-<n>.mjs` | One Pokémon GO part: its type, five teams, cover and TikTok copy. Each attacker's moves and damage are in a file per type (`fire.mjs`) |
 | `scripts/slides-data.mjs` | Every series and its parts (which part the home page shows), plus shared icons |
