@@ -27,11 +27,11 @@ A new type needs its own attacker file like `scripts/attackers/fire.mjs`, and it
 
 ### Cities
 
-"Your city's Pokémon team", starting with Logan, Utah and eight big US cities drawn at random; after that, the cities people comment. Unlike every other series (dark slides, team in a 2x3 grid), it's a subway map on light map paper: each city is its own transit line, in its own color, snaking across the slide with six stops, one per Pokémon, each with its name and a short sentence on why it was picked. A white inset shows where the city is (the US, its state lit in the line's color, a pin on the city), with its nickname and metro population as route tags. The cover and closing slide are a whole transit map with no names under a black station sign, with the part number in a round line bullet. Names are set in Big Shoulders Display.
+"Your city's Pokémon team", 10 cities a part, starting with Logan, Utah and nine big US cities drawn at random; after that, the cities people comment. Unlike every other series (dark slides, team in a 2x3 grid), it's a subway map on light map paper: each city is its own transit line, in its own color, snaking across the slide with six stops, one per Pokémon, each with its name and a short sentence on why it was picked. A white inset shows where the city is (the US, its state lit in the line's color, a pin on the city), with its nickname and metro population as route tags. The cover and closing slide are a whole transit map with no names under a black station sign, with the part number in a round line bullet. Names are set in Big Shoulders Display.
 
 | Part | Cities |
 | --- | --- |
-| 1 | Logan, Atlanta, New York, Baltimore, Nashville, San Jose, Seattle, Cleveland, Austin (after Logan, drawn at random) |
+| 1 | Logan, Atlanta, New York, Baltimore, Nashville, San Jose, Seattle, Cleveland, Austin, Oklahoma City (after Logan, drawn at random) |
 
 The map reuses the US map from the states series. A new city needs its `map` point: run `scripts/tools/gen-city-map.mjs point <longitude> <latitude>` (instructions at the top of the file).
 

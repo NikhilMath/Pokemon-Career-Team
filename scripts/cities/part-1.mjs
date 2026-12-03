@@ -1,7 +1,7 @@
-// Cities Part 1: Logan, Utah first, then eight big US cities drawn at
+// Cities Part 1: Logan, Utah first, then nine big US cities drawn at
 // random from the 48 biggest: Atlanta, New York, Baltimore, Nashville,
-// San Jose, Seattle, Cleveland and Austin. Later parts are the cities
-// people comment.
+// San Jose, Seattle, Cleveland, Austin and Oklahoma City. Every part has
+// 10 cities; later parts are the cities people comment.
 // Slides are written to slides/cities-part-1/ and exported to
 // export/cities-part-1/.
 //
@@ -194,10 +194,28 @@ Not in here? Comment your city. The city in the most-liked comment gets into Par
         ['Floatzel', ['Water'], 'It floats in Barton Springs.'],
       ],
     },
+    {
+      file: '11-oklahoma-city',
+      city: 'Oklahoma City',
+      state: 'Oklahoma',
+      nickname: 'The Big Friendly',
+      metro: '1.5 million',
+      subtitle: 'Watches the weatherman like it’s the Super Bowl',
+      map: [520.2, 378.3], // -97.516, 35.468
+      bg: '#841617',
+      team: [
+        ['Thundurus', ['Electric', 'Flying'], 'Thunder for the Thunder.'],
+        ['Tornadus', ['Flying'], 'Tornado Alley runs right through.'],
+        ['Bouffalant', ['Normal'], 'Rumble, the Thunder’s bison.'],
+        ['Mudsdale', ['Ground'], 'A rodeo horse from Stockyards City.'],
+        ['Swellow', ['Normal', 'Flying'], 'A scissor-tail, the state bird.'],
+        ['Hippowdon', ['Ground'], 'It kicks up Dust Bowl dirt.'],
+      ],
+    },
   ],
 
   closing: {
-    file: '11-closing',
+    file: '12-closing',
     headline: 'Is your city next?',
     sub: 'Comment your city. The city in the most-liked comment makes Part 2, so like the ones you want to see.',
   },

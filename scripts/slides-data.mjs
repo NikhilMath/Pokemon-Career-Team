@@ -54,8 +54,8 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
   {
-    // Big US cities: Part 1 was drawn at random, later parts are the
-    // cities people comment.
+    // Big US cities, 10 a part: Part 1 was drawn at random, later parts
+    // are the cities people comment.
     id: 'cities',
     name: 'Cities',
     title: 'Your city’s Pokémon team',
@@ -63,7 +63,7 @@ const SERIES_LIST = [
     css: 'cities.css',
     src: 'scripts/cities',
     prefix: 'cities-part-',
-    size: 8,
+    size: 10,
     special: true,
     parts: [cities1],
     upcoming: 'Next up: the city in the most-liked comment makes Part 2.',
