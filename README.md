@@ -50,7 +50,7 @@ From Part 2 on, every date also has a **reverse birthday Pokémon**: the same da
 
 ### US states
 
-"Your state's Pokémon team", starting with the biggest states; after that, the states people comment, filled out with the smallest states going up. Road-trip look, and every state slide is its own: the state's colors, its outline large behind the team, and its name on a license plate in its plate colors, with its nickname on top and a joke along the bottom. A green highway sign under each Pokémon says why it's on the team. The cover is a highway guide sign with an interstate shield for the part number, over the US map with no state singled out. Names are set in Bebas Neue.
+"Your state's Pokémon team", all 50 states in six parts: the biggest states first, then the states people commented, filled out with the smallest states going up. Finished. Road-trip look, and every state slide is its own: the state's colors, its outline large behind the team, and its name on a license plate in its plate colors, with its nickname on top and a joke along the bottom. A green highway sign under each Pokémon says why it's on the team. The cover is a highway guide sign with an interstate shield for the part number, over the US map with no state singled out. Names are set in Bebas Neue.
 
 | Part | States |
 | --- | --- |
@@ -58,7 +58,8 @@ From Part 2 on, every date also has a **reverse birthday Pokémon**: the same da
 | 2 | New Jersey, Arizona (from the comments), then the smallest by population going up: Wyoming, Vermont, Alaska, North Dakota, South Dakota, Delaware |
 | 3 | The next smallest by population going up: Montana, Rhode Island, Maine, New Hampshire, Hawaii, West Virginia, Idaho, Nebraska |
 | 4 | All from the comments: Tennessee, Washington, Oklahoma, Wisconsin, North Carolina, Massachusetts, Connecticut, Utah |
-| 5 | In progress, from the comments: Kentucky, Virginia, South Carolina, Michigan |
+| 5 | Kentucky, Virginia, South Carolina, Michigan (from the comments), then the smallest left going up: New Mexico, Mississippi, Kansas, Arkansas |
+| 6 | The last ten, smallest going up: Iowa, Nevada, Oregon, Louisiana, Alabama, Minnesota, Colorado, Missouri, Maryland, Indiana |
 
 State outlines come from [us-atlas](https://github.com/topojson/us-atlas) (US Census Bureau boundaries), simplified into `scripts/templates/state-shapes.mjs` by `scripts/tools/gen-state-shapes.mjs`. All 50 are there, so later parts only need their data file.
 

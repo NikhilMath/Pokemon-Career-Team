@@ -1,23 +1,20 @@
-// US states Part 5: every state came from the comments: Kentucky, Virginia,
-// South Carolina and Michigan. (West Virginia, Nebraska and New Hampshire
-// were asked for too, but they were already in Part 3.) More states are
-// coming before it's posted.
+// US states Part 5: Kentucky, Virginia, South Carolina and Michigan from the
+// comments (West Virginia, Nebraska and New Hampshire were asked for too, but
+// they were already in Part 3), then the smallest states left by population
+// going up: New Mexico, Mississippi, Kansas and Arkansas. Part 6 has the last
+// ten.
 // Slides are written to slides/states-part-5/ and exported to
 // export/states-part-5/. See part-1.mjs for how a state is laid out.
 
 export default {
-  // Still being filled in: the sidebar marks it with a yield sign until
-  // this is removed.
-  wip: true,
-
   title: 'Your state’s Pokémon team',
 
   // No states named here: people should swipe to find theirs.
   tiktok: {
     title: "Your state's Pokémon team, Part 5",
-    description: `Every state in Part 5 came from your comments. Is yours here? Swipe to find out.
+    description: `Part 5, half from your comments. Is your state here? Swipe to find out.
 
-Not in here? Comment your state. The state in the most-liked comment gets into Part 6, so like the ones you want to see. Follow so you don't miss it.`,
+Not in here? Part 6 is the last one, with every state left, so all 50 get a team. Follow so you don't miss it.`,
   },
 
   // Zekrom, Reshiram's partner from Unova (the region based on the US).
@@ -27,6 +24,10 @@ Not in here? Comment your state. The state in the most-liked comment gets into P
     lines: ['Your state’s', 'Pokémon team'],
     ask: 'More of your picks. Is your state here?',
   },
+
+  // Under every state's team. Part 6 is every state left, so no need to
+  // ask for states anymore.
+  cta: 'Not here? Part 6 has every state left. Follow me.',
 
   states: [
     {
@@ -97,11 +98,79 @@ Not in here? Comment your state. The state in the most-liked comment gets into P
         ['Lanturn', ['Water', 'Electric'], 'Lighthouses'],
       ],
     },
+    {
+      file: '06-new-mexico',
+      state: 'New Mexico',
+      nickname: 'Land of Enchantment',
+      subtitle: 'Red or green? Answer carefully.',
+      bg: '#1F8A8A', bg2: '#0A2E2E',
+      plate: { bg: '#F7D046', ink: '#B22222', accent: '#B22222' },
+      // Deoxys, the alien virus from space, is Roswell, Capsakid is the Hatch green chile, Drifblim is the Albuquerque Balloon Fiesta, Palossand is White Sands, Dodrio is the roadrunner (the state bird), and Noivern is the bats of Carlsbad Caverns.
+      team: [
+        ['Deoxys', ['Psychic'], 'Roswell aliens'],
+        ['Capsakid', ['Grass'], 'Green chile'],
+        ['Drifblim', ['Ghost', 'Flying'], 'Balloon Fiesta'],
+        ['Palossand', ['Ghost', 'Ground'], 'White Sands'],
+        ['Dodrio', ['Normal', 'Flying'], 'Roadrunners'],
+        ['Noivern', ['Flying', 'Dragon'], 'Carlsbad Caverns bats'],
+      ],
+    },
+    {
+      file: '07-mississippi',
+      state: 'Mississippi',
+      nickname: 'The Magnolia State',
+      subtitle: 'Can spell it faster than you can',
+      bg: '#2B4C7E', bg2: '#0E1A2E',
+      plate: { bg: '#FFFFFF', ink: '#1F3A6B', accent: '#B5862B' },
+      // Suicune, which purifies rivers, is the Mississippi River, Whiscash is the catfish farms (Mississippi raises the most), Chatot is the mockingbird (the state bird, which copies sounds like Chatot), Lilligant is the magnolias, Politoed is Kermit (Jim Henson grew up in Leland), and Meowth is the Biloxi casinos.
+      team: [
+        ['Suicune', ['Water'], 'Mississippi River'],
+        ['Whiscash', ['Water', 'Ground'], 'Catfish farms'],
+        ['Chatot', ['Normal', 'Flying'], 'Mockingbirds'],
+        ['Lilligant', ['Grass'], 'Magnolias'],
+        ['Politoed', ['Water'], 'Kermit’s hometown'],
+        ['Meowth', ['Normal'], 'Biloxi casinos'],
+      ],
+    },
+    {
+      file: '08-kansas',
+      state: 'Kansas',
+      nickname: 'The Sunflower State',
+      subtitle: 'Flatter than a pancake. Scientifically proven.',
+      bg: '#C98E12', bg2: '#3D2606',
+      plate: { bg: '#FFFFFF', ink: '#1F3C88', accent: '#C98E12' },
+      // Landorus, which makes crops grow, is the wheat fields, Sunflora is the sunflowers, Lillipup is Toto from The Wizard of Oz, Staraptor is the Jayhawks, Tauros is the Dodge City cattle drives, and Stunfisk, the flattest Pokémon, is how flat it is.
+      team: [
+        ['Landorus', ['Ground', 'Flying'], 'Wheat fields'],
+        ['Sunflora', ['Grass'], 'Sunflowers'],
+        ['Lillipup', ['Normal'], 'Toto from Oz'],
+        ['Staraptor', ['Normal', 'Flying'], 'Jayhawks'],
+        ['Tauros', ['Normal'], 'Cattle drives'],
+        ['Stunfisk', ['Ground', 'Electric'], 'Flat as a pancake'],
+      ],
+    },
+    {
+      file: '09-arkansas',
+      state: 'Arkansas',
+      nickname: 'The Natural State',
+      subtitle: 'Calls the hogs at full volume, on purpose',
+      bg: '#9D2235', bg2: '#2E0810',
+      plate: { bg: '#FFFFFF', ink: '#9D2235', accent: '#1F4E8C' },
+      // Diancie is the Crater of Diamonds, where you keep what you dig up, Piloswine is the Razorbacks, Volcanion, which shoots steam, is Hot Springs, Torterra, with a forest on its back, is the Ozarks, Ducklett is the Stuttgart duck calling contest, and Gimmighoul, which hoards coins, is Walmart's hometown.
+      team: [
+        ['Diancie', ['Rock', 'Fairy'], 'Crater of Diamonds'],
+        ['Piloswine', ['Ice', 'Ground'], 'Razorbacks'],
+        ['Volcanion', ['Fire', 'Water'], 'Hot Springs'],
+        ['Torterra', ['Grass', 'Ground'], 'Ozark Mountains'],
+        ['Ducklett', ['Water', 'Flying'], 'Duck calling contest'],
+        ['Gimmighoul', ['Ghost'], 'Walmart’s hometown'],
+      ],
+    },
   ],
 
   closing: {
-    file: '06-closing',
+    file: '10-closing',
     headline: 'Is your state next?',
-    sub: 'Comment your state. The state in the most-liked comment makes Part 6, so like the ones you want to see.',
+    sub: 'Part 6 is the last one: every state left, so all 50 get a team.',
   },
 };
