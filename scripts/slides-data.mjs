@@ -33,6 +33,7 @@ import lunar2 from './lunar/part-2.mjs';
 import attackers1 from './attackers/part-1.mjs';
 import attackers2 from './attackers/part-2.mjs';
 import cities1 from './cities/part-1.mjs';
+import cities2 from './cities/part-2.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
@@ -54,8 +55,8 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
   {
-    // Big US cities, 10 a part: Part 1 was drawn at random, later parts
-    // are the cities people comment.
+    // US cities, 10 a part: Part 1 was big cities drawn at random, Part 2
+    // mid-sized cities, later parts the cities people comment.
     id: 'cities',
     name: 'Cities',
     title: 'Your city’s Pokémon team',
@@ -65,8 +66,8 @@ const SERIES_LIST = [
     prefix: 'cities-part-',
     size: 10,
     special: true,
-    parts: [cities1],
-    upcoming: 'Next up: the city in the most-liked comment makes Part 2.',
+    parts: [cities1, cities2],
+    upcoming: 'Next up: the city in the most-liked comment makes Part 3.',
   },
   {
     // Each part is one type: its best raid team of Shadows only, Megas only,

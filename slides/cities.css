@@ -127,6 +127,8 @@ header {
   grid-row: 2;
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
+  align-self: start;
   gap: 10px;
   margin-top: 14px;
 }

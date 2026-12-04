@@ -1,0 +1,345 @@
+/* Styles for the Cities series' 1080x1920 slides: a subway map on light
+ * map paper. Each city is a transit line in its own color (--line) that
+ * snakes across the slide with six stops, one per Pokémon, each with its
+ * name and why it was picked. A white inset shows where the city is. The
+ * cover and closing slide are a whole transit map under a black station
+ * sign. Names are set in Big Shoulders Display.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box (export.mjs checks this on every export):
+ * x 72–900, y 160–1520. Only decorative .bleed elements may cross it.
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:root {
+  --display: 'Big Shoulders Display', 'Rubik', sans-serif;
+  --ink: #16181D;
+  --paper: #F3EFE4;
+}
+
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 160px 180px 400px 72px;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Map paper: faint city blocks. */
+  background:
+    repeating-linear-gradient(0deg, transparent 0 118px, rgba(22, 24, 29, 0.05) 118px 122px),
+    repeating-linear-gradient(90deg, transparent 0 118px, rgba(22, 24, 29, 0.05) 118px 122px),
+    var(--paper);
+}
+
+.bleed { position: absolute; pointer-events: none; }
+.slide > *:not(.bleed) { position: relative; }
+
+/* ---------- City slides ---------- */
+
+header {
+  flex: none;
+  height: 310px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  grid-template-rows: auto auto auto;
+  column-gap: 20px;
+  align-content: start;
+}
+
+.name { grid-column: 1; grid-row: 1; min-width: 0; }
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* The line's round bullet, with the city's first letter. */
+.label .bullet {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--line);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 36px;
+  letter-spacing: 0;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 0.95;
+  margin-top: 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Where the city is: a white map inset with the state named under it. */
+.inset {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  padding: 12px 12px 10px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--ink), 6px 6px 0 var(--line);
+  text-align: center;
+}
+
+.map { display: block; width: 276px; height: 173px; overflow: visible; }
+.map .land { fill: #E4E1D8; }
+.map .home { fill: var(--line); }
+.map .lines { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linejoin: round; }
+.map .ring { fill: none; stroke: var(--ink); stroke-width: 6; opacity: 0.35; }
+.map .pin { fill: #fff; stroke: var(--ink); stroke-width: 10; }
+
+.inset p {
+  margin-top: 6px;
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Nickname and metro size as little route tags. */
+.facts {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-self: start;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.facts span {
+  padding: 7px 14px 6px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.facts span:first-child { background: var(--line); }
+
+.joke {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin-top: 14px;
+  font-size: 28px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--line) 75%, var(--ink));
+}
+
+/* The team's line: an 828x1030 box with the track drawn behind six stops. */
+.route {
+  flex: none;
+  height: 1030px;
+  margin-top: 20px;
+}
+
+.track { left: 0; top: 0; width: 828px; height: 1030px; overflow: visible; }
+.track path { fill: none; stroke-linejoin: round; }
+.track .casing { stroke: #fff; stroke-width: 42; }
+.track .rail { stroke: var(--line); stroke-width: 28; }
+.track .station { fill: #fff; stroke: var(--ink); stroke-width: 9; }
+
+.stop {
+  position: absolute;
+  width: 414px;
+  height: 343px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The Pokémon stands on the platform, just above its stop. */
+.art { position: relative; width: 230px; height: 176px; }
+
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter:
+    drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff)
+    drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)
+    drop-shadow(0 0 0.5px var(--ink)) drop-shadow(0 8px 6px rgba(0, 0, 0, 0.2));
+}
+
+.art.missing { display: grid; place-items: center; }
+
+.art.missing::after {
+  content: 'sprite';
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Name and reason under the stop, like a station name on the map. */
+.stop figcaption {
+  margin-top: 50px;
+  max-width: 390px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.22;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.stop figcaption b {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--line) 80%, var(--ink));
+}
+
+/* ---------- Cover and closing: a whole transit map ---------- */
+
+.paper { align-items: center; text-align: center; }
+
+.system { left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0.55; }
+.system path { fill: none; stroke-width: 30; stroke-linejoin: round; stroke-linecap: round; }
+.system circle { fill: #fff; stroke: var(--ink); stroke-width: 8; }
+
+/* A black station sign with a white band along the top. */
+.sign {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 36px 46px 30px;
+  border-radius: 18px;
+  background: var(--ink);
+  border-top: 14px solid #fff;
+  box-shadow: 0 0 0 4px var(--ink), 10px 12px 0 rgba(22, 24, 29, 0.25);
+  color: #fff;
+  text-align: left;
+}
+
+.sign h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 112px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.sign .part {
+  flex: none;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #D62839;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 0.85;
+}
+
+.sign .part small {
+  display: block;
+  font-family: 'Rubik', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cover .hero {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: 30px;
+  object-fit: contain;
+  filter:
+    drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff)
+    drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff)
+    drop-shadow(0 18px 14px rgba(0, 0, 0, 0.3));
+}
+
+.ask {
+  flex: none;
+  max-width: 780px;
+  margin-top: 24px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--ink);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.follow {
+  flex: none;
+  align-self: center;
+  margin-top: 24px;
+  padding: 18px 34px 17px;
+  border-radius: 999px;
+  background: #FCCC0A;
+  color: var(--ink);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.1;
+  box-shadow: 0 0 0 4px var(--ink), 6px 7px 0 var(--ink);
+}
+
+.closing { justify-content: center; }
+
+.closing .sign h1 { font-size: 150px; text-align: center; max-width: 720px; text-wrap: balance; }
+
+.closing .sub {
+  margin-top: 46px;
+  max-width: 780px;
+  padding: 22px 30px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--ink);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.closing .follow { margin-top: 46px; }
