@@ -12,7 +12,7 @@ export default {
     title: "Your college major's Pokémon team, Part 5",
     description: `Part 5, and it's the biggest one yet: ten majors this time. Is yours in here? Swipe to find out.
 
-Thanks for the majors @kamdensaling @mrcockmonkey @reunic4210 @griffin3403
+Thanks for the majors @kamdensaling @mrcockmonkey @reunic4210 @griffin3403 @s1dash @rmilinski1209
 
 Drop your major below and follow. Your team could be the next video.`,
   },
