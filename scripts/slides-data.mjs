@@ -16,6 +16,7 @@ import majors1 from './majors/part-1.mjs';
 import majors2 from './majors/part-2.mjs';
 import majors3 from './majors/part-3.mjs';
 import majors4 from './majors/part-4.mjs';
+import majors5 from './majors/part-5.mjs';
 import months1 from './months/part-1.mjs';
 import months2 from './months/part-2.mjs';
 import months3 from './months/part-3.mjs';
@@ -131,7 +132,7 @@ const SERIES_LIST = [
     src: 'scripts/majors',
     prefix: 'majors-part-',
     special: true,
-    parts: [majors1, majors2, majors3, majors4],
+    parts: [majors1, majors2, majors3, majors4, majors5],
     upcoming: 'Next up: the majors people comment.',
   },
   {

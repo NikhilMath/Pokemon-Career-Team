@@ -73,6 +73,7 @@ State outlines come from [us-atlas](https://github.com/topojson/us-atlas) (US Ce
 | 2 | Engineering, Computer Science, Communications, Education |
 | 3 | Criminal Justice, Political Science, Economics, Marketing, Accounting, Kinesiology, Graphic Design, Social Work |
 | 4 | English, History, Chemistry, Mathematics, Sociology, Music, Finance, Public Health |
+| 5 | Pharmacy, Computer Engineering, Zoology, Automotive Restoration (commented), then Physics, Philosophy, Architecture, Art, Nutrition, Biochemistry (ten majors, 12 slides) |
 
 Parts 1 to 3 are posted and frozen. From Part 3 on, each part has eight majors (10 slides), and captions say the majors come from the comments.
 

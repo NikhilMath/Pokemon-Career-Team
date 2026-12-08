@@ -1,0 +1,316 @@
+/* Styles for the college majors series' 1080x1920 slides: notebook paper
+ * with ruled lines and a red margin, a highlighter on each major, Pokémon
+ * as stickers and sticky notes under the team. The cover is in Permanent
+ * Marker with the cover Pokémon taped on.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box (export.mjs checks this on every export):
+ * x 72–900, y 160–1520. The paper's lines and margin are background only.
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:root {
+  --ink: #1E293B;
+  --paper: #FFFDF6;
+  --rule: rgba(59, 130, 246, 0.2);
+  --margin: rgba(220, 38, 38, 0.45);
+  --highlight: #FDE047;
+  --marker: 'Permanent Marker', 'Rubik', cursive;
+}
+
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 160px 180px 400px 72px;
+  background:
+    linear-gradient(90deg, transparent 52px, var(--margin) 52px, var(--margin) 55px, transparent 55px),
+    repeating-linear-gradient(180deg, transparent 0 62px, var(--rule) 62px 64px),
+    var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* A highlighter stroke across the bottom of the text. */
+mark {
+  color: inherit;
+  background: linear-gradient(180deg, transparent 52%, var(--hl, var(--highlight)) 52%, var(--hl, var(--highlight)) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 8px;
+}
+
+/* ---------- Major slides ---------- */
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.label {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.icon {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 0 rgba(30, 41, 59, 0.25);
+}
+
+.icon svg { width: 44px; height: 44px; }
+
+.title {
+  margin-top: 12px;
+  font-size: 104px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  --hl: color-mix(in oklab, var(--c) 35%, transparent);
+}
+
+/* Long majors ("Communications") step down so one word fits the line. */
+.title.long { font-size: 84px; }
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: color-mix(in oklab, var(--ink) 80%, var(--c));
+}
+
+.team {
+  flex: 1;
+  min-height: 0;
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mon { position: relative; min-height: 0; }
+
+/* White sticker edge with a thin ink rim, so it shows on white paper. */
+.mon img {
+  position: absolute;
+  inset: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  object-fit: contain;
+  filter:
+    drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff)
+    drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
+    drop-shadow(2px 0 0 rgba(30, 41, 59, 0.55)) drop-shadow(-2px 0 0 rgba(30, 41, 59, 0.55))
+    drop-shadow(0 2px 0 rgba(30, 41, 59, 0.55)) drop-shadow(0 -2px 0 rgba(30, 41, 59, 0.55))
+    drop-shadow(0 8px 6px rgba(30, 41, 59, 0.2));
+}
+
+.mon.missing { display: grid; place-items: center; }
+
+.mon.missing::after {
+  content: 'sprite';
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Three sticky notes, each at a slight tilt. */
+.notes {
+  flex: none;
+  margin-top: 30px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding: 0 8px;
+}
+
+.notes li {
+  display: grid;
+  place-items: center;
+  min-height: 118px;
+  padding: 12px 10px;
+  background: #FEF08A;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 10px 14px -6px rgba(30, 41, 59, 0.35);
+  transform: rotate(-2.5deg);
+}
+
+.notes li:nth-child(2) { background: #BFDBFE; transform: rotate(1.5deg); }
+.notes li:nth-child(3) { background: #FBCFE8; transform: rotate(-1deg); }
+
+.cta {
+  margin-top: 26px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* ---------- Follow line (cover + closing) ---------- */
+
+.follow {
+  flex: none;
+  padding: 18px 34px 17px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: 0 8px 0 rgba(30, 41, 59, 0.2);
+}
+
+/* ---------- Cover: written in marker, Pokémon taped on ---------- */
+
+.cover {
+  align-items: center;
+  text-align: center;
+}
+
+/* "Part 1" as a red ink stamp. */
+.stamp {
+  flex: none;
+  padding: 8px 30px 4px;
+  border: 7px solid #DC2626;
+  border-radius: 14px;
+  color: #DC2626;
+  font-family: var(--marker);
+  font-size: 60px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-top: 26px;
+  transform: rotate(-5deg);
+  opacity: 0.9;
+}
+
+.cover h1 {
+  margin-top: 28px;
+  font-family: var(--marker);
+  font-weight: 400;
+  font-size: 96px;
+  line-height: 1.08;
+  transform: rotate(-1.5deg);
+}
+
+.cover h1 mark { padding: 0 12px; }
+
+.photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 78%;
+  margin-top: 36px;
+  padding: 22px 22px 26px;
+  background: #fff;
+  box-shadow: 0 16px 24px -10px rgba(30, 41, 59, 0.4), 0 0 0 1px rgba(30, 41, 59, 0.08);
+  transform: rotate(2deg);
+}
+
+.photo .hero {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tape {
+  position: absolute;
+  top: -22px;
+  width: 170px;
+  height: 52px;
+  background: rgba(253, 224, 71, 0.55);
+  box-shadow: 0 2px 4px rgba(30, 41, 59, 0.12);
+}
+
+.tape.left { left: -30px; transform: rotate(-24deg); }
+.tape.right { right: -30px; transform: rotate(22deg); }
+
+.ask {
+  flex: none;
+  max-width: 760px;
+  margin-top: 34px;
+  font-family: var(--marker);
+  font-size: 42px;
+  line-height: 1.15;
+  text-wrap: balance;
+  color: #DC2626;
+  transform: rotate(-2deg);
+}
+
+.cover .follow { margin-top: 22px; }
+
+/* ---------- Closing slide ---------- */
+
+.closing {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.closing h1 {
+  font-family: var(--marker);
+  font-weight: 400;
+  font-size: 104px;
+  line-height: 1.05;
+  max-width: 780px;
+  text-wrap: balance;
+  transform: rotate(-2deg);
+}
+
+.closing h1::after {
+  content: '';
+  display: block;
+  height: 14px;
+  margin: 18px 40px 0;
+  border-radius: 7px;
+  background: var(--highlight);
+}
+
+.closing p {
+  margin-top: 40px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* After the .closing p rule so the pill keeps its own look. */
+.closing .follow {
+  margin-top: 56px;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+}
