@@ -84,6 +84,33 @@
     canShareFiles = touch && !!navigator.canShare &&
       navigator.canShare({ files: [new File([new Blob()], 'slide.png', { type: 'image/png' })] });
   } catch {}
+
+  // The YouTube Shorts video: on phones, the share sheet's "Save Video" puts
+  // it in the camera roll, where the YouTube app's Shorts picker looks.
+  const saveVideo = document.getElementById('save-video');
+  let canShareVideo = false;
+  try {
+    canShareVideo = touch && !!saveVideo && !!navigator.canShare &&
+      navigator.canShare({ files: [new File([new Blob()], 'video.mp4', { type: 'video/mp4' })] });
+  } catch {}
+  if (canShareVideo) {
+    let video = null;
+    saveVideo.hidden = false;
+    saveVideo.addEventListener('click', async () => {
+      const original = saveVideo.dataset.label ?? (saveVideo.dataset.label = saveVideo.textContent);
+      try {
+        video ??= fetch(saveVideo.dataset.src)
+          .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.blob(); })
+          .then((b) => new File([b], saveVideo.dataset.name, { type: 'video/mp4' }));
+        await navigator.share({ files: [await video] });
+        saveVideo.textContent = original;
+      } catch (err) {
+        if (err.name === 'NotAllowedError') saveVideo.textContent = 'Ready, tap again';
+        else if (err.name !== 'AbortError') { video = null; saveVideo.textContent = 'Couldn’t share, use Download'; }
+      }
+    });
+  }
+
   if (!canShareFiles) return;
 
   const cache = new Map();

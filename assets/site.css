@@ -297,6 +297,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn.primary:hover { background: #E2E8F0; }
 .btn.ghost { background: none; }
 
+/* YouTube Shorts video, under the slide downloads */
+.intro .actions.video { margin-top: 12px; }
+.actions .note { flex-basis: 100%; color: var(--muted); font-size: 14px; }
+
 /* ---------- Viewer ---------- */
 
 .viewer {

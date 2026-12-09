@@ -2,11 +2,13 @@
 // series, plus the website: <slug>.html for each part and index.html.
 
 import { writeFile, mkdir, readdir, rm, readFile, copyFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { SITE_TITLE, SERIES, PARTS } from './slides-data.mjs';
 import { esc, FONT_LINKS } from './templates/common.mjs';
+import { videoName, TIMING } from './video.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SLIDES_DIR = join(ROOT, 'slides');
@@ -30,11 +32,19 @@ const templateFiles = (await readdir(join(ROOT, 'scripts/templates'))).sort().ma
 // A part's PNGs are rendered from its data, the templates, styles and sprites.
 // A frozen part's PNGs never change, so its version is the PNGs themselves.
 const versionOf = async (part) => part.frozen
-  ? hashOf((await readdir(join(ROOT, 'export', part.slug))).sort().map((f) => `export/${part.slug}/${f}`))
+  ? hashOf((await readdir(join(ROOT, 'export', part.slug))).filter((f) => !f.endsWith('.mp4')).sort().map((f) => `export/${part.slug}/${f}`))
   : hashOf([
     part.src, 'scripts/slides-data.mjs', 'scripts/build.mjs', ...templateFiles, `slides/${part.series.css}`,
     ...spriteFiles, ...tpl(part).assets(part),
   ]);
+// A part's YouTube Shorts video, if `npm run video` has made one.
+const videoOf = async (part) => {
+  const file = videoName(part.slug);
+  const path = `export/${part.slug}/${file}`;
+  if (!existsSync(join(ROOT, path))) return null;
+  const n = slidesOf(part).length;
+  return { file, v: await hashOf([path]), seconds: TIMING.cover + TIMING.closing + TIMING.item * (n - 2) + TIMING.swipe * (n - 1) };
+};
 const V_CSS = await hashOf(['assets/site.css']);
 const V_JS = await hashOf(['assets/site.js']);
 
@@ -132,7 +142,7 @@ ${HOME_TEAM.map((n) => `    <li><img src="sprites/${n}.png" alt="" width="96" he
 `;
 };
 
-const partPage = (part, v, { isIndex }) => {
+const partPage = (part, v, { isIndex, video }) => {
   const slides = slidesOf(part);
   const s = part.series;
   const png = (sl) => `export/${part.slug}/${sl.file}.png?v=${v}`;
@@ -163,7 +173,12 @@ ${sidebar(part)}
   <div class="actions">
     <button class="btn primary" id="save-all" type="button" hidden>Save all to Photos</button>
     <a class="btn primary" id="zip-all" href="export/${part.slug}/${zip}?v=${v}" download="${zip}">Download all ${slides.length} (.zip)</a>
-  </div>
+  </div>${video ? `
+  <div class="actions video">
+    <button class="btn" id="save-video" type="button" data-src="export/${part.slug}/${video.file}?v=${video.v}" data-name="${video.file}" hidden>Save video to Photos</button>
+    <a class="btn" id="download-video" href="export/${part.slug}/${video.file}?v=${video.v}" download="${video.file}">Download video (.mp4)</a>
+    <span class="note">For YouTube Shorts, ${Math.round(video.seconds)} seconds</span>
+  </div>` : ''}
 </header>
 
 <main>
@@ -247,7 +262,7 @@ for (const part of PARTS) {
   const who = `${part.series.name} Part ${part.n}`;
   const pages = async () => {
     const ver = await versionOf(part);
-    await writeFile(join(ROOT, `${part.slug}.html`), partPage(part, ver, { isIndex: false }));
+    await writeFile(join(ROOT, `${part.slug}.html`), partPage(part, ver, { isIndex: false, video: await videoOf(part) }));
   };
   // Frozen parts keep the slides they were posted with; only their web page
   // is regenerated (for the sidebar).

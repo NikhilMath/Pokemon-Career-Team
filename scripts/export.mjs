@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { PARTS } from './slides-data.mjs';
+import { makeVideo, videoName } from './video.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SLIDES = join(ROOT, 'slides');
@@ -96,9 +97,11 @@ for (const part of parts) {
   const files = (await readdir(join(SLIDES, part))).filter((f) => f.endsWith('.html')).sort();
   const outDir = join(EXPORT, part);
   await mkdir(outDir, { recursive: true });
-  // Also removes the old .zip, which is rebuilt below.
+  // Also removes the old .zip, which is rebuilt below. A part's video is
+  // kept so it gets remade from the new PNGs.
+  const hasVideo = (await readdir(outDir)).includes(videoName(part));
   for (const f of await readdir(outDir)) {
-    if (!files.includes(f.replace(/\.png$/, '.html'))) await rm(join(outDir, f));
+    if (!files.includes(f.replace(/\.png$/, '.html')) && f !== videoName(part)) await rm(join(outDir, f));
   }
 
   const pngs = [];
@@ -126,6 +129,14 @@ for (const part of parts) {
     console.log(`✓ export/${part}/${zip}  (${pngs.length} slides)\n`);
   } catch {
     console.warn('! Could not build the .zip (is `zip` installed?). PNGs are still exported.\n');
+  }
+  if (hasVideo) {
+    try {
+      const { seconds } = await makeVideo(part);
+      console.log(`✓ export/${part}/${videoName(part)}  (${seconds.toFixed(1)}s video)\n`);
+    } catch (err) {
+      console.warn(`! Could not remake the video (is ffmpeg installed?): ${err.message}\n`);
+    }
   }
 }
 await browser.close();
