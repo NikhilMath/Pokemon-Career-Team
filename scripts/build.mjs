@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { SITE_TITLE, SERIES, PARTS } from './slides-data.mjs';
 import { esc, FONT_LINKS } from './templates/common.mjs';
-import { videoName, TIMING } from './video.mjs';
+import { videoName, lengthOf } from './video.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SLIDES_DIR = join(ROOT, 'slides');
@@ -42,8 +42,7 @@ const videoOf = async (part) => {
   const file = videoName(part.slug);
   const path = `export/${part.slug}/${file}`;
   if (!existsSync(join(ROOT, path))) return null;
-  const n = slidesOf(part).length;
-  return { file, v: await hashOf([path]), seconds: TIMING.cover + TIMING.closing + TIMING.item * (n - 2) + TIMING.swipe * (n - 1) };
+  return { file, v: await hashOf([path]), seconds: lengthOf(part.slug, slidesOf(part).length) };
 };
 const V_CSS = await hashOf(['assets/site.css']);
 const V_JS = await hashOf(['assets/site.js']);

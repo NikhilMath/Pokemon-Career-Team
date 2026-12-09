@@ -97,11 +97,9 @@ for (const part of parts) {
   const files = (await readdir(join(SLIDES, part))).filter((f) => f.endsWith('.html')).sort();
   const outDir = join(EXPORT, part);
   await mkdir(outDir, { recursive: true });
-  // Also removes the old .zip, which is rebuilt below. A part's video is
-  // kept so it gets remade from the new PNGs.
-  const hasVideo = (await readdir(outDir)).includes(videoName(part));
+  // Also removes the old .zip and video, which are rebuilt below.
   for (const f of await readdir(outDir)) {
-    if (!files.includes(f.replace(/\.png$/, '.html')) && f !== videoName(part)) await rm(join(outDir, f));
+    if (!files.includes(f.replace(/\.png$/, '.html'))) await rm(join(outDir, f));
   }
 
   const pngs = [];
@@ -130,13 +128,12 @@ for (const part of parts) {
   } catch {
     console.warn('! Could not build the .zip (is `zip` installed?). PNGs are still exported.\n');
   }
-  if (hasVideo) {
-    try {
-      const { seconds } = await makeVideo(part);
-      console.log(`✓ export/${part}/${videoName(part)}  (${seconds.toFixed(1)}s video)\n`);
-    } catch (err) {
-      console.warn(`! Could not remake the video (is ffmpeg installed?): ${err.message}\n`);
-    }
+  // The same slides as a video, for YouTube Shorts.
+  try {
+    const { seconds } = await makeVideo(part);
+    console.log(`✓ export/${part}/${videoName(part)}  (${seconds.toFixed(1)}s video)\n`);
+  } catch (err) {
+    console.warn(`! Could not make the video (is ffmpeg installed?): ${err.message}\n`);
   }
 }
 await browser.close();

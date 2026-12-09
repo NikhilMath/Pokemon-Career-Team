@@ -2,6 +2,7 @@
 // which only takes videos. Each slide holds for a set time and slides left
 // into the next one, like swiping the slideshow.
 //
+//   npm run video                           every part
 //   npm run video -- majors-part-5          one or more parts
 //
 // Needs ffmpeg (brew install ffmpeg). Reads export/<slug>/*.png as they are,
@@ -11,6 +12,7 @@ import { readdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { PARTS } from './slides-data.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const EXPORT = join(ROOT, 'export');
@@ -19,6 +21,15 @@ const EXPORT = join(ROOT, 'export');
 // item slide gets long enough to read the title and take in the team, and
 // the closing slide stays up for the comment ask.
 export const TIMING = { cover: 2.5, item: 4, closing: 3, swipe: 0.35 };
+// Slides with more to read hold longer: cities give a sentence per Pokémon,
+// Pokémon GO lists every Pokémon's moves. A 12-slide cities part still
+// comes in under a minute, so a Short with licensed music is not blocked.
+const ITEM_BY_SERIES = { cities: 5, attackers: 5 };
+export const timingFor = (slug) => ({ ...TIMING, item: ITEM_BY_SERIES[slug.split('-')[0]] ?? TIMING.item });
+export const lengthOf = (slug, slides) => {
+  const t = timingFor(slug);
+  return t.cover + t.closing + t.item * (slides - 2) + t.swipe * (slides - 1);
+};
 const FPS = 30;
 
 export const videoName = (slug) => `pokemon-team-${slug}.mp4`;
@@ -28,12 +39,15 @@ export async function makeVideo(slug) {
   const pngs = (await readdir(dir)).filter((f) => f.endsWith('.png')).sort();
   if (pngs.length < 2) throw new Error(`export/${slug} has no slides to make a video from`);
 
-  const holds = pngs.map((f, i) => (i === 0 ? TIMING.cover : i === pngs.length - 1 ? TIMING.closing : TIMING.item));
-  const { swipe } = TIMING;
+  const t = timingFor(slug);
+  const holds = pngs.map((f, i) => (i === 0 ? t.cover : i === pngs.length - 1 ? t.closing : t.item));
+  const { swipe } = t;
   const args = ['-y', '-loglevel', 'error'];
-  // Every slide but the last also runs through the swipe into the next one.
+  // Each slide's clip also covers the swipe in from the slide before and the
+  // swipe out to the next one. If a clip ends before its swipe out starts,
+  // the video stops there.
   pngs.forEach((f, i) => {
-    const len = holds[i] + (i < pngs.length - 1 ? swipe : 0);
+    const len = holds[i] + (i > 0 ? swipe : 0) + (i < pngs.length - 1 ? swipe : 0);
     args.push('-loop', '1', '-framerate', String(FPS), '-t', len.toFixed(3), '-i', join(dir, f));
   });
   // A silent track, so phone editors that expect audio take the file and
@@ -63,16 +77,18 @@ export async function makeVideo(slug) {
     '-movflags', '+faststart',
     file,
   ], { stdio: 'inherit' });
+
+  // The picture has to run the whole video, not stop early over silence.
+  const shown = Number(execFileSync('ffprobe', [
+    '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', file,
+  ]).toString());
+  if (Math.abs(shown - total) > 0.1) throw new Error(`export/${slug}: the picture runs ${shown}s of ${total.toFixed(2)}s`);
   return { file, seconds: total, slides: pngs.length };
 }
 
 // Run directly: make the videos for the slugs given.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const slugs = process.argv.slice(2);
-  if (!slugs.length) {
-    console.error('Usage: npm run video -- <slug> [<slug> …]   e.g. majors-part-5');
-    process.exit(1);
-  }
+  const slugs = process.argv.slice(2).length ? process.argv.slice(2) : PARTS.map((p) => p.slug);
   for (const slug of slugs) {
     const { seconds, slides } = await makeVideo(slug);
     console.log(`✓ export/${slug}/${videoName(slug)}  (${slides} slides, ${seconds.toFixed(1)}s)`);

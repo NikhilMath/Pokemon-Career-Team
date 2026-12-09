@@ -146,7 +146,11 @@ That runs three steps, which you can also run on their own:
 
 - `npm run sprites` downloads any missing sprites from PokéAPI and checks every typing against the API.
 - `npm run build` regenerates every part's slides and the website pages.
-- `npm run export` renders every slide to `export/<slug>/*.png` with Playwright, rebuilds each part's `.zip`, and warns about anything that lands under TikTok's UI.
+- `npm run export` renders every slide to `export/<slug>/*.png` with Playwright, rebuilds each part's `.zip` and YouTube Shorts video, and warns about anything that lands under TikTok's UI.
+
+### YouTube Shorts videos
+
+Shorts only takes videos, so every part also has a 1080×1920 MP4 (`export/<slug>/pokemon-team-<slug>.mp4`), with a Download video button on its page and Save video to Photos on phones. `npm run video` makes them from the exported PNGs (`npm run video -- majors-part-5` for one part), so it works on frozen parts without touching their slides; it needs ffmpeg (`brew install ffmpeg`). The cover holds 2.5 seconds, each item slide 4 (5 for Cities and Pokémon GO, which have more to read), the closing slide 3, with a quick swipe between slides. Every video stays under a minute and has a silent audio track, so you can add a sound in the YouTube app.
 
 ### Starting a new part
 
