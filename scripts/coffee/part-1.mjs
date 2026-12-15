@@ -22,8 +22,9 @@
 export default {
   title: 'Your Starbucks order’s Pokémon team',
 
-  // Made but not on TikTok yet. Remove this line once it is posted.
-  unposted: true,
+  // Posted. Frozen parts are never rebuilt or re-exported, so their slides
+  // stay exactly as they went out, whatever changes in later parts.
+  frozen: true,
 
   // No orders named here: people should swipe to find theirs.
   tiktok: {
