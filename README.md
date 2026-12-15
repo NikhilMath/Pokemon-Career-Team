@@ -38,7 +38,7 @@ The format started in Testing / Examples as a squad with named roles (ace, start
 
 | Part | Hobbies |
 | --- | --- |
-| 1 (made, not on TikTok yet) | Gaming, Working out, Reading, Cooking, Hiking, Fishing, Photography, Gardening, Drawing, Dancing |
+| 1 (posted) | Gaming, Working out, Reading, Cooking, Hiking, Fishing, Photography, Gardening, Drawing, Dancing |
 
 A team member is `[name, [types], role, reason]` with one each of `ace`, `starter`, `legendary`, `tank` and `wildcard`; the build stops if a role is missing or doubled. Music genres, cars, sports teams, coffee orders and holidays are kept for their own planned series. A part marked `unposted: true` says "Not on TikTok yet" on the site: remove the line once it's posted.
 

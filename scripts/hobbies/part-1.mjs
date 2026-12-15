@@ -25,8 +25,7 @@
 export default {
   title: 'Your hobby’s Pokémon team',
 
-  // Made but not on TikTok yet. Remove this line once it is posted.
-  unposted: true,
+  frozen: true, // posted on TikTok 2026-12-14
 
   // No hobbies named here: people should swipe to find theirs.
   tiktok: {
