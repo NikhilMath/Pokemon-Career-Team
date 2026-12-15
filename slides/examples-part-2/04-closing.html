@@ -3,126 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1080">
-<title>Team with roles (closing)</title>
+<title>Matchup (closing)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 
-.slide {
-  background: var(--bg); color: #fff;
-  display: flex; flex-direction: column;
-  font-family: 'Barlow Condensed', 'Rubik', sans-serif;
+.mu {
+  --a: #5B21D6; --a2: #2E0F7A;
+  --b: #F0471A; --b2: #8F1D05;
+  --hi: #FFD60A; --ink: #0B0B12;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
 }
-.bg { background:
-  radial-gradient(900px 700px at 45% 30%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%),
-  repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 3px, transparent 3px 46px); }
-.bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)); }
-h1, h2, h3, .role, .pill, .part { font-family: 'Anton', 'Rubik', sans-serif; font-weight: 400; text-transform: uppercase; }
-img { display: block; object-fit: contain; }
-/* Keep the content above the background wash, which would otherwise dim it. */
-.slide > :not(.bg) { position: relative; }
-
-/* The lineup */
-.head { height: 176px; }
-.kicker { font-size: 40px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); line-height: 44px; }
-.head h1 { font-size: 128px; line-height: 132px; letter-spacing: 2px; }
-
-.role { font-size: 30px; line-height: 36px; letter-spacing: 2px; }
-.why { font-weight: 600; }
-
-.ace {
-  position: relative; height: 440px; margin-top: 16px; border-radius: 36px;
-  background: var(--accent); color: var(--bg);
-  display: flex; align-items: center; overflow: hidden;
-  box-shadow: 0 18px 0 rgba(0,0,0,.35);
+.mu h1, .mu .event, .mu .name, .mu .vs, .mu .part, .mu .round, .mu .rule, .mu .champ,
+.mu .kicker, .mu .tile, .mu .ask, .mu .follow, .mu .blank, .mu .shadow b {
+  font-family: 'Anton', 'Rubik', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
-.ace .rays { position: absolute; left: 0; top: 0; width: 440px; height: 440px; border-radius: 50%;
-  background: repeating-conic-gradient(rgba(255,255,255,.34) 0 10deg, transparent 10deg 20deg);
-  -webkit-mask: radial-gradient(closest-side, #000 35%, transparent); mask: radial-gradient(closest-side, #000 35%, transparent); }
-.ace img { position: relative; width: 400px; height: 400px; margin-left: 12px; filter: drop-shadow(0 14px 0 rgba(0,0,0,.22)); }
-.ace .txt { position: relative; flex: 1; padding: 0 28px 0 8px; }
-.ace .role { display: inline-block; background: var(--bg); color: var(--accent); font-size: 40px; line-height: 60px; padding: 0 20px; border-radius: 10px; }
-.ace h2 { font-size: 88px; line-height: 96px; margin-top: 14px; letter-spacing: 1px; }
-.ace .why { font-size: 44px; line-height: 46px; margin-top: 8px; font-weight: 700; }
 
-.row { display: flex; gap: 16px; margin-top: 30px; }
-.card { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; border-radius: 26px; padding: 0 14px 0 10px; }
-.card .txt { flex: 1; min-width: 0; }
-.card .role { color: var(--accent); white-space: nowrap; letter-spacing: 1px; }
-.card h3 { letter-spacing: 1px; }
-.card .why { color: rgba(255,255,255,.88); }
+/* The backdrop is positioned, so lift the content above it. */
+.mu > :not(.bleed) { position: relative; z-index: 1; }
 
-.second .card { height: 236px; background: rgba(255,255,255,.10); border: 4px solid var(--accent); }
-.second img { width: 152px; height: 152px; }
-.second h3 { font-size: 46px; line-height: 54px; }
-.second .why { font-size: 36px; line-height: 38px; }
-
-.third { margin-top: 16px; }
-.third .card { height: 196px; background: rgba(255,255,255,.07); border: 3px solid rgba(255,255,255,.16); }
-.third img { width: 136px; height: 136px; }
-.third h3 { font-size: 40px; line-height: 48px; }
-.third .why { font-size: 33px; line-height: 35px; }
-
-/* The traitor: a paper notice, taped on crooked. */
-.traitor-wrap { flex: 1; display: flex; align-items: center; justify-content: center; }
-.traitor {
-  width: 776px; height: 172px; transform: rotate(-2deg);
-  background: #F6ECCF; color: #1B1410; border-radius: 6px;
-  display: flex; align-items: center; overflow: hidden;
-  box-shadow: 0 10px 0 rgba(0,0,0,.4);
+/* Backdrop: the slash runs through the middle of the safe box (y 840). */
+.mu .bg .half { position: absolute; inset: 0; }
+.mu .bg .top {
+  background:
+    radial-gradient(circle, rgba(255,255,255,.13) 3px, transparent 4px) 0 0 / 28px 28px,
+    linear-gradient(165deg, var(--a) 20%, var(--a2));
+  clip-path: polygon(0 0, 100% 0, 100% 764px, 0 904px);
 }
-.traitor .tape { align-self: stretch; width: 34px; background: repeating-linear-gradient(135deg, #1B1410 0 14px, #FFC400 14px 28px); }
-.traitor .txt { flex: 1; padding-left: 22px; }
-.traitor .role { color: #C8102E; }
-.traitor h3 { font-size: 54px; line-height: 60px; letter-spacing: 1px; }
-.traitor .why { font-size: 40px; line-height: 42px; font-weight: 700; }
-.traitor img { width: 148px; height: 148px; margin-right: 20px; transform: scaleX(-1) rotate(8deg); filter: grayscale(.35); }
+.mu .bg .bottom {
+  background:
+    radial-gradient(circle, rgba(0,0,0,.16) 3px, transparent 4px) 0 0 / 28px 28px,
+    linear-gradient(165deg, var(--b) 35%, var(--b2));
+  clip-path: polygon(0 936px, 100% 796px, 100% 100%, 0 100%);
+}
+.mu .bg .slash {
+  position: absolute; inset: 0;
+  background: var(--hi);
+  clip-path: polygon(0 914px, 100% 774px, 100% 786px, 0 926px);
+}
 
-/* Cover */
-.cover { align-items: flex-start; }
-.part { font-size: 40px; line-height: 64px; padding: 0 24px; border-radius: 12px; background: var(--accent); color: var(--bg); letter-spacing: 2px; }
-.cover h1 { font-size: 136px; line-height: 140px; margin-top: 26px; letter-spacing: 2px; }
-.cover h1 span { display: block; }
-.cover h1 span:last-child { color: var(--accent); font-size: 290px; line-height: 290px; }
-.cover .sub { font-size: 52px; line-height: 56px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; margin-top: 6px; }
-.stage { position: relative; align-self: stretch; height: 440px; margin-top: 10px; display: flex; justify-content: center; align-items: center; }
-.stage .rays { position: absolute; width: 440px; height: 440px; border-radius: 50%;
-  background: repeating-conic-gradient(color-mix(in srgb, var(--accent) 60%, transparent) 0 10deg, transparent 10deg 20deg);
-  -webkit-mask: radial-gradient(closest-side, #000 30%, transparent); mask: radial-gradient(closest-side, #000 30%, transparent); }
-.stage img { position: relative; width: 430px; height: 430px; filter: drop-shadow(0 16px 0 rgba(0,0,0,.35)); }
-.pills { align-self: stretch; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 12px; }
-.pill { font-size: 36px; line-height: 60px; padding: 0 20px; border-radius: 10px; letter-spacing: 1px; border: 3px solid var(--accent); color: var(--accent); }
-.pill.top { background: var(--accent); color: var(--bg); }
-.pill.odd { background: #F6ECCF; color: #C8102E; border-color: #F6ECCF; transform: rotate(-2deg); margin: 4px 12px 0; }
-.hook { align-self: stretch; text-align: center; font-size: 48px; line-height: 52px; font-weight: 700; margin-top: auto; }
+.mu .side { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.mu .side.b { justify-content: flex-end; }
 
-/* Closing */
-.closing { align-items: flex-start; }
-.closing h1 { font-size: 176px; line-height: 180px; letter-spacing: 2px; margin-top: 30px; }
-.closing h1 em { font-style: normal; color: var(--accent); }
-.closing .body { font-size: 60px; line-height: 66px; font-weight: 700; margin-top: 30px; }
-.closing .follow { font-size: 60px; line-height: 104px; padding: 0 36px; margin-top: 40px; border-radius: 16px; }
-.closing .traitor-wrap { align-self: stretch; }
-.closing .traitor { height: 250px; }
-.closing .traitor h3 { font-size: 76px; line-height: 84px; margin-top: 6px; }
-.closing .traitor img { width: 200px; height: 200px; }
+.mu .event {
+  align-self: flex-start;
+  font-size: 34px; line-height: 1; letter-spacing: 0.08em;
+  background: var(--ink); color: var(--hi);
+  padding: 10px 18px 12px;
+}
+
+.mu .vs {
+  flex: 0 0 150px;
+  display: flex; align-items: center; justify-content: center;
+}
+.mu .vs span {
+  width: 210px; height: 150px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 118px; line-height: 1; padding-bottom: 6px;
+  color: var(--ink); background: var(--hi);
+  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+}
+
+/* ---------- 02: the fight card ---------- */
+.card h1 { font-size: 150px; line-height: 1; white-space: nowrap; text-shadow: 6px 6px 0 var(--ink); }
+.card .side.a h1 { margin-top: 10px; }
+.card .side.b h1 { text-align: right; margin-top: 18px; }
+.card .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+.card .side.a .row { margin-top: 2px; }
+.card .fighter { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.card .art { width: 100%; height: 222px; display: flex; align-items: flex-end; justify-content: center; }
+.card .art img {
+  max-width: 100%; max-height: 100%; object-fit: contain;
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(8px 10px 0 rgba(0,0,0,.35));
+}
+.card figcaption { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.card .name {
+  font-size: 44px; line-height: 1; margin-top: 8px;
+  background: var(--ink); padding: 7px 16px 10px;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.card .why { text-wrap: balance; font-size: 31px; line-height: 1.12; font-weight: 700; margin-top: 8px; height: 70px; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+
+/* ---------- 03: the verdict ---------- */
+.mu .bg.dark .top { clip-path: none; background:
+  radial-gradient(circle, rgba(255,255,255,.05) 3px, transparent 4px) 0 0 / 28px 28px,
+  linear-gradient(100deg, var(--a2) 0%, var(--ink) 42%, var(--ink) 52%, var(--b2) 100%); }
+.mu .bg.dark .bottom { display: none; }
+.verdict header { display: flex; flex-direction: column; }
+.verdict .event { font-size: 32px; }
+.verdict h1 { font-size: 150px; line-height: 1.02; margin-top: 4px; white-space: nowrap; }
+.verdict .duels { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.verdict .duel {
+  height: 252px;
+  display: grid; grid-template-columns: 196px minmax(0, 1fr) 196px; align-items: center;
+  background: rgba(255,255,255,.07);
+  border: 4px solid rgba(255,255,255,.16);
+}
+.verdict .duel.win-a { background: linear-gradient(90deg, var(--a) 0%, rgba(91,33,214,.25) 45%, rgba(255,255,255,.05) 75%); border-color: var(--a); }
+.verdict .duel.win-b { background: linear-gradient(270deg, var(--b) 0%, rgba(240,71,26,.25) 45%, rgba(255,255,255,.05) 75%); border-color: var(--b); }
+.verdict .corner { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 8px; }
+.verdict .corner .art { width: 172px; height: 172px; display: flex; align-items: center; justify-content: center; }
+.verdict .corner img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.verdict .corner .name { font-size: 34px; line-height: 1; margin-top: 8px; }
+.verdict .corner.won img { filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff); }
+.verdict .corner.lost img { filter: grayscale(1) brightness(.95) contrast(.9); opacity: .8; }
+.verdict .corner.lost .name { color: rgba(255,255,255,.6); text-decoration: line-through; text-decoration-thickness: 3px; }
+.verdict .call { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 6px; }
+.verdict .round { font-size: 32px; line-height: 1; color: var(--hi); letter-spacing: 0.1em; }
+.verdict .rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; font-size: 46px; line-height: 1; white-space: nowrap; }
+.verdict .rule .type { font-weight: 400; padding: 6px 12px 9px; }
+.verdict .rule i { font-style: normal; font-size: 32px; }
+.verdict .call .why { text-wrap: balance; font-size: 30px; line-height: 1.15; font-weight: 500; margin-top: 12px; }
+
+.verdict .result { flex: 1; display: flex; flex-direction: column; margin-top: 14px; min-height: 0; }
+.verdict .score { display: grid; grid-template-columns: 1fr 1fr; }
+.verdict .tile { display: flex; align-items: center; justify-content: space-between; height: 112px; padding: 0 26px; }
+.verdict .tile.a { background: var(--a); }
+.verdict .tile.b { background: var(--b); }
+.verdict .tile em { font-style: normal; font-size: 60px; line-height: 1; }
+.verdict .tile strong { font-weight: 400; font-size: 96px; line-height: 1; }
+.verdict .win-b .tile.a, .verdict .win-a .tile.b { filter: saturate(.55) brightness(.6); }
+.verdict .banner {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--hi); color: var(--ink);
+}
+.verdict .kicker { font-size: 38px; line-height: 1; letter-spacing: 0.1em; }
+.verdict .champ { font-size: 132px; line-height: 1.02; white-space: nowrap; }
+
+/* ---------- 01: the cover ---------- */
+.cover .marks { display: flex; align-items: stretch; gap: 0; }
+.cover .part { font-size: 40px; line-height: 1; background: var(--hi); color: var(--ink); padding: 10px 18px 12px; }
+.cover .event { font-size: 40px; }
+.cover .pair { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 0; }
+.cover h1 { font-size: 196px; line-height: .98; text-shadow: 8px 8px 0 var(--ink); }
+.cover .side.b h1 { text-align: right; }
+.cover .shadow { position: relative; width: 370px; height: 370px; flex: 0 0 370px; display: flex; align-items: center; justify-content: center; }
+.cover .shadow img { max-width: 100%; max-height: 100%; object-fit: contain; filter: brightness(0) drop-shadow(0 0 0 var(--hi)) ; opacity: .92; }
+.cover .side.b .shadow img { transform: scaleX(-1); }
+.cover .shadow b { position: absolute; font-size: 170px; line-height: 1; color: var(--hi); }
+.cover .hook {
+  font-size: 44px; line-height: 1.15; font-weight: 700;
+  background: var(--ink); padding: 22px 28px 24px;
+  border-left: 14px solid var(--hi);
+}
+
+/* ---------- closing ---------- */
+.closing h1 { font-size: 106px; line-height: 1.02; margin-top: 12px; white-space: nowrap; text-shadow: 6px 6px 0 var(--ink); }
+.closing .blank {
+  flex: 1; margin: 22px 0; min-height: 0;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 44px;
+  border: 8px dashed rgba(255,255,255,.85);
+  background: rgba(0,0,0,.22);
+}
+.closing .blank b { font-weight: 400; font-size: 230px; line-height: 1; color: var(--hi); }
+.closing .blank span { font-size: 96px; line-height: 1; }
+.closing .side.b .blank { margin-top: 30px; }
+.closing .ask { font-size: 80px; line-height: 1.02; white-space: nowrap; text-shadow: 5px 5px 0 var(--ink); }
+.closing .follow {
+  font-size: 66px; line-height: 1; margin-top: 16px;
+  background: var(--hi); color: var(--ink); padding: 20px 26px 24px; text-align: center;
+}
 
 </style>
 <link rel="stylesheet" href="slides.css">
 </head>
 <body>
-<main class="slide closing" style="--bg:#140B33;--accent:#3DFFA2">
-  <div class="bleed bg"></div>
-  <h1>Who is on your <em>squad?</em></h1>
-  <div class="body">Comment what you are into and I will build your squad next.</div>
-  <div class="part follow">Follow for Part 2</div>
-  <div class="traitor-wrap"><div class="traitor"><div class="tape"></div><div class="txt">
-        <div class="role">The one that would betray you</div>
-        <h3>Still not sorry</h3>
-      </div><img src="../../sprites/electrode.png" alt="Electrode"></div></div>
+<main class="slide mu closing">
+  <div class="bleed bg">
+    <div class="half top"></div>
+    <div class="half bottom"></div>
+    <div class="slash"></div>
+  </div>
+  <section class="side a">
+    <p class="event">Next on the card</p>
+    <h1>Who fights next?</h1>
+    <div class="blank"><b>?</b><span>Your pick</span></div>
+  </section>
+  <div class="vs"><span>VS</span></div>
+  <section class="side b">
+    <div class="blank"><span>Your pick</span><b>?</b></div>
+    <p class="ask">Comment your matchup</p>
+    <p class="follow">Follow for the next fight</p>
+  </section>
 </main>
 </body>
 </html>

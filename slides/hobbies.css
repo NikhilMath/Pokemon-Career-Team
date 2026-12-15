@@ -1,0 +1,252 @@
+/* Styles for the Hobbies series' 1080x1920 slides: a squad lineup. Every
+ * slide is dark with one bright color of its own (--bg and --accent, set
+ * on the slide), and a team is five Pokémon with a role each, sized by how
+ * much they matter: the ace on a big panel in the slide's color, the
+ * starter and the legendary on two cards outlined in it, the tank and the
+ * wildcard on two smaller, plainer cards. Names and roles are set in
+ * Anton, the reasons in Barlow Condensed.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box (export.mjs checks this on every export):
+ * x 72–900, y 160–1520. Only decorative .bleed elements may cross it.
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:root {
+  --display: 'Anton', 'Rubik', sans-serif;
+  --text: 'Barlow Condensed', 'Rubik', sans-serif;
+}
+
+/* The safe box is 828 wide and 1360 tall. */
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 160px 180px 400px 72px;
+  background: var(--bg);
+  color: #fff;
+  font-family: var(--text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Decoration that may run under TikTok's UI. */
+.bleed { position: absolute; inset: 0; pointer-events: none; }
+.slide > *:not(.bleed) { position: relative; }
+
+/* The background: a glow in the slide's color behind the top half, thin
+ * diagonal lines, and a fade to black at the bottom, under the caption. */
+.bg {
+  background:
+    radial-gradient(900px 700px at 45% 30%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 3px, transparent 3px 46px);
+}
+/* Every slide page loads Rubik and the export checks that it arrived, but
+ * nothing here is set in it: one unseen character keeps it loaded. */
+.bg::before { content: '.'; font: 900 1px 'Rubik'; color: transparent; }
+.bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.55));
+}
+
+h1, h2, h3, .role, .pill, .part {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+img { display: block; object-fit: contain; }
+
+/* Rays behind the ace and the mascot, fading out toward the rim. */
+.rays {
+  position: absolute;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(closest-side, #000 35%, transparent);
+  mask: radial-gradient(closest-side, #000 35%, transparent);
+}
+
+/* ---------- Hobby slides ---------- */
+
+/* The hobby: a small line in the slide's color, then its name, huge. */
+.head { height: 176px; }
+.kicker {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+/* Names are one line each. A long one shrinks to fit: the template works
+ * out the size it fits at (--fit) and the normal size here is the cap. */
+.fit { white-space: nowrap; }
+.head h1 { font-size: min(128px, var(--fit)); line-height: 132px; letter-spacing: 2px; }
+
+.role { letter-spacing: 2px; white-space: nowrap; }
+.why { font-weight: 600; }
+
+/* The ace: the biggest thing on the slide, on a panel in the slide's
+ * color with the Pokémon in front of a burst of rays. */
+.ace {
+  height: 470px;
+  margin-top: 14px;
+  border-radius: 36px;
+  background: var(--accent);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 16px 0 rgba(0, 0, 0, 0.35);
+}
+.ace .rays {
+  left: 0;
+  top: -15px;
+  width: 500px;
+  height: 500px;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.34) 0 10deg, transparent 10deg 20deg);
+}
+.ace img {
+  position: relative;
+  flex: none;
+  width: 420px;
+  height: 420px;
+  margin-left: 26px;
+  filter: drop-shadow(0 14px 0 rgba(0, 0, 0, 0.22));
+}
+.ace .txt { position: relative; flex: 1; min-width: 0; padding: 0 24px 0 16px; }
+.ace .role {
+  display: inline-block;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 40px;
+  line-height: 60px;
+  padding: 0 20px;
+  border-radius: 10px;
+}
+.ace h2 { font-size: min(80px, var(--fit)); line-height: 88px; margin-top: 14px; letter-spacing: 1px; }
+/* The ace's reason may take two lines: keep them even. */
+.ace .why { font-size: 44px; line-height: 46px; margin-top: 8px; font-weight: 700; text-wrap: balance; }
+
+/* The other four, two to a row. Each card has its role on a tab that sits
+ * across its top edge, then the Pokémon, its name and why it is there. */
+.row { display: flex; gap: 16px; }
+.card {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 26px;
+  padding: 32px 12px 0;
+}
+.card .role {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  line-height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
+  letter-spacing: 1.5px;
+}
+.card img { filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.3)); }
+.card h3 { letter-spacing: 1px; }
+.card .why { color: rgba(255, 255, 255, 0.9); white-space: nowrap; }
+
+/* Second in line: the starter and the legendary, outlined in the slide's
+ * color with a filled tab. The top margin clears the ace's shadow and the
+ * half of the tab that sticks out. */
+.second { margin-top: 56px; }
+.second .card { height: 322px; background: rgba(255, 255, 255, 0.10); border: 4px solid var(--accent); }
+.second .role { background: var(--accent); color: var(--bg); }
+.second img { width: 340px; height: 172px; }
+.second h3 { font-size: min(48px, var(--fit)); line-height: 54px; margin-top: 6px; }
+.second .why { font-size: 34px; line-height: 38px; }
+
+/* Third: the tank and the wildcard, smaller and plainer. */
+.third { margin-top: 40px; }
+.third .card { height: 282px; background: rgba(255, 255, 255, 0.07); border: 3px solid rgba(255, 255, 255, 0.2); padding-top: 30px; }
+.third .role { background: var(--bg); color: var(--accent); border: 3px solid rgba(255, 255, 255, 0.2); line-height: 44px; top: -25px; }
+.third img { width: 340px; height: 146px; }
+.third h3 { font-size: min(42px, var(--fit)); line-height: 48px; margin-top: 6px; }
+.third .why { font-size: 32px; line-height: 36px; }
+
+/* ---------- Cover and closing slide ---------- */
+
+/* The part number, and the follow button on the closing slide. */
+.part {
+  align-self: flex-start;
+  font-size: 40px;
+  line-height: 64px;
+  padding: 0 24px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--bg);
+  letter-spacing: 2px;
+}
+
+/* The mascot in front of a burst of rays in the part's color. */
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.stage .rays {
+  width: 520px;
+  height: 520px;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--accent) 60%, transparent) 0 10deg, transparent 10deg 20deg);
+  -webkit-mask: radial-gradient(closest-side, #000 30%, transparent);
+  mask: radial-gradient(closest-side, #000 30%, transparent);
+}
+.stage img { position: relative; filter: drop-shadow(0 16px 0 rgba(0, 0, 0, 0.35)); }
+
+/* Cover: the title's last line is the big word, in the part's color. */
+.cover h1 { font-size: 136px; line-height: 140px; margin-top: 26px; letter-spacing: 2px; }
+.cover h1 span { display: block; white-space: nowrap; }
+.cover h1 span:last-child { color: var(--accent); font-size: 290px; line-height: 290px; }
+.cover .sub { font-size: 52px; line-height: 56px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; margin-top: 6px; }
+.cover .stage { margin: 14px 0; }
+.cover .stage img { width: 510px; height: 510px; }
+
+/* The five roles, the ace's filled in. */
+.pills { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.pill {
+  font-size: 36px;
+  line-height: 60px;
+  padding: 0 20px;
+  border-radius: 10px;
+  letter-spacing: 1px;
+  border: 3px solid var(--accent);
+  color: var(--accent);
+}
+.pill.top { background: var(--accent); color: var(--bg); }
+.hook { text-align: center; font-size: 48px; line-height: 52px; font-weight: 700; margin-top: 22px; }
+
+/* Closing: the question, what to comment, the follow button, the mascot. */
+.closing h1 { font-size: 176px; line-height: 180px; letter-spacing: 2px; margin-top: 16px; }
+.closing h1 em { font-style: normal; color: var(--accent); }
+.closing .body { font-size: 60px; line-height: 66px; font-weight: 700; margin-top: 26px; }
+.closing .follow { font-size: 60px; line-height: 104px; padding: 0 36px; margin-top: 36px; border-radius: 16px; }
+
+/* Under the button: the five roles in a column, the mascot beside them. */
+.closing .foot { flex: 1; min-height: 0; display: flex; align-items: center; margin-top: 24px; }
+.closing .pills { flex: none; flex-direction: column; align-items: flex-start; }
+.closing .stage { align-self: stretch; }
+.closing .stage .rays { width: 470px; height: 470px; }
+.closing .stage img { width: 440px; height: 440px; }

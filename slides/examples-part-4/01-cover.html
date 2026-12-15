@@ -3,127 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1080">
-<title>Trainer card (cover)</title>
+<title>Guess first (cover)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap" rel="stylesheet">
 <style>
 
-.slide { background: linear-gradient(180deg, var(--bg), var(--bg2)); color: #1B1730; }
-.table { background:
-    radial-gradient(ellipse 900px 700px at 45% 40%, rgba(255,255,255,.16), rgba(255,255,255,0) 70%),
-    repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, rgba(255,255,255,0) 2px 26px),
-    repeating-linear-gradient(-45deg, rgba(255,255,255,.035) 0 2px, rgba(255,255,255,0) 2px 26px); }
+.slide { background: var(--bg, #2A1458); color: #fff; }
+.stage { position: relative; width: 828px; height: 1360px; }
+.display { font-family: 'Bowlby One', 'Rubik', sans-serif; font-weight: 400; text-transform: uppercase; }
 
-/* The card: a foil border around cream card stock. */
-.tc { width: 100%; height: 100%; padding: 14px; border-radius: 46px; background: conic-gradient(from 200deg at 50% 50%, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4);
-  box-shadow: 0 30px 60px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.7); }
-.tc-in { height: 100%; border-radius: 34px; background: linear-gradient(170deg, #FFFDF6, #F3ECDA);
-  box-shadow: inset 0 0 0 3px rgba(27,23,48,.85); padding: 18px 28px 16px;
-  display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
-.lab { font-family: 'Chakra Petch', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+/* Backgrounds. Quiz night: a spotlight and big faint question marks. */
+.bg-quiz { background:
+  radial-gradient(ellipse 760px 900px at 486px 980px, rgba(255, 210, 63, .20), transparent 70%),
+  radial-gradient(ellipse 900px 700px at 486px 0, #4A1FA0, transparent 75%),
+  linear-gradient(#2A1458, #170A36); }
+.bg-quiz i { position: absolute; font-family: 'Bowlby One', sans-serif; font-style: normal; color: rgba(255, 255, 255, .055); line-height: 1; }
+/* The answer: sea, then sand, with a sun. */
+.bg-beach { background: linear-gradient(#18B7CE 0, #0E8FA8 34%, #0B7C96 73.2%, #F0CB80 73.25%, #E3AE5C 100%); }
+.bg-beach .sun { position: absolute; left: 700px; top: -150px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 233, 140, .9) 0 34%, rgba(255, 233, 140, .28) 34.5% 62%, rgba(255, 233, 140, .12) 62.5% 100%); }
+.bg-beach .foam { position: absolute; left: -40px; right: -40px; top: 1346px; height: 60px; background: radial-gradient(circle at 50% 100%, #F0CB80 0 29px, transparent 30px) 0 0 / 60px 60px repeat-x; border-bottom: 6px solid #F0CB80; }
 
-.tc-top { display: flex; justify-content: space-between; align-items: center; font-size: 30px; color: var(--accent); }
-.tc-top b { background: var(--accent); color: #fff; padding: 2px 14px 3px; border-radius: 10px; margin-left: 10px; }
+/* Top line: what round it is, and the part marker on the cover. */
+.kicker { position: absolute; left: 0; top: 0; height: 60px; padding: 0 26px; display: flex; align-items: center; border-radius: 30px; background: #FFD23F; color: #1B0B3C; font-weight: 900; font-size: 32px; letter-spacing: 3px; text-transform: uppercase; }
+.kicker.right { left: auto; right: 0; background: transparent; color: #FFD23F; border: 4px solid #FFD23F; }
 
-.tc-title { display: flex; flex-direction: column; }
-.tc-title .lab { font-size: 30px; color: #6B6580; }
-.tc-title h1 { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase;
-  font-size: var(--size, 124px); line-height: .9; letter-spacing: .005em; white-space: nowrap; }
+/* The question. */
+.question { position: absolute; left: 0; top: 80px; width: 828px; font-size: 104px; line-height: 1.04; white-space: nowrap; color: #fff; text-shadow: 0 8px 0 #12062B; }
+.question em { font-style: normal; color: #FFD23F; }
 
-/* The picture window. */
-.tc-art { position: relative; flex: 1 1 0; min-height: 0; border-radius: 18px; background: repeating-linear-gradient(115deg, rgba(255,255,255,.55) 0 3px, rgba(255,255,255,0) 3px 22px),
-    radial-gradient(circle at 18% 22%, rgba(255,255,255,.9) 0 60px, rgba(255,255,255,0) 220px),
-    linear-gradient(125deg, #F9A8D4 0%, #FDE68A 22%, #A7F3D0 44%, #93C5FD 66%, #C4B5FD 84%, #F9A8D4 100%);
-  box-shadow: inset 0 0 0 4px var(--accent), inset 0 0 0 8px rgba(255,255,255,.75); overflow: hidden; }
-.tc-art img { position: absolute; left: 50%; top: 8px; height: calc(100% - 80px); transform: translateX(-50%);
-  filter: drop-shadow(0 10px 0 rgba(27,23,48,.18)); }
-.tc-art .no { position: absolute; right: 22px; top: 6px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 64px; color: rgba(27,23,48,.3); }
-.tc-art .tag { position: absolute; left: 4px; top: 4px; background: var(--accent); color: #fff; font-size: 30px; padding: 4px 18px 6px 16px; border-radius: 14px 0 18px 0; }
-.tc-art figcaption { position: absolute; left: 4px; right: 4px; bottom: 4px; height: 68px; background: rgba(27,23,48,.92); color: #fff;
-  border-radius: 0 0 14px 14px; display: flex; align-items: center; gap: 16px; padding: 0 20px; font-size: 33px; font-weight: 500; white-space: nowrap; }
-.tc-art figcaption .lab { color: #FDE68A; font-size: 32px; }
+/* The answer, stamped. */
+.stamp { position: absolute; left: 74px; top: 74px; width: 680px; height: 240px; display: flex; flex-direction: column; justify-content: center; align-items: center; transform: rotate(-3deg); background: #FFF6DE; border: 10px solid #E8402F; border-radius: 22px; outline: 5px solid #FFF6DE; box-shadow: 0 16px 0 rgba(4, 50, 62, .35); color: #E8402F; font-size: 106px; line-height: .98; letter-spacing: 2px; }
 
-/* The other five, as rows. */
-.tc-team { list-style: none; display: flex; flex-direction: column; }
-.tc-team li { display: flex; align-items: center; gap: 18px; height: 76px; border-bottom: 2px solid rgba(27,23,48,.16); }
-.tc-team li:first-child { border-top: 2px solid rgba(27,23,48,.16); }
-.tc-team .chip { flex: none; width: 70px; height: 70px; border-radius: 50%; background: repeating-linear-gradient(115deg, rgba(255,255,255,.55) 0 3px, rgba(255,255,255,0) 3px 22px),
-    radial-gradient(circle at 18% 22%, rgba(255,255,255,.9) 0 60px, rgba(255,255,255,0) 220px),
-    linear-gradient(125deg, #F9A8D4 0%, #FDE68A 22%, #A7F3D0 44%, #93C5FD 66%, #C4B5FD 84%, #F9A8D4 100%); box-shadow: inset 0 0 0 3px var(--accent); display: grid; place-items: center; }
-.tc-team img { width: 66px; height: 66px; object-fit: contain; }
-.tc-team .who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.tc-team .lab { font-size: 30px; line-height: 1.05; color: var(--accent); }
-.tc-team .why { font-size: 34px; line-height: 1.1; font-weight: 500; white-space: nowrap; }
-.tc-team .no { flex: none; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 56px; color: rgba(27,23,48,.16); }
+/* Hints. */
+/* Same boxes in the same places on both slides: a "?" dot on the question
+   turns into a tick on the answer. The dashed line is an outline so it
+   takes no room. */
+.hints { position: absolute; left: 0; top: 350px; width: 828px; height: 164px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 16px 14px; }
+.hint { height: 72px; padding: 0 20px 0 14px; display: flex; align-items: center; gap: 10px; border-radius: 36px; outline: 4px dashed rgba(255, 255, 255, .65); outline-offset: -4px; font-weight: 700; font-size: 31px; white-space: nowrap; }
+.reveal .hint { outline: 0; background: #06566A; }
+.tick { width: 32px; height: 32px; border-radius: 50%; background: #FFD23F; position: relative; flex: none; }
+.tick.unknown { display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 900; font-size: 24px; line-height: 1; color: #1B0B3C; }
+.reveal .tick::after { content: ''; position: absolute; left: 11px; top: 5px; width: 8px; height: 16px; border: solid #06566A; border-width: 0 5px 5px 0; transform: rotate(42deg); }
 
-/* Signature move. */
-.tc-move { display: flex; align-items: center; gap: 18px; background: var(--accent); color: #fff; border-radius: 16px; padding: 10px 22px 12px; }
-.tc-move .txt { flex: 1; min-width: 0; }
-.tc-move .lab { font-size: 30px; color: #FDE68A; }
-.tc-move .lab span { color: #fff; }
-.tc-move p { font-size: 32px; line-height: 1.15; font-weight: 500; white-space: nowrap; }
-.tc-move .pow { flex: none; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 92px; line-height: 1; }
+/* The team: three across, two down, the same on both slides. */
+.team { position: absolute; left: 0; top: 536px; width: 828px; display: grid; grid-template-columns: repeat(3, 264px); grid-auto-rows: 326px; gap: 22px 18px; }
+.cell { position: relative; }
+.card { position: absolute; left: 0; top: 0; width: 264px; height: 260px; border-radius: 28px; background: rgba(255, 255, 255, .09); border: 4px solid rgba(255, 210, 63, .85); }
+.reveal .card { background: rgba(255, 255, 255, .30); border-color: #fff; }
+.cell img { position: absolute; left: 22px; top: 12px; width: 220px; height: 220px; object-fit: contain; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .35)); }
+.tag { position: absolute; left: 12px; top: 232px; width: 240px; height: 88px; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 18px; font-weight: 900; font-size: 31px; line-height: 1.1; padding: 0 10px; }
+.tag.hidden { background: #FFD23F; color: #1B0B3C; font-family: 'Bowlby One', sans-serif; font-weight: 400; font-size: 60px; box-shadow: 0 6px 0 #12062B; }
+.tag.reason { background: #fff; color: #0A4A5C; box-shadow: 0 6px 0 rgba(4, 50, 62, .45); }
 
-/* Weakness, catch rate, badge. */
-.tc-stats { display: grid; grid-template-columns: 1fr 270px; grid-template-rows: 1fr 1fr; gap: 10px 12px; }
-.tc-stats > div { border: 3px solid rgba(27,23,48,.85); border-radius: 16px; padding: 6px 16px 9px; background: rgba(255,255,255,.6); }
-.tc-stats .lab { display: block; font-size: 30px; line-height: 1.15; color: var(--accent); }
-.tc-stats p { font-size: 32px; line-height: 1.15; font-weight: 700; white-space: nowrap; }
-.tc-stats .catch { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.tc-stats .catch p { font-size: 30px; font-weight: 500; }
-.tc-stats .big { flex: none; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 78px; line-height: .9; }
-.tc-stats .badge { grid-column: 2; grid-row: 1 / 3; padding: 8px 6px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: repeating-linear-gradient(115deg, rgba(255,255,255,.55) 0 3px, rgba(255,255,255,0) 3px 22px),
-    radial-gradient(circle at 18% 22%, rgba(255,255,255,.9) 0 60px, rgba(255,255,255,0) 220px),
-    linear-gradient(125deg, #F9A8D4 0%, #FDE68A 22%, #A7F3D0 44%, #93C5FD 66%, #C4B5FD 84%, #F9A8D4 100%); text-align: center; }
-.tc-stats .badge svg { width: 104px; height: 104px; display: block; }
-.tc-stats .badge p { font-size: 30px; line-height: 1.05; white-space: normal; }
+/* Bottom line: the countdown, or the ask. */
+.foot { position: absolute; left: 0; top: 1248px; width: 828px; height: 112px; display: flex; align-items: center; gap: 16px; }
+.count { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Bowlby One', sans-serif; font-size: 58px; flex: none; border: 6px solid #FFD23F; color: #FFD23F; }
+.count.c2 { background: rgba(255, 210, 63, .28); }
+.count.c1 { background: #FFD23F; color: #1B0B3C; }
+.next { margin-left: 10px; font-weight: 900; font-size: 38px; line-height: 1.12; text-wrap: balance; }
+.arrow { margin-left: auto; margin-right: 14px; width: 34px; height: 34px; border: solid #FFD23F; border-width: 10px 10px 0 0; transform: rotate(45deg); flex: none; }
+.reveal .foot { justify-content: center; }
+.ask { height: 88px; padding: 0 34px; display: flex; align-items: center; border-radius: 44px; background: #0A4A5C; color: #fff; font-weight: 900; font-size: 36px; box-shadow: 0 6px 0 rgba(4, 50, 62, .35); }
 
-.tc-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.tc-foot i { font-size: 30px; color: #4A4560; white-space: nowrap; }
+/* Cover. */
+.cover .title { position: absolute; left: 0; top: 82px; width: 828px; font-size: 138px; line-height: 1.1; color: #fff; text-shadow: 0 10px 0 #12062B; }
+.cover .title span { display: block; white-space: nowrap; }
+/* Room for the accent on the E of Pokémon. */
+.cover .title span:nth-child(2) { margin-top: 30px; }
+.cover .title span:last-child { color: #FFD23F; }
+.cover .ring { position: absolute; left: 134px; top: 590px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 210, 63, .95) 0 58%, rgba(255, 210, 63, .35) 58.5% 100%); }
+.cover .mascot { position: absolute; left: 174px; top: 610px; width: 480px; height: 480px; object-fit: contain; filter: drop-shadow(0 16px 10px rgba(0, 0, 0, .4)); }
+.cover .q { position: absolute; width: 132px; height: 132px; border-radius: 30px; background: #fff; color: #2A1458; display: flex; align-items: center; justify-content: center; font-size: 96px; box-shadow: 0 10px 0 #12062B; }
+.cover .hook { position: absolute; left: 0; top: 1196px; width: 828px; height: 164px; padding: 0 40px; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 34px; background: #fff; color: #1B0B3C; font-weight: 900; font-size: 46px; line-height: 1.15; box-shadow: 0 10px 0 #12062B; }
 
-/* Cover: a face-down card. */
-.cover, .closing { color: #fff; display: flex; flex-direction: column; }
-.cv-top { display: flex; align-items: center; gap: 18px; font-size: 34px; color: #FDE68A; }
-.cv-top b { background: conic-gradient(from 200deg at 50% 50%, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4); color: #1B1730; padding: 6px 20px 8px; border-radius: 12px; }
-.cover h1 { margin-top: 26px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 140px; line-height: .88; }
-.cover h1 span { display: block; white-space: nowrap; }
-.cover h1 span:last-child { background: linear-gradient(100deg, #F9A8D4, #FDE68A 30%, #A7F3D0 55%, #93C5FD 80%, #C4B5FD); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.cv-stage { flex: 1; min-height: 0; display: grid; place-items: center; }
-.mystery { width: 520px; height: 720px; padding: 12px; border-radius: 36px; background: conic-gradient(from 200deg at 50% 50%, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4); transform: rotate(-5deg); box-shadow: 0 30px 60px rgba(0,0,0,.6); }
-.mystery-in { height: 100%; border-radius: 26px; background: repeating-linear-gradient(115deg, rgba(255,255,255,.55) 0 3px, rgba(255,255,255,0) 3px 22px),
-    radial-gradient(circle at 18% 22%, rgba(255,255,255,.9) 0 60px, rgba(255,255,255,0) 220px),
-    linear-gradient(125deg, #F9A8D4 0%, #FDE68A 22%, #A7F3D0 44%, #93C5FD 66%, #C4B5FD 84%, #F9A8D4 100%); box-shadow: inset 0 0 0 3px rgba(27,23,48,.85); display: flex; flex-direction: column; align-items: center; padding: 22px 26px; gap: 12px; color: #1B1730; }
-.mystery .lab { font-size: 30px; align-self: stretch; display: flex; justify-content: space-between; }
-.mystery .q { flex: 1; display: grid; place-items: center; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 430px; line-height: .8; color: #1B1730; }
-.mystery .bar { align-self: stretch; height: 30px; border-radius: 8px; background: rgba(27,23,48,.88); }
-.mystery .bar.s { width: 62%; align-self: flex-start; }
-.cv-hook { font-size: 44px; white-space: nowrap; line-height: 1.2; font-weight: 700; }
-
-/* Closing: an empty slot for your card. */
-.closing h1 { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 158px; line-height: .88; }
-.closing h1 span { display: block; white-space: nowrap; }
-.slot { width: 460px; height: 620px; border-radius: 36px; border: 6px dashed rgba(255,255,255,.7); transform: rotate(4deg); display: grid; place-items: center; text-align: center; font-size: 58px; line-height: 1.1; color: #FDE68A; background: rgba(255,255,255,.06); padding: 30px; }
-.cl-lines { font-size: 52px; line-height: 1.15; font-weight: 700; }
-.cl-follow { margin-top: 26px; align-self: flex-start; background: conic-gradient(from 200deg at 50% 50%, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4); color: #1B1730; font-size: 48px; padding: 12px 34px 16px; border-radius: 18px; }
+/* Closing. */
+.closing .title { position: absolute; left: 0; top: 96px; width: 828px; font-size: 124px; line-height: 1; color: #fff; text-shadow: 0 10px 0 #12062B; }
+.closing .title em { font-style: normal; color: #FFD23F; }
+.closing .row { position: absolute; left: 0; top: 400px; width: 828px; display: grid; grid-template-columns: repeat(3, 264px); gap: 18px; }
+.closing .mini { height: 264px; border-radius: 28px; border: 4px solid rgba(255, 210, 63, .85); background: rgba(255, 255, 255, .09); display: flex; align-items: center; justify-content: center; font-size: 170px; color: #FFD23F; text-shadow: 0 8px 0 #12062B; }
+.closing .steps { position: absolute; left: 0; top: 716px; width: 828px; display: grid; gap: 26px; }
+.closing .step { height: 296px; padding: 0 44px; border-radius: 34px; background: #fff; color: #1B0B3C; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 10px 0 #12062B; }
+.closing .step b { font-family: 'Bowlby One', sans-serif; font-weight: 400; text-transform: uppercase; font-size: 92px; line-height: 1.05; color: #5B21D6; }
+.closing .step span { font-weight: 700; font-size: 46px; line-height: 1.15; }
+.closing .step:last-child { background: #FFD23F; }
 
 </style>
 <link rel="stylesheet" href="slides.css">
 </head>
 <body>
-<main class="slide cover" style="--bg:#17133A;--bg2:#060414;">
-  <div class="bleed table"></div>
-  <p class="cv-top lab"><b>Part 1</b><span>Trainer cards</span></p>
-  <h1><span>What’s your</span><span>trainer card?</span></h1>
-  <div class="cv-stage">
-    <div class="mystery"><div class="mystery-in">
-      <p class="lab"><span>Trainer class</span><span>No. ????</span></p>
-      <p class="q">?</p>
-      <span class="bar"></span><span class="bar s"></span>
-    </div></div>
+<main class="slide cover" style="--bg:#2A1458">
+  <div class="bleed bg-quiz"><i style="left:-40px;top:40px;font-size:520px;transform:rotate(-14deg)">?</i><i style="left:760px;top:300px;font-size:420px;transform:rotate(12deg)">?</i><i style="left:-70px;top:900px;font-size:460px;transform:rotate(10deg)">?</i><i style="left:800px;top:1040px;font-size:520px;transform:rotate(-10deg)">?</i><i style="left:240px;top:1540px;font-size:420px;transform:rotate(8deg)">?</i><i style="left:700px;top:1620px;font-size:300px;transform:rotate(-16deg)">?</i></div>
+  <div class="stage">
+    <div class="kicker">Guess the team</div>
+    <div class="kicker right">Part 1</div>
+    <h1 class="title display"><span>Whose</span><span>Pokémon</span><span>team?</span></h1>
+    <div class="ring"></div>
+    <img class="mascot" src="../../sprites/psyduck.png" alt="Psyduck">
+    <div class="q display" style="left:20px;top:640px;transform:rotate(-10deg)">?</div>
+    <div class="q display" style="left:676px;top:700px;transform:rotate(9deg)">?</div>
+    <div class="q display" style="left:60px;top:980px;transform:rotate(7deg)">?</div>
+    <p class="hook">Six Pokémon, four hints. Guess before you swipe.</p>
   </div>
-  <p class="cv-hook">Your personality picks the team.</p>
 </main>
 </body>
 </html>

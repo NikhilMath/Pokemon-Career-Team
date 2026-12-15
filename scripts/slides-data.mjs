@@ -36,12 +36,13 @@ import attackers1 from './attackers/part-1.mjs';
 import attackers2 from './attackers/part-2.mjs';
 import cities1 from './cities/part-1.mjs';
 import cities2 from './cities/part-2.mjs';
+import hobbies1 from './hobbies/part-1.mjs';
+import hogwarts1 from './hogwarts/part-1.mjs';
 import examples1 from './examples/part-1.mjs';
 import examples2 from './examples/part-2.mjs';
 import examples3 from './examples/part-3.mjs';
 import examples4 from './examples/part-4.mjs';
 import examples5 from './examples/part-5.mjs';
-import examples6 from './examples/part-6.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
@@ -66,6 +67,37 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
   {
+    // All four houses in one part: each house's common-room wall, with the
+    // team as framed portraits and the one legendary in the grand frame.
+    id: 'hogwarts',
+    group: 'into',
+    name: 'Hogwarts Houses',
+    title: 'Your Hogwarts house’s Pokémon team',
+    template: 'hogwarts',
+    css: 'hogwarts.css',
+    src: 'scripts/hogwarts',
+    prefix: 'hogwarts-part-',
+    special: true,
+    total: 1,
+    parts: [hogwarts1],
+  },
+  {
+    // Hobbies, 10 a part. A team here is a squad of five with a role each
+    // (ace, starter, legendary, tank, wildcard) instead of six equals.
+    id: 'hobbies',
+    group: 'into',
+    name: 'Hobbies',
+    title: 'Your hobby’s Pokémon squad',
+    template: 'hobbies',
+    css: 'hobbies.css',
+    src: 'scripts/hobbies',
+    prefix: 'hobbies-part-',
+    size: 10,
+    special: true,
+    parts: [hobbies1],
+    upcoming: 'Next up: the hobbies people comment.',
+  },
+  {
     // Not for posting: one part per slide or video format, to see what a
     // format looks like before a real series uses it. Each part names its
     // `format`, drawn by scripts/templates/examples/<format>.mjs.
@@ -78,7 +110,7 @@ const SERIES_LIST = [
     src: 'scripts/examples',
     prefix: 'examples-part-',
     test: true,
-    parts: [examples1, examples2, examples3, examples4, examples5, examples6],
+    parts: [examples1, examples2, examples3, examples4, examples5],
   },
   {
     // US cities, 10 a part: Part 1 was big cities drawn at random, Part 2
@@ -225,9 +257,10 @@ export const GROUPS = {
 // its template, styles and first part, and delete it here. `note` is an
 // optional line under the name.
 export const PLANNED = [
-  { name: 'Hogwarts Houses', group: 'into' },
   { name: 'Car Make', group: 'into' },
-  { name: 'NFL Team', group: 'into' },
+  // The user's call (2026-12-14): the matchup format, rivals against each
+  // other (Cowboys vs Eagles is the example in Testing / Examples Part 2).
+  { name: 'NFL Team', group: 'into', note: 'Matchups: rivals fight each other' },
   { name: 'Starbucks Order', group: 'into' },
   { name: 'Music Genre', group: 'into' },
   { name: 'Favorite Holiday', group: 'into' },
@@ -237,8 +270,8 @@ export const PLANNED = [
 ];
 
 // Each part learns its number, slug and series, and its slides (`items`:
-// jobs, signs, months, majors, states, cities, birthdays, animals or raid
-// teams) get a common `label` for the site.
+// jobs, signs, months, majors, states, cities, birthdays, animals, hobbies
+// or raid teams) get a common `label` for the site.
 export const SERIES = [...SERIES_LIST].sort((a, b) => a.name.localeCompare(b.name)).map((s) => {
   const series = { ...s, group: GROUPS[s.group] ? s.group : 'other' };
   series.parts = s.parts.map((p, i) => ({
@@ -247,7 +280,7 @@ export const SERIES = [...SERIES_LIST].sort((a, b) => a.name.localeCompare(b.nam
     slug: `${s.prefix}${i + 1}`,
     src: `${s.src}/part-${i + 1}.mjs`,
     series,
-    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.cities ?? p.birthdays ?? p.animals ?? p.teams ?? p.slides ?? []).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.city ?? it.state ?? it.date ?? it.animal ?? it.group ?? it.name })),
+    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.cities ?? p.birthdays ?? p.animals ?? p.hobbies ?? p.teams ?? p.slides ?? p.houses ?? []).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.city ?? it.state ?? it.date ?? it.animal ?? it.hobby ?? it.group ?? it.name ?? it.house })),
   }));
   return series;
 });

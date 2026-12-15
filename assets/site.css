@@ -221,6 +221,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 900;
 }
 
+/* Made, but not on TikTok yet. */
+.unposted {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border: 1px solid #38BDF8;
+  border-radius: 999px;
+  color: #7DD3FC;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.intro .unposted { margin-top: 14px; font-size: 13px; }
+
 /* Yield sign on a series or part that isn't finished yet. */
 .wip { flex: none; width: 16px; height: 15px; vertical-align: -2px; }
 .part-n .wip, .pill .wip { width: 13px; height: 12px; margin-left: 2px; }
@@ -635,6 +652,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   /* Slides on the first screen: a shorter header on a part's page. */
   .page-part .intro { padding: 16px 20px 16px; }
   .page-part .intro .bars, .page-part .intro > p:not(.eyebrow) { display: none; }
+  .page-part .intro .unposted { margin-top: 8px; font-size: 11px; }
   .page-part .intro .eyebrow { margin-top: 0; font-size: 12px; }
   .page-part .intro h1 { margin-top: 4px; font-size: 26px; }
   .page-part .intro .actions { margin-top: 12px; }

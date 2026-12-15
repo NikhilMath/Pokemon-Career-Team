@@ -10,9 +10,9 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 Search (the button at the top of every page, or press `/`) looks through every series, part and everything covered, plus the planned series; a result for one item opens its part on that slide (`cities-part-2.html#03-boise`). `covered.html` lists everything every series has covered on one page.
 
-**Planned series** are ideas with nothing made yet. They're a list of names in `PLANNED` in `scripts/slides-data.mjs` and show as dashed cards under Planned on the home page, so they don't get forgotten: Hogwarts Houses, Car Make, NFL Team, Starbucks Order, Music Genre, Favorite Holiday, Premier League club, Love Language and Birth order.
+**Planned series** are ideas with nothing made yet. They're a list of names in `PLANNED` in `scripts/slides-data.mjs` and show as dashed cards under Planned on the home page, so they don't get forgotten: Car Make, NFL Team, Starbucks Order, Music Genre, Favorite Holiday, Premier League club, Love Language and Birth order. (Hogwarts Houses started here and is now a series.)
 
-**Rule for every series** (from college majors and birth months on; zodiac and careers Parts 1 and 2 are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays or animals are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
+**Rule for every series** (from college majors and birth months on; zodiac and careers Parts 1 and 2 are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays, animals or hobbies are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
 
 ### Testing / Examples (not for posting)
 
@@ -21,13 +21,34 @@ One part per format, to see what a format looks like before a real series uses i
 | Part | Format | What it is |
 | --- | --- | --- |
 | 1 | Reveal video | One team shown as silhouettes, then revealed one Pokémon a slide. Its video cuts instead of swiping, so it plays as a reveal |
-| 2 | Team with roles | Your ace, starter, legendary, tank, wildcard, and the one that would betray you, sized by rank |
-| 3 | Matchup | Two sides head to head on a fight card, then a verdict decided by type advantage |
-| 4 | Trainer card | A collectible card per personality: partner, team, signature move, weakness, catch rate and a badge |
-| 5 | Guess first | A team with only hints, then the answer on the next slide |
-| 6 | One evolving partner | One evolution line that grows up with you, in three stages |
+| 2 | Matchup | Two sides head to head on a fight card, then a verdict decided by type advantage |
+| 3 | Trainer card | A collectible card per personality: partner, team, signature move, weakness, catch rate and a badge |
+| 4 | Guess first | A team with only hints, then the answer on the next slide |
+| 5 | One evolving partner | One evolution line that grows up with you, in three stages |
+
+The team-with-roles format started here and became the Hobbies series.
 
 `node scripts/tools/preview-example.mjs <n> <png folder>` draws one of these parts on its own while working on it. A part can set how its video plays with `video` (`transition`, `swipe`, `cover`, `item`, `closing`) and hold one slide longer with `hold`; see `scripts/video.mjs`.
+
+### Hobbies
+
+"Your Pokémon squad based on your hobby", 10 hobbies a part; after Part 1, the hobbies people comment. Unlike every other series (six equals in a grid), a team is a squad of five with a role each, and the slide sizes them by it: **your ace** on a big panel in the slide's color with rays behind it, **your starter** and **your legendary** on two cards outlined in that color, **the tank** and **the wildcard** on two smaller, plainer cards. Each card has its role on a tab across its top edge, and every Pokémon has a few words under its name on why it's there. Every slide is dark with one bright color of its own, so the ten look different as you swipe. The cover lists the five roles under a mascot that's on no team; the closing slide lists them again beside it. Names and roles are set in Anton, reasons in Barlow Condensed.
+
+The format started in Testing / Examples with a sixth slot along the bottom. That was dropped: there are five roles, and the ace panel and the four cards fill the slide.
+
+| Part | Hobbies |
+| --- | --- |
+| 1 (made, not on TikTok yet) | Gaming, Working out, Reading, Cooking, Hiking, Fishing, Photography, Gardening, Drawing, Dancing |
+
+A team member is `[name, [types], role, reason]` with one each of `ace`, `starter`, `legendary`, `tank` and `wildcard`; the build stops if a role is missing or doubled. Music genres, cars, sports teams, coffee orders and holidays are kept for their own planned series. A part marked `unposted: true` says "Not on TikTok yet" on the site: remove the line once it's posted.
+
+### Hogwarts Houses (1 part)
+
+"Your Hogwarts house's Pokémon team", all four houses in one part: Gryffindor, Slytherin, Hufflepuff, Ravenclaw. A portrait gallery: each slide is that house's common-room wall in its colors (Gryffindor's hearth and floating candles, Slytherin's dungeon lanterns and lake windows, Hufflepuff's cellar barrels and vines, Ravenclaw's starry tower window), with the six Pokémon as framed portraits and a nameplate saying why each is there. The one legendary or mythical on each team hangs in the grand frame marked House legend. No team has two Pokémon from one evolution line, and no Pokémon is on two houses. The shields and banners are original drawings, not the official crests. House names are set in Cinzel Decorative.
+
+| Part | Houses |
+| --- | --- |
+| 1 | Gryffindor, Slytherin, Hufflepuff, Ravenclaw |
 
 ### Pokémon GO best attacking team
 
@@ -143,11 +164,12 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `scripts/birthdays/part-<n>.mjs` | One birthdays part: dates, cake colors, teams (with the reason for each Pokémon), cover and TikTok copy |
 | `scripts/cities/part-<n>.mjs` | One cities part: cities, teams (a short sentence on why for each Pokémon), line color, map point, metro population, nickname, cover and TikTok copy |
 | `scripts/states/part-<n>.mjs` | One US-states part: states, teams (with the reason for each Pokémon), slide and plate colors, nicknames, cover and TikTok copy |
+| `scripts/hobbies/part-<n>.mjs` | One hobbies part: hobbies, squads of five (each Pokémon's role and the reason for it), each slide's background and bright color, cover and TikTok copy |
 | `scripts/attackers/part-<n>.mjs` | One Pokémon GO part: its type, five teams, cover and TikTok copy. Each attacker's moves and damage are in a file per type (`fire.mjs`) |
 | `scripts/slides-data.mjs` | Every series and its parts, each series' theme (`group`), the planned series (`PLANNED`), plus shared icons |
-| `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons; `majors.mjs`; `states.mjs`, with every state's outline in `state-shapes.mjs`; `birthdays.mjs`, which works out each date's sign, birthstone and day of the year) |
-| `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`, `slides/birthdays.css`) |
-| `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers, `zodiac-part-<n>`, `months-part-<n>`, `majors-part-<n>`, `states-part-<n>` and `birthdays-part-<n>` |
+| `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons; `majors.mjs`; `states.mjs`, with every state's outline in `state-shapes.mjs`; `birthdays.mjs`, which works out each date's sign, birthstone and day of the year; `hobbies.mjs`, which places a squad by role) |
+| `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`, `slides/birthdays.css`, `slides/hobbies.css`) |
+| `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers, `zodiac-part-<n>`, `months-part-<n>`, `majors-part-<n>`, `states-part-<n>`, `birthdays-part-<n>` and `hobbies-part-<n>` |
 | `sprites/*.png` | PokéAPI artwork, one per Pokémon (`porygon-z.png`, `sirfetchd.png`, …) |
 | `photos/part-<n>/*.jpg` | Careers Parts 1 and 2's job photos from [Pexels](https://www.pexels.com) (free to use). Later parts use a reason under each Pokémon instead |
 | `index.html`, `series-<id>.html`, `<slug>.html`, `covered.html` | The website (generated): the home page, one page per series, one per part, and everything covered on one page |

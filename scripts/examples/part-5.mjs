@@ -1,98 +1,88 @@
-// Testing / Examples Part 5: the "guess" format.
+// Testing / Examples Part 5: the "evolve" format.
 //
-// Guess first, answer second. One slide shows a team of six with no label
-// and asks "Whose team is this?", with a few hints and a 3-2-1 countdown.
-// The next slide is the same team in the same places, with the answer
-// stamped across the top and the reason for each Pokémon filled in.
+// Instead of a team of six, each slide is ONE partner that grows up with
+// you: a three-stage evolution line tells a story over time (day one, six
+// months in, five years in). Every stage has its own label, a level, the
+// Pokémon and a one-line caption, and the arrow between two stages says
+// what happened in between. Two slides here to show the range: going to the
+// gym, and learning to cook.
 //
-// A real series in this format would run several pairs of slides (mystery,
-// answer, mystery, answer...). This example has one pair. The answer here
-// is beach lovers; nothing on the cover, the mystery slide, the slide names
-// or the caption says so.
+// A slide is:
+//   file, name     the slide's file and the label the site shows
+//   subject        the big title on the slide
+//   bg, bg2        background, top and bottom
+//   accent, ink    the highlight colour and the text colour that sits on it
+//   team           the three stages in order, each
+//                  [Pokémon, [types], stage label, level, caption, what
+//                  happened before this stage (on the arrow; none on the first)]
 //
-// Both slides use the same TEAM list, so the Pokémon can't move between
-// the question and the answer. Each entry is [name, [types], reason]; the
-// reason is only drawn on the answer slide.
-
-const TEAM = [
-  ['Palossand', ['Ghost', 'Ground'], 'Sandcastle builder'],
-  ['Exeggutor', ['Grass', 'Psychic'], 'Palm tree shade'],
-  ['Wingull', ['Water', 'Flying'], 'Steals your fries'],
-  ['Kingler', ['Water'], 'Rock pool crab'],
-  ['Lapras', ['Water', 'Ice'], 'Floats all day'],
-  ['Slowpoke', ['Water', 'Psychic'], 'Naps on the towel'],
-];
-
-// Hints tease the kind of person without naming the place. The answer
-// slide shows them again, ticked off.
-const HINTS = [
-  'Lives for summer',
-  'Never wears real shoes',
-  'Always a bit sunburnt',
-  'Checks the forecast',
-];
+// The gym line is Larvitar, Pupitar, Tyranitar and not Machop, Machoke,
+// Machamp, because sprites/ has no Machoke artwork (and Pupitar, a shell
+// that can't move its arms, is the better joke for month six anyway).
 
 export default {
   // On the site, a part of this series is named after its format.
-  title: 'Guess first',
-  format: 'guess',
+  title: 'One evolving partner',
+  format: 'evolve',
+  // The whole idea is one evolution line, so the no-shared-line rule is off.
+  oneLine: true,
 
-  // The caption doesn't name the answer either.
+  // Nothing here names a subject or a Pokémon: people should swipe.
   tiktok: {
-    title: 'Guess whose Pokémon team this is, Part 1',
-    description: `Six Pokémon and four hints. Guess who the team belongs to before you swipe to the answer.
+    title: 'Your Pokémon partner evolves with you, Part 1',
+    description: `One partner, three stages: day one, six months in and five years in. Swipe to see which stage you are at.
 
-Did you get it? Comment your guess, and tell me whose team I should hide next. Follow for Part 2.`,
+What should evolve next? Comment a hobby, a job or a habit and follow for Part 2.`,
   },
 
-  // Psyduck, the confused one, is the mascot: it is not on any team. The
-  // marker says Part 1 because this is what a first cover of the series
-  // would look like (the example itself is Part 5 of Testing / Examples).
+  // The cover shows the best-known evolution line, which is in none of the
+  // slides, so it explains the format without giving a slide away.
   cover: {
     file: '01-cover',
-    bg: '#2A1458',
-    pokemon: 'Psyduck',
-    kicker: 'Guess the team',
+    bg: '#1B1464', bg2: '#0A0730',
+    accent: '#FFD23F', ink: '#1B1464',
     part: 'Part 1',
-    lines: ['Whose', 'Pokémon', 'team?'],
-    hook: 'Six Pokémon, four hints. Guess before you swipe.',
+    kicker: 'One partner. Three stages.',
+    lines: ['Your', 'partner', 'evolves', 'with you'],
+    line: [['Pichu', 'Lv. 1'], ['Pikachu', 'Lv. 30'], ['Raichu', 'Lv. 99']],
+    say: 'What? Your partner is evolving!',
+    hook: 'Day one or five years in: which stage are you?',
   },
 
   slides: [
     {
-      file: '02-mystery-team',
-      name: 'Mystery team',
-      bg: '#2A1458',
-      kicker: 'Round 1',
-      question: ['Whose team', 'is this?'],
-      hints: HINTS,
-      next: 'Answer on the next slide',
-      team: TEAM,
+      file: '02-gym',
+      name: 'Going to the gym',
+      subject: 'Going to the gym',
+      bg: '#2B3A55', bg2: '#0E1422',
+      accent: '#C6FF3D', ink: '#0E1422',
+      team: [
+        ['Larvitar', ['Rock', 'Ground'], 'Day one', 5, 'Tiny. Eats a mountain of snacks "for the gains".'],
+        ['Pupitar', ['Rock', 'Ground'], 'Six months in', 30, 'So sore it cannot lift its arms. Calls it a bulk.', '180 protein shakes later'],
+        ['Tyranitar', ['Rock', 'Dark'], 'Five years in', 55, 'Turns sideways to fit through doors. Never skips leg day.', 'One new wardrobe later'],
+      ],
     },
     {
-      file: '03-the-answer',
-      name: 'The answer',
-      bg: '#0E8FA8',
-      reveal: true,
-      kicker: 'It was...',
-      answer: ['Beach', 'lovers'],
-      hints: HINTS,
-      ask: 'Did you guess it? Tell me below.',
-      hold: 4,
-      team: TEAM,
+      file: '03-cooking',
+      name: 'Learning to cook',
+      subject: 'Learning to cook',
+      bg: '#B3261E', bg2: '#3A0A0A',
+      accent: '#FFC93C', ink: '#3A0A0A',
+      team: [
+        ['Torchic', ['Fire'], 'Day one', 5, 'Sets off the smoke alarm making toast.'],
+        ['Combusken', ['Fire', 'Fighting'], 'Six months in', 16, 'Knows one recipe. Makes it for every guest.', '40 burnt dinners later'],
+        ['Blaziken', ['Fire', 'Fighting'], 'Five years in', 36, 'No recipe, no timer. Flips the pan with its wrists on fire.', 'One good knife later'],
+      ],
     },
   ],
 
   closing: {
     file: '04-closing',
-    kicker: 'Round over',
-    headline: 'Did you guess it?',
-    steps: [
-      ['Comment', 'whose team I should hide next'],
-      ['Follow', 'so you get Part 2 first'],
-    ],
+    bg: '#1B1464', bg2: '#0A0730',
+    accent: '#FFD23F', ink: '#1B1464',
+    kicker: 'Your turn',
+    headline: 'What should evolve next?',
+    ask: 'Comment a hobby, a job or a habit. It gets a partner that grows up with it.',
+    follow: 'Follow for Part 2',
   },
-
-  // A fade from the question to the answer, and a longer look at the answer.
-  video: { transition: 'fade', swipe: 0.25, cover: 1.8, item: 3.5, closing: 2.5 },
 };

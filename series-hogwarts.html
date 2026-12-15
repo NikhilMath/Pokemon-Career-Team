@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hogwarts Houses · Pokémon Team Series</title>
+<meta name="description" content="Hogwarts Houses: 1 part and everything they covered.">
+<meta name="theme-color" content="#0F172A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=12bd8264">
+</head>
+<body class="page-series">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="bars" aria-hidden="true"><span style="--c:#EF4444"></span><span style="--c:#F59E0B"></span><span style="--c:#FACC15"></span><span style="--c:#22C55E"></span><span style="--c:#3B82F6"></span><span style="--c:#A855F7"></span></span><span class="brand-name">Pokémon Team Series</span></a>
+  <nav class="crumbs" aria-label="You are here"><span aria-current="page">Hogwarts Houses</span></nav>
+  <a class="top-link" href="covered.html">Covered</a>
+  <a class="search-btn" href="covered.html" data-search role="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></a>
+</header>
+
+<header class="intro">
+  <p class="eyebrow">What you’re into · <span class="status-growing">Ready to grow</span></p>
+  <h1>Hogwarts Houses</h1>
+  <p>Your Hogwarts house’s Pokémon team. 1 part, 4 teams.</p>
+  <div class="actions">
+    <a class="btn primary" href="hogwarts-part-1.html">Open the newest part (Part 1)</a>
+    <a class="btn" href="#covered">What’s been covered</a>
+  </div>
+</header>
+
+<main>
+  <section class="wide" aria-labelledby="parts-heading">
+    <h2 id="parts-heading">Parts</h2>
+    <ol class="part-cards">
+      <li class="part-card">
+        <img class="cover" src="thumbs/hogwarts-part-1.jpg?v=c2890e49" width="360" height="640" alt="" loading="lazy">
+        <div class="card-body">
+          <h3><a href="hogwarts-part-1.html">Part 1</a></h3>
+          <p class="part-n">4 teams</p>
+          <span class="bars" aria-hidden="true"><span style="--c:#8E1220"></span><span style="--c:#0F4A33"></span><span style="--c:#E9B21E"></span><span style="--c:#16307A"></span></span>
+          <p class="names">Gryffindor, Slytherin, Hufflepuff, Ravenclaw</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wide ledger" id="covered" aria-labelledby="covered-heading" data-ledger data-name="Hogwarts Houses">
+    <div class="ledger-head">
+      <h2 id="covered-heading">Covered so far <span class="n">4</span></h2>
+      <div class="ledger-tools" hidden>
+        <button class="copy" type="button" data-sort aria-pressed="false">A to Z</button>
+        <button class="copy" type="button" data-copy-list>Copy list</button>
+      </div>
+    </div>
+    <p class="ledger-note">Nothing repeats inside a series, so check here before planning the next part.</p>
+    <input class="filter" type="search" placeholder="Have I done… ?" aria-label="Check whether something is already covered in Hogwarts Houses" autocomplete="off" hidden>
+    <p class="verdict" aria-live="polite" hidden></p>
+    <ul class="ledger-list">
+      <li data-key="gryffindor" data-label="Gryffindor" data-i="0" style="--c:#8E1220"><a href="hogwarts-part-1.html#02-gryffindor">Gryffindor <span>Part 1</span></a></li>
+      <li data-key="slytherin" data-label="Slytherin" data-i="1" style="--c:#0F4A33"><a href="hogwarts-part-1.html#03-slytherin">Slytherin <span>Part 1</span></a></li>
+      <li data-key="hufflepuff" data-label="Hufflepuff" data-i="2" style="--c:#E9B21E"><a href="hogwarts-part-1.html#04-hufflepuff">Hufflepuff <span>Part 1</span></a></li>
+      <li data-key="ravenclaw" data-label="Ravenclaw" data-i="3" style="--c:#16307A"><a href="hogwarts-part-1.html#05-ravenclaw">Ravenclaw <span>Part 1</span></a></li>
+    </ul>
+    <details class="checker" hidden>
+      <summary>Check a list of requests</summary>
+      <p>Paste what people commented, one per line or separated by commas.</p>
+      <textarea rows="5" aria-label="Requests to check"></textarea>
+      <div class="actions"><button class="btn" type="button" data-check>Check them</button><button class="btn" type="button" data-copy-new hidden>Copy the new ones</button></div>
+      <ul class="checked"></ul>
+    </details>
+  </section>
+</main>
+
+<footer class="credits">
+  <p>Sprites and type data from <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>. Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak. Fan-made, not affiliated.</p>
+</footer>
+<script defer src="assets/nav.js?v=1c5794af" data-catalog="assets/catalog.js?v=13745a22"></script>
+</body>
+</html>

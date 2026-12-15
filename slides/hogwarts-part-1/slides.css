@@ -1,0 +1,662 @@
+/* Styles for the Hogwarts houses series' 1080x1920 slides: a portrait
+ * gallery in a castle. Each house slide is that house's common-room wall
+ * with its six Pokémon hung as framed portraits, an engraved nameplate
+ * under each (name, then why it was sorted there), and the one legendary
+ * in a grand frame four times the size. The rooms share the layout and
+ * differ in wall, metal and light, all set by variables on .room-<house>:
+ * Gryffindor scarlet and gold by firelight, Slytherin green stone and
+ * silver by lantern, Hufflepuff yellow panelling and black, Ravenclaw
+ * midnight blue and bronze under stars. The cover and closing slide are a
+ * candlelit stone hall. Names are set in Cinzel Decorative, labels and
+ * nameplates in Cinzel, reasons in Crimson Pro.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box (export.mjs checks this on every export):
+ * x 72–900, y 160–1520. Only decorative .bleed elements may cross it.
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:root {
+  --display: 'Cinzel Decorative', 'Cinzel', serif;
+  --caps: 'Cinzel', serif;
+  --text: 'Crimson Pro', Georgia, serif;
+  --gold-hi: #FFE9A3;
+  --gold: #E5B646;
+  --gold-lo: #8A5A12;
+}
+
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 160px 180px 400px 72px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.bleed { position: absolute; pointer-events: none; }
+.slide > *:not(.bleed) { position: relative; }
+
+/* ---------- The four rooms ---------- */
+
+.room-gryffindor {
+  --field: #9B1322; --metal: #F2C14E;
+  --m-hi: #FFEBA8; --m: #DDA936; --m-lo: #7C4E0C;
+  --canvas-a: #A8322A; --canvas-b: #2E0609;
+  --plate-a: #FFE9A6; --plate-b: #D09B2C; --plate-ink: #3F0A0E;
+  --name-a: #FFF3C4; --name-b: #E9B53C; --name-shadow: #2B0406;
+  --label: #FFE3A0;
+  --trait-bg: #3F070C; --trait-ink: #FFDD8A; --trait-rim: #E5B646;
+}
+
+.room-slytherin {
+  --field: #14573C; --metal: #D9DEE4;
+  --m-hi: #FFFFFF; --m: #B9C1CA; --m-lo: #59626C;
+  --canvas-a: #2C7F5A; --canvas-b: #04170F;
+  --plate-a: #F4F7FA; --plate-b: #A9B2BC; --plate-ink: #06281B;
+  --name-a: #FFFFFF; --name-b: #B4BDC7; --name-shadow: #010A06;
+  --label: #C9F5DC;
+  --trait-bg: #06231A; --trait-ink: #D9F7E6; --trait-rim: #B9C1CA;
+}
+
+.room-hufflepuff {
+  --field: #F2BC24; --metal: #1B1508;
+  --m-hi: #5A4A2A; --m: #241B0A; --m-lo: #0A0702;
+  --canvas-a: #FFE9A0; --canvas-b: #B37A10;
+  --plate-a: #2C2210; --plate-b: #0E0A03; --plate-ink: #FFD95A;
+  --name-a: #2A2008; --name-b: #0D0A03; --name-shadow: rgba(255, 240, 180, 0.7);
+  --label: #2A1E05;
+  --trait-bg: #1B1508; --trait-ink: #FFD95A; --trait-rim: #1B1508;
+}
+
+.room-ravenclaw {
+  --field: #1A3A8F; --metal: #D8975A;
+  --m-hi: #F8CFA0; --m: #BE7A3C; --m-lo: #5E3310;
+  --canvas-a: #3C5FCC; --canvas-b: #060D30;
+  --plate-a: #F3C99C; --plate-b: #B47435; --plate-ink: #0A1440;
+  --name-a: #FFE2BF; --name-b: #D28E4E; --name-shadow: #020617;
+  --label: #F1D2AE;
+  --trait-bg: #08123F; --trait-ink: #F6D3AA; --trait-rim: #BE7A3C;
+}
+
+/* The wall itself. */
+.wall { inset: 0; }
+
+/* Scarlet damask, lit from the hearth below. */
+.room-gryffindor .wall {
+  background:
+    radial-gradient(90% 50% at 45% 100%, rgba(255, 150, 40, 0.5), transparent 70%),
+    radial-gradient(70% 30% at 45% 0%, rgba(255, 200, 110, 0.28), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255, 205, 110, 0.07) 0 3px, transparent 3px 64px),
+    repeating-linear-gradient(-45deg, rgba(255, 205, 110, 0.07) 0 3px, transparent 3px 64px),
+    linear-gradient(180deg, #A31625 0%, #7C0D19 55%, #3A0509 100%);
+}
+
+/* Green dungeon stone. */
+.room-slytherin .wall {
+  background:
+    radial-gradient(80% 36% at 45% 100%, rgba(80, 255, 160, 0.4), transparent 70%),
+    radial-gradient(60% 26% at 45% 0%, rgba(110, 255, 180, 0.3), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.38' stroke-width='5'%3E%3Cpath d='M0 0h260M0 90h260M70 0v90M200 90v90'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.06' stroke-width='2'%3E%3Cpath d='M0 5h260M0 95h260'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #17553B 0%, #0D3A28 50%, #041A11 100%);
+}
+
+/* Honey-yellow panelling. */
+.room-hufflepuff .wall {
+  background:
+    radial-gradient(90% 40% at 45% 0%, rgba(255, 250, 200, 0.55), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(110, 64, 0, 0.3) 0 4px, rgba(255, 255, 255, 0.1) 4px 7px, transparent 7px 138px),
+    linear-gradient(180deg, #F7CA3A 0%, #E9AE1C 55%, #B67A0C 100%);
+}
+
+/* Midnight blue with a dusting of stars. */
+.room-ravenclaw .wall {
+  background:
+    radial-gradient(80% 36% at 45% 100%, rgba(120, 160, 255, 0.4), transparent 70%),
+    radial-gradient(2px 2px at 30px 40px, rgba(255, 255, 255, 0.55) 50%, transparent 51%) 0 0 / 170px 190px,
+    radial-gradient(2.5px 2.5px at 120px 130px, rgba(255, 230, 190, 0.5) 50%, transparent 51%) 0 0 / 230px 210px,
+    radial-gradient(1.5px 1.5px at 80px 20px, rgba(255, 255, 255, 0.45) 50%, transparent 51%) 0 0 / 110px 140px,
+    linear-gradient(180deg, #1D3F9C 0%, #122A73 50%, #060E36 100%);
+}
+
+/* Candles, lanterns, vines and stars around the wall. */
+.room { inset: 0; width: 1080px; height: 1920px; }
+
+/* The pennant down the right-hand strip. */
+.pennant {
+  top: -10px;
+  left: 932px;
+  width: 124px;
+  height: 640px;
+  filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.45));
+}
+
+.pennant i {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.22), transparent 30%, rgba(255, 255, 255, 0.12) 55%, rgba(0, 0, 0, 0.25)),
+    linear-gradient(90deg, var(--metal) 0 13%, var(--field) 13% 87%, var(--metal) 87%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+}
+
+.room-hufflepuff .pennant i {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 30%, rgba(255, 255, 255, 0.2) 55%, rgba(0, 0, 0, 0.2)),
+    linear-gradient(90deg, var(--metal) 0 13%, var(--field) 13% 87%, var(--metal) 87%);
+}
+
+.pennant .crest {
+  position: absolute;
+  left: 22px;
+  top: 400px;
+  width: 80px;
+}
+
+/* ---------- Header: the house name and its traits ---------- */
+
+header { flex: none; text-align: center; }
+
+.label {
+  font-family: var(--caps);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--label);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+
+.room-hufflepuff .label { text-shadow: 0 1px 0 rgba(255, 245, 190, 0.6); }
+
+.name {
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1.06;
+  margin-top: 2px;
+  white-space: nowrap;
+  background: linear-gradient(180deg, var(--name-a) 20%, var(--name-b) 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 0 var(--name-shadow)) drop-shadow(0 12px 10px rgba(0, 0, 0, 0.4));
+}
+
+/* The H after a T is set as its own box so the font cannot join them. */
+.name .cut { display: inline-block; }
+
+.room-hufflepuff .name {
+  filter: drop-shadow(0 3px 0 var(--name-shadow)) drop-shadow(0 10px 8px rgba(80, 40, 0, 0.3));
+}
+
+.traits {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+/* Small engraved plaques. */
+.traits li {
+  padding: 9px 22px 7px;
+  border-radius: 6px;
+  background: var(--trait-bg);
+  color: var(--trait-ink);
+  box-shadow: inset 0 0 0 2px var(--trait-bg), inset 0 0 0 4px var(--trait-rim), 0 6px 10px -4px rgba(0, 0, 0, 0.5);
+  font-family: var(--caps);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* ---------- The gallery wall ---------- */
+
+.gallery {
+  flex: 1;
+  min-height: 0;
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.portrait {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.portrait.legend { grid-column: 1 / 3; grid-row: 1 / 3; }
+
+/* A carved frame in the house's metal. */
+.frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 13px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--m-hi) 0%, var(--m) 22%, var(--m-lo) 48%, var(--m) 70%, var(--m-hi) 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 5px var(--m),
+    inset 0 0 0 7px rgba(255, 255, 255, 0.35),
+    0 16px 22px -8px rgba(0, 0, 0, 0.65),
+    0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.room-hufflepuff .frame {
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 5px var(--m),
+    inset 0 0 0 8px #F2BC24,
+    0 16px 22px -8px rgba(60, 30, 0, 0.6),
+    0 3px 0 rgba(60, 30, 0, 0.35);
+}
+
+/* The painted backdrop behind the Pokémon. */
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: radial-gradient(90% 80% at 50% 38%, var(--canvas-a) 0%, var(--canvas-b) 100%);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.55), inset 0 0 34px rgba(0, 0, 0, 0.55);
+}
+
+.canvas img {
+  position: absolute;
+  inset: 8px 6px 14px;
+  width: calc(100% - 12px);
+  height: calc(100% - 22px);
+  object-fit: contain;
+  filter:
+    drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff)
+    drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)
+    drop-shadow(0 10px 8px rgba(0, 0, 0, 0.45));
+}
+
+.canvas.missing { display: grid; place-items: center; }
+
+.canvas.missing::after {
+  content: 'sprite';
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* The engraved nameplate, screwed on under the frame. */
+.plate {
+  position: relative;
+  flex: none;
+  width: calc(100% - 10px);
+  min-height: 114px;
+  margin-top: -8px;
+  padding: 9px 8px 8px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--plate-a) 0%, var(--plate-b) 100%);
+  color: var(--plate-ink);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.45),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.28),
+    0 10px 14px -6px rgba(0, 0, 0, 0.6);
+}
+
+.room-hufflepuff .plate {
+  box-shadow: inset 0 0 0 2px #0E0A03, inset 0 0 0 4px #F2BC24, 0 10px 14px -6px rgba(60, 30, 0, 0.6);
+}
+
+.plate b {
+  display: block;
+  font-family: var(--caps);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+  white-space: nowrap;
+}
+
+.plate span {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--text);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* The house legend: the grand frame. */
+.legend .frame {
+  padding: 26px;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 0 3px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 9px var(--m),
+    inset 0 0 0 12px rgba(255, 255, 255, 0.45),
+    inset 0 0 0 19px var(--m-lo),
+    inset 0 0 0 22px var(--m-hi),
+    0 24px 34px -10px rgba(0, 0, 0, 0.75),
+    0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+.room-hufflepuff .legend .frame {
+  box-shadow:
+    inset 0 0 0 3px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 9px var(--m),
+    inset 0 0 0 13px #F2BC24,
+    inset 0 0 0 19px var(--m-lo),
+    inset 0 0 0 22px #F2BC24,
+    0 24px 34px -10px rgba(60, 30, 0, 0.7),
+    0 4px 0 rgba(60, 30, 0, 0.4);
+}
+
+/* Carved studs on the grand frame's corners. */
+.legend .c {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--m-hi), var(--m) 50%, var(--m-lo));
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4), 0 3px 5px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.room-hufflepuff .legend .c { background: #F2BC24; }
+
+.legend .c.tl { top: 7px; left: 7px; }
+.legend .c.tr { top: 7px; right: 7px; }
+.legend .c.bl { bottom: 7px; left: 7px; }
+.legend .c.br { bottom: 7px; right: 7px; }
+
+.legend .canvas {
+  background:
+    radial-gradient(60% 55% at 50% 46%, rgba(255, 255, 255, 0.3), transparent 70%),
+    repeating-conic-gradient(from 0deg at 50% 46%, rgba(255, 255, 255, 0.09) 0 7.5deg, transparent 7.5deg 15deg),
+    radial-gradient(90% 80% at 50% 40%, var(--canvas-a) 0%, var(--canvas-b) 100%);
+}
+
+.legend .canvas img {
+  inset: 46px 18px 26px;
+  width: calc(100% - 36px);
+  height: calc(100% - 72px);
+  filter:
+    drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff)
+    drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff)
+    drop-shadow(0 16px 12px rgba(0, 0, 0, 0.5));
+}
+
+/* A ribbon over the top of the grand frame. */
+.ribbon {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.5));
+}
+
+.ribbon span {
+  display: block;
+  padding: 11px 52px 9px;
+  background: linear-gradient(180deg, var(--plate-a), var(--plate-b));
+  color: var(--plate-ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 50%, 100% 100%, 0 100%, 22px 50%);
+  font-family: var(--caps);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.legend .plate {
+  width: calc(100% - 60px);
+  min-height: 0;
+  margin-top: -14px;
+  padding: 14px 20px 14px;
+  border-radius: 8px;
+}
+
+.legend .plate b { font-size: 62px; letter-spacing: 0.03em; line-height: 1; }
+.legend .plate span { margin-top: 4px; font-size: 38px; line-height: 1; }
+
+/* ---------- Cover and closing: a candlelit hall ---------- */
+
+.stone {
+  inset: 0;
+  background:
+    radial-gradient(70% 34% at 45% 55%, rgba(255, 190, 90, 0.34), transparent 70%),
+    radial-gradient(120% 60% at 50% 100%, rgba(0, 0, 0, 0.6), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.4' stroke-width='5'%3E%3Cpath d='M0 0h300M0 100h300M90 0v100M230 100v100'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='2'%3E%3Cpath d='M0 5h300M0 105h300'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #3A2E55 0%, var(--bg) 55%, #0C0818 100%);
+}
+
+.cover { padding-top: 492px; align-items: center; text-align: center; }
+
+/* Four banners on a rod, one in each house's colours. */
+.rod {
+  top: 34px;
+  left: 0;
+  width: 1080px;
+  height: 20px;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 45%, var(--gold-lo));
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.5);
+}
+
+.banners {
+  top: 44px;
+  left: 0;
+  width: 1080px;
+  height: 430px;
+  padding: 0 36px 0 30px;
+  display: flex;
+  justify-content: space-between;
+  filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.5));
+}
+
+.banner {
+  position: relative;
+  width: 228px;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+}
+
+.banner:nth-child(even) { height: 92%; }
+
+.banner .crest {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  width: 124px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.4));
+}
+
+.b-gryffindor { background: linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 35%, rgba(255, 255, 255, 0.12) 60%, rgba(0, 0, 0, 0.25)), linear-gradient(90deg, #F2C14E 0 10%, #9B1322 10% 90%, #F2C14E 90%); }
+.b-slytherin { background: linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 35%, rgba(255, 255, 255, 0.12) 60%, rgba(0, 0, 0, 0.25)), linear-gradient(90deg, #D9DEE4 0 10%, #14573C 10% 90%, #D9DEE4 90%); }
+.b-hufflepuff { background: linear-gradient(90deg, rgba(0, 0, 0, 0.2), transparent 35%, rgba(255, 255, 255, 0.2) 60%, rgba(0, 0, 0, 0.2)), linear-gradient(90deg, #1B1508 0 10%, #F2BC24 10% 90%, #1B1508 90%); }
+.b-ravenclaw { background: linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 35%, rgba(255, 255, 255, 0.12) 60%, rgba(0, 0, 0, 0.25)), linear-gradient(90deg, #D8975A 0 10%, #1A3A8F 10% 90%, #D8975A 90%); }
+
+.ctitle { flex: none; }
+
+.ctitle span { display: block; white-space: nowrap; }
+
+.ctitle .top {
+  font-family: var(--caps);
+  font-size: 47px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  color: var(--gold-hi);
+  text-shadow: 0 4px 0 #1A0E05, 0 10px 14px rgba(0, 0, 0, 0.5);
+}
+
+.ctitle .big {
+  font-family: var(--display);
+  font-size: 86px;
+  font-weight: 900;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #FFFFFF 25%, #FFE9A3 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 0 #1A0E05) drop-shadow(0 14px 12px rgba(0, 0, 0, 0.5));
+}
+
+.stage { flex: 1; min-height: 0; width: 100%; }
+
+/* The shadow of a pointed hat on the stone behind the cover Pokémon. */
+.hat {
+  left: 50%;
+  bottom: -34px;
+  width: 820px;
+  height: 760px;
+  transform: translateX(-50%) scaleX(-1);
+  fill: rgba(10, 5, 24, 0.8);
+}
+
+.hat .fold { fill: none; stroke: rgba(255, 210, 130, 0.16); stroke-width: 6; stroke-linecap: round; }
+
+.aura {
+  left: 50%;
+  top: 50%;
+  width: 1000px;
+  height: 900px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 205, 110, 0.62), rgba(255, 170, 70, 0.3) 50%, transparent 100%);
+}
+
+.cover .hero {
+  position: absolute;
+  inset: 18px 40px 6px;
+  width: calc(100% - 80px);
+  height: calc(100% - 24px);
+  object-fit: contain;
+  filter:
+    drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff)
+    drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff)
+    drop-shadow(0 22px 18px rgba(0, 0, 0, 0.55));
+}
+
+/* A wax seal. */
+.seal {
+  position: absolute;
+  top: 8px;
+  right: 20px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  transform: rotate(10deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 36% 30%, rgba(255, 255, 255, 0.3), transparent 42%),
+    radial-gradient(circle, #B3161F 0 56%, #8A0E16 57% 62%, #C21A24 63% 100%);
+  color: #FFE1C4;
+  box-shadow: 0 0 0 5px #8A0E16, 0 12px 16px rgba(0, 0, 0, 0.55), inset 0 -8px 12px rgba(0, 0, 0, 0.3);
+  font-family: var(--caps);
+  font-weight: 900;
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 rgba(80, 0, 0, 0.7);
+}
+
+.seal span { display: block; font-size: 30px; letter-spacing: 0.08em; line-height: 1; }
+.seal .s1 { font-family: var(--display); font-size: 76px; line-height: 0.95; }
+
+.ask {
+  flex: none;
+  margin-top: 10px;
+  font-family: var(--caps);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--gold-hi);
+  text-shadow: 0 4px 0 #1A0E05, 0 10px 14px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.hook, .follow {
+  flex: none;
+  margin-top: 16px;
+  padding: 16px 44px 13px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+  color: #2A1505;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.5), inset 0 0 0 5px rgba(90, 50, 0, 0.45), 0 10px 0 rgba(0, 0, 0, 0.35), 0 20px 20px -8px rgba(0, 0, 0, 0.5);
+  font-family: var(--caps);
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.cover .hook { margin-bottom: 12px; }
+
+/* Closing slide. */
+.closing { align-items: center; justify-content: center; text-align: center; }
+
+.shields { display: grid; grid-template-columns: repeat(2, 236px); gap: 26px 70px; }
+
+.shields .shield { width: 236px; filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.6)); }
+
+.headline {
+  margin-top: 54px;
+  max-width: 828px;
+  text-wrap: balance;
+  font-family: var(--display);
+  font-size: 98px;
+  font-weight: 900;
+  line-height: 1.08;
+  background: linear-gradient(180deg, #FFFFFF 25%, #FFE9A3 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 0 #1A0E05) drop-shadow(0 14px 12px rgba(0, 0, 0, 0.5));
+}
+
+.sub {
+  max-width: 760px;
+  margin-top: 40px;
+  font-family: var(--text);
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #FFF4D6;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+  text-wrap: balance;
+}
+
+.closing .follow { margin-top: 56px; }

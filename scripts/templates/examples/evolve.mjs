@@ -1,4 +1,4 @@
-// The "evolve" format (Testing / Examples Part 6): one partner Pokémon that
+// The "evolve" format (Testing / Examples Part 5): one partner Pokémon that
 // grows up with you, instead of a team of six.
 //
 // A slide is one subject ("Going to the gym") and one evolution line of

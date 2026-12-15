@@ -4,6 +4,7 @@
 //
 //   npm run sprites            # fetch missing sprites + check types
 //   npm run sprites -- --force # re-download everything
+//   npm run sprites -- --lines # also list posted teams that share an evolution line
 
 import { mkdir, writeFile, readFile, access } from 'node:fs/promises';
 import { chromium } from 'playwright';
@@ -134,7 +135,7 @@ await trim(fetched);
 fetched.forEach(shrink);
 
 // Cover art is kept at full resolution (official artwork is 475px).
-for (const pokemon of new Set(PARTS.map((p) => p.cover.pokemon))) {
+for (const pokemon of new Set(PARTS.map((p) => p.cover.pokemon).filter(Boolean))) {
   const slug = spriteSlug(pokemon);
   const out = join(SPRITES, `cover-${slug}.png`);
   try {
@@ -169,6 +170,58 @@ for (const part of PARTS.filter((p) => p.series.special && !p.frozen)) {
     const flags = await Promise.all(item.team.map(([n]) => isSpecial(n)));
     if (!flags.some(Boolean)) problems.push(`${part.series.name} Part ${part.n}, ${item.label}: no legendary or mythical on the team`);
   }
+}
+
+// No team has two Pokémon from the same evolution line (Machop and Machamp,
+// or the same Pokémon twice as a Mega or Shadow). Branches of one family
+// that don't evolve into each other (Espeon and Umbreon) are fine.
+// Skipped: Pokémon GO raid teams, which are picked by damage alone, and a
+// part marked `oneLine: true`, whose whole idea is one evolution line.
+// Frozen parts and finished series were posted as they are, so theirs
+// don't fail the check; `--lines` lists them.
+const speciesOf = async (name) => {
+  await isSpecial(name);
+  return species.get(spriteSlug(name));
+};
+const chains = new Map();
+// Each species in a chain mapped to the species it evolved from, back to
+// the start: bulbasaur -> [], venusaur -> [ivysaur, bulbasaur].
+const ancestorsIn = (url) => {
+  if (!chains.has(url)) {
+    chains.set(url, getJson(url).then(({ chain }) => {
+      const up = new Map();
+      const walk = (node, above) => {
+        up.set(node.species.name, above);
+        for (const next of node.evolves_to) walk(next, [node.species.name, ...above]);
+      };
+      walk(chain, []);
+      return up;
+    }));
+  }
+  return chains.get(url);
+};
+const sameLine = async (a, b) => {
+  const [sa, sb] = await Promise.all([speciesOf(a), speciesOf(b)]);
+  if (sa.evolution_chain.url !== sb.evolution_chain.url) return false;
+  if (sa.name === sb.name) return true;
+  const up = await ancestorsIn(sa.evolution_chain.url);
+  return up.get(sa.name).includes(sb.name) || up.get(sb.name).includes(sa.name);
+};
+const posted = [];
+for (const part of PARTS.filter((p) => p.series.id !== 'attackers' && !p.oneLine)) {
+  for (const item of part.items) {
+    const names = [...new Set(item.team.map(([n]) => n))];
+    for (let i = 0; i < names.length; i++) {
+      for (let j = i + 1; j < names.length; j++) {
+        if (!await sameLine(names[i], names[j]).catch(() => false)) continue;
+        const what = `${part.series.name} Part ${part.n}, ${item.label}: ${names[i]} and ${names[j]} are in the same evolution line`;
+        (part.frozen || part.series.finished ? posted : problems).push(what);
+      }
+    }
+  }
+}
+if (posted.length && process.argv.includes('--lines')) {
+  console.log(`\nPosted parts with two Pokémon from one evolution line (frozen, left as they are):\n  ${posted.join('\n  ')}`);
 }
 
 if (problems.length) {

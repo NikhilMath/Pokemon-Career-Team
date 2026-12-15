@@ -78,6 +78,10 @@ const yieldSign = (what) => `<svg class="wip" viewBox="0 0 24 22" role="img" ari
 
 // A part's color: its cover's, or its first slide's.
 const colorOf = (p) => p.cover?.bg ?? p.items[0]?.bg ?? '#64748B';
+// A part marked `unposted: true` is made but not on TikTok yet: it says so
+// on its series' card, in its series' list of parts and on its own page.
+// Take the line out of the part's file once it's posted.
+const notPosted = '<span class="unposted">Not on TikTok yet</span>';
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const seriesUrl = (s) => `series-${s.id}.html`;
 const latest = (s) => s.parts[s.parts.length - 1];
@@ -145,7 +149,8 @@ const seriesCard = (s) => {
         <div class="card-body">
           <p class="tag">${esc(GROUPS[s.group])}</p>
           <h3><a href="${seriesUrl(s)}">${esc(s.name)}</a>${wip ? ` ${yieldSign('Has a part that is not finished yet')}` : ''}</h3>
-          <p class="meta">${s.test ? plural(s.parts.length, 'format') : `${plural(s.parts.length, 'part')} · ${plural(teams, 'team')}`}</p>
+          <p class="meta">${s.test ? plural(s.parts.length, 'format') : `${plural(s.parts.length, 'part')} · ${plural(teams, 'team')}`}</p>${s.parts.some((p) => p.unposted) ? `
+          ${notPosted}` : ''}
           ${s.upcoming ? `
           <p class="next-up">${esc(s.upcoming)}</p>` : ''}
         </div>
@@ -244,7 +249,8 @@ ${s.upcoming ? `      <li class="part-card upcoming">
         ${thumb(p)}
         <div class="card-body">
           <h3><a href="${p.slug}.html">Part ${p.n}</a>${unfinished(s, p) ? ` ${yieldSign('Not finished yet')}` : ''}</h3>
-          <p class="part-n">${p.title === s.title ? plural(p.items.length, 'team') : esc(p.title)}</p>
+          <p class="part-n">${p.title === s.title ? plural(p.items.length, 'team') : esc(p.title)}</p>${p.unposted ? `
+          ${notPosted}` : ''}
           ${bars(p.items)}
           <p class="names">${p.items.map((it) => esc(it.short ?? it.label)).join(', ')}</p>
         </div>
@@ -354,7 +360,8 @@ ${s.parts.map((p) => `  <a class="pill"${p === part ? ' aria-current="page"' : '
 <header class="intro">
   ${bars(part.items)}
   <p class="eyebrow">${esc(s.name)} · ${partOf}</p>
-  <h1>${esc(part.title)}</h1>
+  <h1>${esc(part.title)}</h1>${part.unposted ? `
+  ${notPosted}` : ''}
   <p>${slides.length} slides for a TikTok photo slideshow, each one at TikTok’s full 1080×1920 size.</p>
   <div class="actions" id="main-actions">
     <button class="btn primary" id="save-all" type="button" hidden>Save all to Photos</button>

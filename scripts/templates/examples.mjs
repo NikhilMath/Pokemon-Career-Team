@@ -13,13 +13,12 @@
 
 import { slidePage } from './common.mjs';
 import * as reveal from './examples/reveal.mjs';
-import * as ranked from './examples/ranked.mjs';
 import * as matchup from './examples/matchup.mjs';
 import * as card from './examples/card.mjs';
 import * as guess from './examples/guess.mjs';
 import * as evolve from './examples/evolve.mjs';
 
-const FORMATS = { reveal, ranked, matchup, card, guess, evolve };
+const FORMATS = { reveal, matchup, card, guess, evolve };
 
 const format = (part) => {
   const f = FORMATS[part.format];

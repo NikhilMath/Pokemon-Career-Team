@@ -1,101 +1,113 @@
-// Testing / Examples Part 3: the "matchup" format, a head-to-head instead
-// of a list. Two sides each get a team of three, and the post settles which
-// side wins with type advantage. The subject here is cat people against
-// dog people.
+// Testing / Examples Part 3: the "card" format, to see what it looks like.
 //
-// It is two slides between the cover and the closing slide:
-//   02  the fight card: both sides, their three Pokémon and why each is there
-//   03  the verdict: the three duels, the score and the winner
+// The idea: instead of six Pokémon in a grid, each slide is ONE collectible
+// trainer card for a kind of person ("Trainer class: The Introvert"). The
+// card has what a real card has: an ID number, a big picture of the partner
+// Pokémon, the other five team members listed like attacks with the reason
+// each is there, a signature move with a power number, a weakness, a joke
+// "catch rate", a gym badge and a line of flavor text, all inside a shiny
+// foil border.
 //
-// A duel pairs the Pokémon in the same position on each side (first against
-// first, and so on). `beats` names the two types that decide it, attacker
-// first, and `winner` is the side that type belongs to: 'a' (the first
-// side) or 'b'. The type logic has to be true in the games:
-//   Dark beats Psychic    (and Psychic moves do nothing to Dark)
-//   Fire beats Steel      (Lucario is Fighting and Steel, and neither of
-//                          those is strong against Fire)
-//   Fairy beats Dark      (and Fairy resists Dark)
+// A slide is:
+//   name      what the site calls the slide (unique)
+//   klass     the trainer class printed on the card, e.g. 'The Introvert'
+//   size      (optional) font size of the class name in px, if it is long
+//   id        the card's ID number
+//   meter     [label, value]: the joke stat in the card's top corner
+//   bg, bg2   the table the card sits on (top and bottom colors)
+//   accent    the card's ink color for labels and bars
+//   team      six Pokémon as [name, [types], reason]. The FIRST one is the
+//             partner, drawn big in the picture window; the other five are
+//             the rows under it.
+//   move      { name, text, power }: the signature move
+//   weakness  one short line
+//   catchRate { value, note }
+//   badge     { name, shape }: shape is 'moon' or 'spiral' (drawn in card.mjs)
+//   flavor    the italic line at the bottom of the card
 //
-// The cover, closing slide and caption never say which matchup is inside,
-// so people swipe to find out. Slides are written to slides/examples-part-3/.
-
-const cats = {
-  name: 'Cat people',
-  short: 'Cats',
-  team: [
-    ['Espeon', ['Psychic'], 'Naps in the sun'],
-    ['Litten', ['Fire'], 'Zoomies at 3 a.m.'],
-    ['Liepard', ['Dark'], 'Knocks your cup over'],
-  ],
-};
-
-const dogs = {
-  name: 'Dog people',
-  short: 'Dogs',
-  team: [
-    ['Mightyena', ['Dark'], 'Barks at the door'],
-    ['Lucario', ['Fighting', 'Steel'], 'Knows when you’re sad'],
-    ['Granbull', ['Fairy'], 'Scary face, big softie'],
-  ],
-};
-
-const sides = [cats, dogs];
-const team = [...cats.team, ...dogs.team];
+// The cover shows a face-down mystery card, so it gives no class away.
+// Slides are written to slides/examples-part-3/. The design is in
+// scripts/templates/examples/card.mjs.
 
 export default {
   // On the site, a part of this series is named after its format.
-  title: 'Matchup',
-  format: 'matchup',
+  title: 'Trainer card',
+  format: 'card',
 
-  // No sides named here: the matchup is the surprise.
+  // No classes named here: people should swipe to see the cards.
   tiktok: {
-    title: 'Which side wins? Pokémon team showdown, Part 1',
-    description: `Two sides, three Pokémon each, three duels. Type advantage decides the winner. Swipe to see who takes it.
+    title: 'Your Pokémon trainer card based on your personality, Part 1',
+    description: `Every personality gets its own trainer card: a team of six, a signature move, a weakness and a badge. Swipe to see if one of these is yours.
 
-Think the result is wrong? Comment the matchup you want next and follow for the next fight.`,
+Not in here? Comment your personality and I'll print your card next. Follow for Part 2.`,
   },
 
-  // Two blacked-out Pokémon that are on neither team, so the cover gives
-  // nothing away. The marker says Part 1 (not this example's number) to
-  // show what the first cover of a real series in this format looks like.
   cover: {
     file: '01-cover',
-    partLabel: 'Part 1',
-    bg: '#5B21D6',
-    lines: ['Your side', 'Their side'],
-    silhouettes: ['Charizard', 'Blastoise'],
-    hook: 'Three duels. Type advantage picks the winner.',
+    bg: '#17133A', bg2: '#060414',
+    // What a real series' first cover would say (this is Examples Part 3).
+    part: 'Part 1',
+    kicker: 'Trainer cards',
+    lines: ['What’s your', 'trainer card?'],
+    hook: 'Your personality picks the team.',
   },
 
   slides: [
     {
-      file: '02-fight-card',
-      name: 'Cat people vs Dog people: the fight card',
-      kind: 'card',
-      bg: '#5B21D6',
-      event: 'Main event',
-      sides,
-      team,
+      file: '02-the-introvert',
+      name: 'The Introvert',
+      klass: 'The Introvert',
+      id: '0417',
+      meter: ['Social battery', '12%'],
+      bg: '#2B2A6B', bg2: '#0B0A24',
+      accent: '#3B2F8F',
+      // Snorlax would rather stay in and nap, Shuckle lives inside its shell, Mimikyu hides under a costume so nobody looks at it, Umbreon only comes out at night, Slowpoke takes days to react to anything, and Cloyster stays shut and only opens for a moment.
+      team: [
+        ['Snorlax', ['Normal'], 'Cancelled plans? Perfect.'],
+        ['Shuckle', ['Bug', 'Rock'], 'Never leaves the shell'],
+        ['Mimikyu', ['Ghost', 'Fairy'], 'Wears a mask to socialize'],
+        ['Umbreon', ['Dark'], 'Only goes out after dark'],
+        ['Slowpoke', ['Water', 'Psychic'], 'Texts back three days later'],
+        ['Cloyster', ['Water', 'Ice'], 'Opens up to two people'],
+      ],
+      move: { name: 'Irish Goodbye', text: 'Gone before anyone notices.', power: '90' },
+      weakness: 'Surprise phone calls',
+      catchRate: { value: '3%', note: 'Flees small talk' },
+      badge: { name: 'Do Not Disturb Badge', shape: 'moon' },
+      flavor: 'Recharges alone. Loves you from a distance.',
     },
     {
-      file: '03-verdict',
-      name: 'Cat people vs Dog people: the verdict',
-      kind: 'verdict',
-      bg: '#F0471A',
-      sides,
-      duels: [
-        { beats: ['Dark', 'Psychic'], winner: 'b', why: 'Psychic moves do nothing to Dark.' },
-        { beats: ['Fire', 'Steel'], winner: 'a', why: 'The kitten melts the armor.' },
-        { beats: ['Fairy', 'Dark'], winner: 'b', why: 'Fairy shrugs off Dark, too.' },
+      file: '03-the-overthinker',
+      name: 'The Overthinker',
+      klass: 'The Overthinker',
+      size: 104,
+      id: '0903',
+      meter: ['Open tabs', '47'],
+      bg: '#0F5C5C', bg2: '#041C1F',
+      accent: '#0B5563',
+      // Psyduck always has a headache, Metagross has four brains linked together, Girafarig's tail is a second head with its own mind, Noctowl is awake all night, Xatu stares at the past and the future all day, and Unown are letters, so they are the text being reread.
+      team: [
+        ['Psyduck', ['Water'], 'Thought its way into a headache'],
+        ['Metagross', ['Steel', 'Psychic'], 'Four brains, all worried'],
+        ['Girafarig', ['Normal', 'Psychic'], 'Second head, second guesses'],
+        ['Noctowl', ['Normal', 'Flying'], 'Wide awake at 3 a.m.'],
+        ['Xatu', ['Psychic', 'Flying'], 'Sees every worst case coming'],
+        ['Unown', ['Psychic'], 'Reads into every text'],
       ],
-      team,
+      move: { name: 'Replay', text: 'Relives one chat from 2019.', power: '40x' },
+      weakness: '“We need to talk”',
+      catchRate: { value: '50%', note: 'Still deciding' },
+      badge: { name: 'Spiral Badge', shape: 'spiral' },
+      flavor: 'Drafted this text nine times. Still has not sent it.',
     },
   ],
 
   closing: {
     file: '04-closing',
-    headline: 'Who fights next?',
-    ask: 'Comment your matchup',
-    follow: 'Follow for the next fight',
+    bg: '#17133A', bg2: '#060414',
+    headline: 'Which class are you?',
+    slot: 'Your card here',
+    lines: ['Comment your personality.', 'I’ll print your card next.'],
+    follow: 'Follow for Part 2',
   },
 };

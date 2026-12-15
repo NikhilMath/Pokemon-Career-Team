@@ -1,4 +1,4 @@
-// The "guess" format (Testing / Examples Part 5): a quiz-show look.
+// The "guess" format (Testing / Examples Part 4): a quiz-show look.
 //
 // A mystery slide shows six Pokémon on dark cards under "Whose team is
 // this?", with hint chips and a 3-2-1 countdown; the tag under each Pokémon

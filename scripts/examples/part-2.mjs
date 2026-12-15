@@ -1,92 +1,103 @@
-// Testing / Examples Part 2: the "ranked" format.
+// Testing / Examples Part 2: the "matchup" format, a head-to-head instead
+// of a list. Two sides each get a team of three, and the post settles which
+// side wins with type advantage. The subject here is an NFL rivalry: the
+// Cowboys against the Eagles. Team names only, no logos.
 //
-// A team with roles instead of six equals. Each slide is one kind of person
-// (here: gamers, then gym rats) and their six Pokémon are a lineup, each
-// with a job: your starter, your ace, the tank, the wildcard, your
-// legendary, and the one that would betray you. The ace is the biggest and
-// sits at the top, the starter and legendary come next, the tank and
-// wildcard are smaller, and the traitor is the joke at the bottom, drawn
-// as a crooked paper notice so it is clearly the odd one out.
+// It is two slides between the cover and the closing slide:
+//   02  the fight card: both sides, their three Pokémon and why each is there
+//   03  the verdict: the three duels, the score and the winner
 //
-// A team member is [name, [types], role, reason]. The role is one of
-// starter, ace, tank, wildcard, legendary, traitor, and every slide needs
-// one of each (the order here does not matter: the design places them by
-// role). The reason is a few words and is shown under the name.
+// A duel pairs the Pokémon in the same position on each side (first against
+// first, and so on). `beats` names the two types that decide it, attacker
+// first, and `winner` is the side that type belongs to: 'a' (the first
+// side) or 'b'. The type logic has to be true in the games:
+//   Water beats Fire       (Starmie against Talonflame, which is Fire and
+//                           Flying; neither of those is strong against
+//                           Water or Psychic)
+//   Fighting beats Normal  (Hawlucha against Tauros)
+//   Flying beats Grass     (Braviary against Cacturne, which is Grass and
+//                           Dark; neither is strong against Normal or Flying)
 //
-// Slides are written to slides/examples-part-2/. The design is
-// scripts/templates/examples/ranked.mjs.
+// The cover, closing slide and caption never say which matchup is inside,
+// so people swipe to find out. Slides are written to slides/examples-part-2/.
+
+const cowboys = {
+  name: 'Cowboys',
+  short: 'Dallas',
+  team: [
+    ['Starmie', ['Water', 'Psychic'], 'The star on the helmet'],
+    ['Tauros', ['Normal'], 'Charges like a linebacker'],
+    ['Cacturne', ['Grass', 'Dark'], 'Tough as the Texas desert'],
+  ],
+};
+
+const eagles = {
+  name: 'Eagles',
+  short: 'Philly',
+  team: [
+    ['Talonflame', ['Fire', 'Flying'], 'Fastest bird on the field'],
+    ['Hawlucha', ['Fighting', 'Flying'], 'Hits like a Philly fan'],
+    ['Braviary', ['Normal', 'Flying'], 'An actual eagle'],
+  ],
+};
+
+const sides = [cowboys, eagles];
+const team = [...cowboys.team, ...eagles.team];
 
 export default {
   // On the site, a part of this series is named after its format.
-  title: 'Team with roles',
-  format: 'ranked',
+  title: 'Matchup',
+  format: 'matchup',
 
-  // Nothing from the slides is named here: people should swipe.
+  // No sides named here: the matchup is the surprise.
   tiktok: {
-    title: 'Your Pokémon squad based on what you are into, Part 1',
-    description: `Six Pokémon, six roles: your starter, your ace, the tank, the wildcard, your legendary, and the one that would betray you. Swipe to see the squads.
+    title: 'Which side wins? Pokémon team showdown, Part 1',
+    description: `Two sides, three Pokémon each, three duels. Type advantage decides the winner. Swipe to see who takes it.
 
-What are you into? Comment it and I will build your squad in the next part. Follow so you do not miss it.`,
+Think the result is wrong? Comment the matchup you want next and follow for the next fight.`,
   },
 
-  // The cover shows the six roles but none of the Pokémon picked for them.
-  // Lucario is only the cover's mascot and is on no team.
+  // Two blacked-out Pokémon that are on neither team, so the cover gives
+  // nothing away. The marker says Part 1 (not this example's number) to
+  // show what the first cover of a real series in this format looks like.
   cover: {
     file: '01-cover',
-    bg: '#140B33',
-    accent: '#3DFFA2',
-    pokemon: 'Lucario',
-    lines: ['Your Pokémon', 'squad'],
-    sub: 'Based on what you are into',
-    hook: 'Six roles. One of them would betray you.',
+    partLabel: 'Part 1',
+    bg: '#5B21D6',
+    lines: ['Your side', 'Their side'],
+    silhouettes: ['Charizard', 'Blastoise'],
+    hook: 'Three duels. Type advantage picks the winner.',
   },
 
   slides: [
     {
-      file: '02-gamers',
-      name: 'Gamers',
-      kicker: 'Your squad if you are a',
-      heading: 'Gamer',
-      bg: '#140B33',
-      accent: '#3DFFA2',
-      // Greninja is the one everybody mains, Porygon is a Pokémon made of code, Mewtwo waits at the end of the game like a final boss, Snorlax has not left the chair all day, Rotom lives inside machines, and Electrode blows itself up, which is a rage quit.
-      team: [
-        ['Greninja', ['Water', 'Dark'], 'ace', 'Everybody’s main'],
-        ['Porygon', ['Normal'], 'starter', 'Made of code'],
-        ['Mewtwo', ['Psychic'], 'legendary', 'The final boss'],
-        ['Snorlax', ['Normal'], 'tank', '12 hours, same chair'],
-        ['Rotom', ['Electric', 'Ghost'], 'wildcard', 'Lives in the console'],
-        ['Electrode', ['Electric'], 'traitor', 'Rage quits mid-match'],
-      ],
+      file: '02-fight-card',
+      name: 'Cowboys vs Eagles: the fight card',
+      kind: 'card',
+      bg: '#5B21D6',
+      event: 'Sunday night rivalry',
+      sides,
+      team,
     },
     {
-      file: '03-gym-rats',
-      name: 'Gym rats',
-      kicker: 'Your squad if you are a',
-      heading: 'Gym rat',
-      bg: '#1C0F08',
-      accent: '#FF8A1F',
-      // Machamp has four arms to train, Machop is where every Machamp starts, Regigigas has Slow Start so it needs a long warm-up, Hariyama is always bulking, Miltank's milk is the protein shake, and Slaking loafs around every other turn.
-      team: [
-        ['Machamp', ['Fighting'], 'ace', 'Never skips arm day'],
-        ['Machop', ['Fighting'], 'starter', 'Just signed up'],
-        ['Regigigas', ['Normal'], 'legendary', 'Long warm-up'],
-        ['Hariyama', ['Fighting'], 'tank', 'Bulking all year'],
-        ['Miltank', ['Normal'], 'wildcard', 'Protein shakes'],
-        ['Slaking', ['Normal'], 'traitor', 'Skips every leg day'],
+      file: '03-verdict',
+      name: 'Cowboys vs Eagles: the verdict',
+      kind: 'verdict',
+      bg: '#F0471A',
+      sides,
+      duels: [
+        { beats: ['Water', 'Fire'], winner: 'a', why: 'The star puts the fire out.' },
+        { beats: ['Fighting', 'Normal'], winner: 'b', why: 'One flying tackle and it’s over.' },
+        { beats: ['Flying', 'Grass'], winner: 'b', why: 'The eagle picks the cactus apart.' },
       ],
+      team,
     },
   ],
 
   closing: {
     file: '04-closing',
-    bg: '#140B33',
-    accent: '#3DFFA2',
-    headline: 'Who is on your squad?',
-    body: 'Comment what you are into and I will build your squad next.',
-    follow: 'Follow for Part 2',
-    // The traitor from the first slide, back for one more joke.
-    pokemon: 'Electrode',
-    note: 'Still not sorry',
+    headline: 'Who fights next?',
+    ask: 'Comment your matchup',
+    follow: 'Follow for the next fight',
   },
 };

@@ -3,200 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1080">
-<title>Matchup (cover)</title>
+<title>Trainer card (cover)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
 <style>
 
-.mu {
-  --a: #5B21D6; --a2: #2E0F7A;
-  --b: #F0471A; --b2: #8F1D05;
-  --hi: #FFD60A; --ink: #0B0B12;
-  background: var(--ink);
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-}
-.mu h1, .mu .event, .mu .name, .mu .vs, .mu .part, .mu .round, .mu .rule, .mu .champ,
-.mu .kicker, .mu .tile, .mu .ask, .mu .follow, .mu .blank, .mu .shadow b {
-  font-family: 'Anton', 'Rubik', sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-}
+.slide { background: linear-gradient(180deg, var(--bg), var(--bg2)); color: #1B1730; }
+.table { background:
+    radial-gradient(ellipse 900px 700px at 45% 40%, rgba(255,255,255,.16), rgba(255,255,255,0) 70%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, rgba(255,255,255,0) 2px 26px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.035) 0 2px, rgba(255,255,255,0) 2px 26px); }
 
-/* The backdrop is positioned, so lift the content above it. */
-.mu > :not(.bleed) { position: relative; z-index: 1; }
+/* The card: a foil border around cream card stock. */
+.tc { width: 100%; height: 100%; padding: 14px; border-radius: 46px; background: conic-gradient(from 200deg at 50% 50%, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4);
+  box-shadow: 0 30px 60px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.7); }
+.tc-in { height: 100%; border-radius: 34px; background: linear-gradient(170deg, #FFFDF6, #F3ECDA);
+  box-shadow: inset 0 0 0 3px rgba(27,23,48,.85); padding: 18px 28px 16px;
+  display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+.lab { font-family: 'Chakra Petch', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 
-/* Backdrop: the slash runs through the middle of the safe box (y 840). */
-.mu .bg .half { position: absolute; inset: 0; }
-.mu .bg .top {
-  background:
-    radial-gradient(circle, rgba(255,255,255,.13) 3px, transparent 4px) 0 0 / 28px 28px,
-    linear-gradient(165deg, var(--a) 20%, var(--a2));
-  clip-path: polygon(0 0, 100% 0, 100% 764px, 0 904px);
-}
-.mu .bg .bottom {
-  background:
-    radial-gradient(circle, rgba(0,0,0,.16) 3px, transparent 4px) 0 0 / 28px 28px,
-    linear-gradient(165deg, var(--b) 35%, var(--b2));
-  clip-path: polygon(0 936px, 100% 796px, 100% 100%, 0 100%);
-}
-.mu .bg .slash {
-  position: absolute; inset: 0;
-  background: var(--hi);
-  clip-path: polygon(0 914px, 100% 774px, 100% 786px, 0 926px);
-}
+.tc-top { display: flex; justify-content: space-between; align-items: center; font-size: 30px; color: var(--accent); }
+.tc-top b { background: var(--accent); color: #fff; padding: 2px 14px 3px; border-radius: 10px; margin-left: 10px; }
 
-.mu .side { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
-.mu .side.b { justify-content: flex-end; }
+.tc-title { display: flex; flex-direction: column; }
+.tc-title .lab { font-size: 30px; color: #6B6580; }
+.tc-title h1 { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase;
+  font-size: var(--size, 124px); line-height: .9; letter-spacing: .005em; white-space: nowrap; }
 
-.mu .event {
-  align-self: flex-start;
-  font-size: 34px; line-height: 1; letter-spacing: 0.08em;
-  background: var(--ink); color: var(--hi);
-  padding: 10px 18px 12px;
-}
+/* The picture window. */
+.tc-art { position: relative; flex: 1 1 0; min-height: 0; border-radius: 18px; background: repeating-linear-gradient(115deg, rgba(255,255,255,.55) 0 3px, rgba(255,255,255,0) 3px 22px),
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,.9) 0 60px, rgba(255,255,255,0) 220px),
+    linear-gradient(125deg, #F9A8D4 0%, #FDE68A 22%, #A7F3D0 44%, #93C5FD 66%, #C4B5FD 84%, #F9A8D4 100%);
+  box-shadow: inset 0 0 0 4px var(--accent), inset 0 0 0 8px rgba(255,255,255,.75); overflow: hidden; }
+.tc-art img { position: absolute; left: 50%; top: 8px; height: calc(100% - 80px); transform: translateX(-50%);
+  filter: drop-shadow(0 10px 0 rgba(27,23,48,.18)); }
+.tc-art .no { position: absolute; right: 22px; top: 6px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 64px; color: rgba(27,23,48,.3); }
+.tc-art .tag { position: absolute; left: 4px; top: 4px; background: var(--accent); color: #fff; font-size: 30px; padding: 4px 18px 6px 16px; border-radius: 14px 0 18px 0; }
+.tc-art figcaption { position: absolute; left: 4px; right: 4px; bottom: 4px; height: 68px; background: rgba(27,23,48,.92); color: #fff;
+  border-radius: 0 0 14px 14px; display: flex; align-items: center; gap: 16px; padding: 0 20px; font-size: 33px; font-weight: 500; white-space: nowrap; }
+.tc-art figcaption .lab { color: #FDE68A; font-size: 32px; }
 
-.mu .vs {
-  flex: 0 0 150px;
-  display: flex; align-items: center; justify-content: center;
-}
-.mu .vs span {
-  width: 210px; height: 150px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 118px; line-height: 1; padding-bottom: 6px;
-  color: var(--ink); background: var(--hi);
-  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
-}
+/* The other five, as rows. */
+.tc-team { list-style: none; display: flex; flex-direction: column; }
+.tc-team li { display: flex; align-items: center; gap: 18px; height: 76px; border-bottom: 2px solid rgba(27,23,48,.16); }
+.tc-team li:first-child { border-top: 2px solid rgba(27,23,48,.16); }
+.tc-team .chip { flex: none; width: 70px; height: 70px; border-radius: 50%; background: repeating-linear-gradient(115deg, rgba(255,255,255,.55) 0 3px, rgba(255,255,255,0) 3px 22px),
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,.9) 0 60px, rgba(255,255,255,0) 220px),
+    linear-gradient(125deg, #F9A8D4 0%, #FDE68A 22%, #A7F3D0 44%, #93C5FD 66%, #C4B5FD 84%, #F9A8D4 100%); box-shadow: inset 0 0 0 3px var(--accent); display: grid; place-items: center; }
+.tc-team img { width: 66px; height: 66px; object-fit: contain; }
+.tc-team .who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.tc-team .lab { font-size: 30px; line-height: 1.05; color: var(--accent); }
+.tc-team .why { font-size: 34px; line-height: 1.1; font-weight: 500; white-space: nowrap; }
+.tc-team .no { flex: none; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 56px; color: rgba(27,23,48,.16); }
 
-/* ---------- 02: the fight card ---------- */
-.card h1 { font-size: 150px; line-height: 1; white-space: nowrap; text-shadow: 6px 6px 0 var(--ink); }
-.card .side.a h1 { margin-top: 10px; }
-.card .side.b h1 { text-align: right; margin-top: 18px; }
-.card .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
-.card .side.a .row { margin-top: 2px; }
-.card .fighter { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.card .art { width: 100%; height: 222px; display: flex; align-items: flex-end; justify-content: center; }
-.card .art img {
-  max-width: 100%; max-height: 100%; object-fit: contain;
-  filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(8px 10px 0 rgba(0,0,0,.35));
-}
-.card figcaption { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.card .name {
-  font-size: 44px; line-height: 1; margin-top: 8px;
-  background: var(--ink); padding: 7px 16px 10px;
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-}
-.card .why { text-wrap: balance; font-size: 31px; line-height: 1.12; font-weight: 700; margin-top: 8px; height: 70px; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+/* Signature move. */
+.tc-move { display: flex; align-items: center; gap: 18px; background: var(--accent); color: #fff; border-radius: 16px; padding: 10px 22px 12px; }
+.tc-move .txt { flex: 1; min-width: 0; }
+.tc-move .lab { font-size: 30px; color: #FDE68A; }
+.tc-move .lab span { color: #fff; }
+.tc-move p { font-size: 32px; line-height: 1.15; font-weight: 500; white-space: nowrap; }
+.tc-move .pow { flex: none; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 92px; line-height: 1; }
 
-/* ---------- 03: the verdict ---------- */
-.mu .bg.dark .top { clip-path: none; background:
-  radial-gradient(circle, rgba(255,255,255,.05) 3px, transparent 4px) 0 0 / 28px 28px,
-  linear-gradient(100deg, var(--a2) 0%, var(--ink) 42%, var(--ink) 52%, var(--b2) 100%); }
-.mu .bg.dark .bottom { display: none; }
-.verdict header { display: flex; flex-direction: column; }
-.verdict .event { font-size: 32px; }
-.verdict h1 { font-size: 150px; line-height: 1.02; margin-top: 4px; white-space: nowrap; }
-.verdict .duels { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
-.verdict .duel {
-  height: 252px;
-  display: grid; grid-template-columns: 196px 1fr 196px; align-items: center;
-  background: rgba(255,255,255,.07);
-  border: 4px solid rgba(255,255,255,.16);
-}
-.verdict .duel.win-a { background: linear-gradient(90deg, var(--a) 0%, rgba(91,33,214,.25) 45%, rgba(255,255,255,.05) 75%); border-color: var(--a); }
-.verdict .duel.win-b { background: linear-gradient(270deg, var(--b) 0%, rgba(240,71,26,.25) 45%, rgba(255,255,255,.05) 75%); border-color: var(--b); }
-.verdict .corner { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 8px; }
-.verdict .corner .art { width: 172px; height: 172px; display: flex; align-items: center; justify-content: center; }
-.verdict .corner img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.verdict .corner .name { font-size: 34px; line-height: 1; margin-top: 8px; }
-.verdict .corner.won img { filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff); }
-.verdict .corner.lost img { filter: grayscale(1) brightness(.95) contrast(.9); opacity: .8; }
-.verdict .corner.lost .name { color: rgba(255,255,255,.6); text-decoration: line-through; text-decoration-thickness: 3px; }
-.verdict .call { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 6px; }
-.verdict .round { font-size: 32px; line-height: 1; color: var(--hi); letter-spacing: 0.1em; }
-.verdict .rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; font-size: 46px; line-height: 1; white-space: nowrap; }
-.verdict .rule .type { font-weight: 400; padding: 6px 12px 9px; }
-.verdict .rule i { font-style: normal; font-size: 32px; }
-.verdict .call .why { text-wrap: balance; font-size: 30px; line-height: 1.15; font-weight: 500; margin-top: 12px; }
+/* Weakness, catch rate, badge. */
+.tc-stats { display: grid; grid-template-columns: 1fr 270px; grid-template-rows: 1fr 1fr; gap: 10px 12px; }
+.tc-stats > div { border: 3px solid rgba(27,23,48,.85); border-radius: 16px; padding: 6px 16px 9px; background: rgba(255,255,255,.6); }
+.tc-stats .lab { display: block; font-size: 30px; line-height: 1.15; color: var(--accent); }
+.tc-stats p { font-size: 32px; line-height: 1.15; font-weight: 700; white-space: nowrap; }
+.tc-stats .catch { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tc-stats .catch p { font-size: 30px; font-weight: 500; }
+.tc-stats .big { flex: none; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 78px; line-height: .9; }
+.tc-stats .badge { grid-column: 2; grid-row: 1 / 3; padding: 8px 6px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: repeating-linear-gradient(115deg, rgba(255,255,255,.55) 0 3px, rgba(255,255,255,0) 3px 22px),
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,.9) 0 60px, rgba(255,255,255,0) 220px),
+    linear-gradient(125deg, #F9A8D4 0%, #FDE68A 22%, #A7F3D0 44%, #93C5FD 66%, #C4B5FD 84%, #F9A8D4 100%); text-align: center; }
+.tc-stats .badge svg { width: 104px; height: 104px; display: block; }
+.tc-stats .badge p { font-size: 30px; line-height: 1.05; white-space: normal; }
 
-.verdict .result { flex: 1; display: flex; flex-direction: column; margin-top: 14px; min-height: 0; }
-.verdict .score { display: grid; grid-template-columns: 1fr 1fr; }
-.verdict .tile { display: flex; align-items: center; justify-content: space-between; height: 112px; padding: 0 26px; }
-.verdict .tile.a { background: var(--a); }
-.verdict .tile.b { background: var(--b); }
-.verdict .tile em { font-style: normal; font-size: 60px; line-height: 1; }
-.verdict .tile strong { font-weight: 400; font-size: 96px; line-height: 1; }
-.verdict .win-b .tile.a, .verdict .win-a .tile.b { filter: saturate(.55) brightness(.6); }
-.verdict .banner {
-  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: var(--hi); color: var(--ink);
-}
-.verdict .kicker { font-size: 38px; line-height: 1; letter-spacing: 0.1em; }
-.verdict .champ { font-size: 132px; line-height: 1.02; white-space: nowrap; }
+.tc-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.tc-foot i { font-size: 30px; color: #4A4560; white-space: nowrap; }
 
-/* ---------- 01: the cover ---------- */
-.cover .marks { display: flex; align-items: stretch; gap: 0; }
-.cover .part { font-size: 40px; line-height: 1; background: var(--hi); color: var(--ink); padding: 10px 18px 12px; }
-.cover .event { font-size: 40px; }
-.cover .pair { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 0; }
-.cover h1 { font-size: 196px; line-height: .98; text-shadow: 8px 8px 0 var(--ink); }
-.cover .side.b h1 { text-align: right; }
-.cover .shadow { position: relative; width: 370px; height: 370px; flex: 0 0 370px; display: flex; align-items: center; justify-content: center; }
-.cover .shadow img { max-width: 100%; max-height: 100%; object-fit: contain; filter: brightness(0) drop-shadow(0 0 0 var(--hi)) ; opacity: .92; }
-.cover .side.b .shadow img { transform: scaleX(-1); }
-.cover .shadow b { position: absolute; font-size: 170px; line-height: 1; color: var(--hi); }
-.cover .hook {
-  font-size: 44px; line-height: 1.15; font-weight: 700;
-  background: var(--ink); padding: 22px 28px 24px;
-  border-left: 14px solid var(--hi);
-}
+/* Cover: a face-down card. */
+.cover, .closing { color: #fff; display: flex; flex-direction: column; }
+.cv-top { display: flex; align-items: center; gap: 18px; font-size: 34px; color: #FDE68A; }
+.cv-top b { background: conic-gradient(from 200deg at 50% 50%, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4); color: #1B1730; padding: 6px 20px 8px; border-radius: 12px; }
+.cover h1 { margin-top: 26px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 140px; line-height: .88; }
+.cover h1 span { display: block; white-space: nowrap; }
+.cover h1 span:last-child { background: linear-gradient(100deg, #F9A8D4, #FDE68A 30%, #A7F3D0 55%, #93C5FD 80%, #C4B5FD); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cv-stage { flex: 1; min-height: 0; display: grid; place-items: center; }
+.mystery { width: 520px; height: 720px; padding: 12px; border-radius: 36px; background: conic-gradient(from 200deg at 50% 50%, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4); transform: rotate(-5deg); box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+.mystery-in { height: 100%; border-radius: 26px; background: repeating-linear-gradient(115deg, rgba(255,255,255,.55) 0 3px, rgba(255,255,255,0) 3px 22px),
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,.9) 0 60px, rgba(255,255,255,0) 220px),
+    linear-gradient(125deg, #F9A8D4 0%, #FDE68A 22%, #A7F3D0 44%, #93C5FD 66%, #C4B5FD 84%, #F9A8D4 100%); box-shadow: inset 0 0 0 3px rgba(27,23,48,.85); display: flex; flex-direction: column; align-items: center; padding: 22px 26px; gap: 12px; color: #1B1730; }
+.mystery .lab { font-size: 30px; align-self: stretch; display: flex; justify-content: space-between; }
+.mystery .q { flex: 1; display: grid; place-items: center; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 430px; line-height: .8; color: #1B1730; }
+.mystery .bar { align-self: stretch; height: 30px; border-radius: 8px; background: rgba(27,23,48,.88); }
+.mystery .bar.s { width: 62%; align-self: flex-start; }
+.cv-hook { font-size: 44px; white-space: nowrap; line-height: 1.2; font-weight: 700; }
 
-/* ---------- closing ---------- */
-.closing h1 { font-size: 106px; line-height: 1.02; margin-top: 12px; white-space: nowrap; text-shadow: 6px 6px 0 var(--ink); }
-.closing .blank {
-  flex: 1; margin: 22px 0; min-height: 0;
-  display: flex; align-items: center; justify-content: space-between; padding: 0 44px;
-  border: 8px dashed rgba(255,255,255,.85);
-  background: rgba(0,0,0,.22);
-}
-.closing .blank b { font-weight: 400; font-size: 230px; line-height: 1; color: var(--hi); }
-.closing .blank span { font-size: 96px; line-height: 1; }
-.closing .side.b .blank { margin-top: 30px; }
-.closing .ask { font-size: 80px; line-height: 1.02; white-space: nowrap; text-shadow: 5px 5px 0 var(--ink); }
-.closing .follow {
-  font-size: 66px; line-height: 1; margin-top: 16px;
-  background: var(--hi); color: var(--ink); padding: 20px 26px 24px; text-align: center;
-}
+/* Closing: an empty slot for your card. */
+.closing h1 { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 158px; line-height: .88; }
+.closing h1 span { display: block; white-space: nowrap; }
+.slot { width: 460px; height: 620px; border-radius: 36px; border: 6px dashed rgba(255,255,255,.7); transform: rotate(4deg); display: grid; place-items: center; text-align: center; font-size: 58px; line-height: 1.1; color: #FDE68A; background: rgba(255,255,255,.06); padding: 30px; }
+.cl-lines { font-size: 52px; line-height: 1.15; font-weight: 700; }
+.cl-follow { margin-top: 26px; align-self: flex-start; background: conic-gradient(from 200deg at 50% 50%, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4, #FDE68A, #A7F3D0, #93C5FD, #C4B5FD, #F9A8D4); color: #1B1730; font-size: 48px; padding: 12px 34px 16px; border-radius: 18px; }
 
 </style>
 <link rel="stylesheet" href="slides.css">
 </head>
 <body>
-<main class="slide mu cover">
-  <div class="bleed bg">
-    <div class="half top"></div>
-    <div class="half bottom"></div>
-    <div class="slash"></div>
+<main class="slide cover" style="--bg:#17133A;--bg2:#060414;">
+  <div class="bleed table"></div>
+  <p class="cv-top lab"><b>Part 1</b><span>Trainer cards</span></p>
+  <h1><span>What’s your</span><span>trainer card?</span></h1>
+  <div class="cv-stage">
+    <div class="mystery"><div class="mystery-in">
+      <p class="lab"><span>Trainer class</span><span>No. ????</span></p>
+      <p class="q">?</p>
+      <span class="bar"></span><span class="bar s"></span>
+    </div></div>
   </div>
-  <section class="side a">
-    <p class="marks"><span class="part">Part 1</span><span class="event">Pokémon team showdown</span></p>
-    <div class="pair">
-      <h1>Your<br>side</h1>
-      <div class="shadow"><img src="../../sprites/charizard.png" alt="Charizard"><b>?</b></div>
-    </div>
-  </section>
-  <div class="vs"><span>VS</span></div>
-  <section class="side b">
-    <div class="pair">
-      <div class="shadow"><img src="../../sprites/blastoise.png" alt="Blastoise"><b>?</b></div>
-      <h1>Their<br>side</h1>
-    </div>
-    <p class="hook">Three duels. Type advantage picks the winner.</p>
-  </section>
+  <p class="cv-hook">Your personality picks the team.</p>
 </main>
 </body>
 </html>

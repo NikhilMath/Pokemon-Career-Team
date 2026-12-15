@@ -261,7 +261,7 @@ export const css = `
 .verdict .duels { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
 .verdict .duel {
   height: 252px;
-  display: grid; grid-template-columns: 196px 1fr 196px; align-items: center;
+  display: grid; grid-template-columns: 196px minmax(0, 1fr) 196px; align-items: center;
   background: rgba(255,255,255,.07);
   border: 4px solid rgba(255,255,255,.16);
 }
