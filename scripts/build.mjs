@@ -84,8 +84,8 @@ const latest = (s) => s.parts[s.parts.length - 1];
 // A fixed run (like the 3-part zodiac series) reads in order; an open-ended
 // series shows its newest part first.
 const ordered = (s) => (s.total ? s.parts : [...s.parts].reverse());
-const statusOf = (s) => (s.finished ? 'finished' : 'growing');
-const STATUS = { growing: 'Ready to grow', planned: 'Planned', finished: 'Finished' };
+const statusOf = (s) => (s.test ? 'testing' : s.finished ? 'finished' : 'growing');
+const STATUS = { growing: 'Ready to grow', planned: 'Planned', finished: 'Finished', testing: 'Testing' };
 
 // What a part adds to its series' "covered so far" list. Most parts cover
 // their items (states, majors, dates...). A Pokémon GO part covers one type:
@@ -104,10 +104,6 @@ const thumbs = new Map();
 const thumb = (p) => (thumbs.get(p.slug)
   ? `<img class="cover" src="${thumbPath(p.slug)}?v=${thumbs.get(p.slug)}" width="360" height="640" alt="" loading="lazy">`
   : `<span class="cover blank" style="--c:${colorOf(p)}"></span>`);
-
-// One square per part in its cover color, and a dashed one for the part
-// that comes next: how big a series is, at a glance.
-const boxes = (s) => `<span class="boxes" aria-hidden="true">${s.parts.map((p) => `<span style="--c:${colorOf(p)}"></span>`).join('')}${s.finished ? '' : '<span class="next"></span>'}</span>`;
 
 const head = ({ title, description, extra = '' }) => `<!doctype html>
 <html lang="en">
@@ -149,8 +145,8 @@ const seriesCard = (s) => {
         <div class="card-body">
           <p class="tag">${esc(GROUPS[s.group])}</p>
           <h3><a href="${seriesUrl(s)}">${esc(s.name)}</a>${wip ? ` ${yieldSign('Has a part that is not finished yet')}` : ''}</h3>
-          <p class="meta">${plural(s.parts.length, 'part')} · ${plural(teams, 'team')}</p>
-          ${boxes(s)}${s.upcoming ? `
+          <p class="meta">${s.test ? plural(s.parts.length, 'format') : `${plural(s.parts.length, 'part')} · ${plural(teams, 'team')}`}</p>
+          ${s.upcoming ? `
           <p class="next-up">${esc(s.upcoming)}</p>` : ''}
         </div>
       </li>`;
@@ -174,12 +170,16 @@ ${cards}
 ` : '');
 
 const homePage = () => {
-  const growing = SERIES.filter((s) => !s.finished);
-  const finished = SERIES.filter((s) => s.finished);
-  const teams = PARTS.reduce((n, p) => n + p.items.length, 0);
+  // Testing series (formats being tried out) get their own shelf at the
+  // bottom and aren't counted.
+  const real = SERIES.filter((s) => !s.test);
+  const growing = real.filter((s) => !s.finished);
+  const finished = real.filter((s) => s.finished);
+  const testing = SERIES.filter((s) => s.test);
+  const realParts = real.flatMap((s) => s.parts);
+  const teams = realParts.reduce((n, p) => n + p.items.length, 0);
   const todo = SERIES.flatMap((s) => s.parts.filter((p) => unfinished(s, p)).map((p) => ({ s, p })));
-  const used = Object.keys(GROUPS).filter((g) => SERIES.some((s) => s.group === g) || PLANNED.some((p) => (GROUPS[p.group] ? p.group : 'other') === g));
-  return `${head({ title: SITE_TITLE, description: `${SERIES.length} series of TikTok slideshows: your Pokémon team based on who you are.` })}
+  return `${head({ title: SITE_TITLE, description: `${real.length} series of TikTok slideshows: your Pokémon team based on who you are.` })}
 <body class="page-home">
 ${topbar()}
 
@@ -189,7 +189,7 @@ ${topbar()}
     <ul class="home-team" aria-hidden="true">
 ${HOME_TEAM.map((n) => `      <li><img src="sprites/${n}.png" alt="" width="96" height="96"></li>`).join('\n')}
     </ul>
-    <p class="stats">${plural(SERIES.length, 'series', 'series')} · ${plural(PARTS.length, 'part')} · ${plural(teams, 'team')} · ${PLANNED.length} planned</p>
+    <p class="stats">${plural(real.length, 'series', 'series')} · ${plural(realParts.length, 'part')} · ${plural(teams, 'team')} · ${PLANNED.length} planned</p>
     <a class="search-field" href="covered.html" data-search role="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Have I done it already? Search everything</span></a>
   </section>
 ${todo.length ? `
@@ -200,12 +200,7 @@ ${todo.map(({ s, p }) => `      <li><a href="${p.slug}.html"><strong>${esc(s.nam
     </ul>
   </section>
 ` : ''}
-  <div class="filters" role="group" aria-label="Show one theme" hidden>
-    <button class="chip" type="button" data-filter="" aria-pressed="true">All</button>
-${used.map((g) => `    <button class="chip" type="button" data-filter="${g}" aria-pressed="false">${esc(GROUPS[g])}</button>`).join('\n')}
-  </div>
-
-${shelf('growing', growing.map(seriesCard).join('\n'), growing.length)}${shelf('planned', PLANNED.map(plannedCard).join('\n'), PLANNED.length)}${shelf('finished', finished.map(seriesCard).join('\n'), finished.length)}</main>
+${shelf('growing', growing.map(seriesCard).join('\n'), growing.length)}${shelf('planned', PLANNED.map(plannedCard).join('\n'), PLANNED.length)}${shelf('finished', finished.map(seriesCard).join('\n'), finished.length)}${shelf('testing', testing.map(seriesCard).join('\n'), testing.length)}</main>
 
 ${footer()}
 ${navScript()}
@@ -225,7 +220,6 @@ const seriesPage = (s) => {
 ${topbar([{ text: s.name }])}
 
 <header class="intro">
-  ${boxes(s)}
   <p class="eyebrow">${esc(GROUPS[s.group])} · <span class="status-${statusOf(s)}">${STATUS[statusOf(s)]}</span></p>
   <h1>${esc(s.name)}</h1>
   <p>${esc(s.title)}. ${s.total ? `${plural(s.total, 'part')}` : plural(s.parts.length, 'part')}, ${plural(teams, 'team')}.</p>
@@ -396,7 +390,12 @@ ${slides.map((sl, i) => `      <button type="button" role="tab" style="--c:${sl.
       </div>
     </div>
   </section>
-${part.items.length ? `
+${s.test && video ? `
+  <section class="watch" aria-labelledby="watch-heading">
+    <h2 id="watch-heading">As a video</h2>
+    <video controls playsinline preload="none" poster="${thumbs.get(part.slug) ? `${thumbPath(part.slug)}?v=${thumbs.get(part.slug)}` : png(slides[0])}" src="export/${part.slug}/${video.file}?v=${video.v}" width="1080" height="1920"></video>
+  </section>
+` : ''}${part.items.length ? `
   <section class="in-part" aria-labelledby="in-part-heading">
     <h2 id="in-part-heading">In this part</h2>
     <ul class="chips">${part.items.map((it, i) => `<li style="--c:${it.bg}"><button type="button" data-go="${i + 1}">${esc(it.short ?? it.label)}</button></li>`).join('')}</ul>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>One evolving partner (cover)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+<style>
+
+.slide {
+  color: #fff;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  display: flex; flex-direction: column;
+}
+.bleed.grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 2px, transparent 2px);
+  background-size: 90px 90px;
+}
+.bleed.shine { background: radial-gradient(900px 700px at 45% 8%, rgba(255,255,255,.16), transparent 70%); }
+.display { font-family: 'Bungee', 'Rubik', sans-serif; font-weight: 400; text-transform: uppercase; }
+
+/* The burst behind a Pokémon: rays and a soft glow. */
+.art { position: relative; flex: none; display: grid; place-items: center; }
+.art .burst {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 45%, transparent 72%),
+    repeating-conic-gradient(from 0deg, var(--accent) 0deg 9deg, transparent 9deg 22.5deg);
+  -webkit-mask: radial-gradient(closest-side, #000 60%, transparent 100%);
+          mask: radial-gradient(closest-side, #000 60%, transparent 100%);
+  opacity: .9;
+}
+.art img { position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 10px 0 rgba(0,0,0,.28)); }
+
+.pill {
+  display: inline-block; align-self: flex-start;
+  background: var(--accent); color: var(--ink);
+  border-radius: 999px; padding: 10px 28px 8px;
+  font-size: 32px; line-height: 1.1; letter-spacing: .02em;
+}
+
+/* ---- A subject slide ---- */
+.evo header { flex: none; }
+.evo .kicker { font-size: 30px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.evo h1 { font-size: 76px; line-height: 1.02; margin-top: 8px; text-shadow: 0 6px 0 rgba(0,0,0,.3); }
+.stages { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 18px; }
+.stage {
+  flex: none; display: flex; align-items: center; gap: 24px;
+  background: rgba(255,255,255,.09); border: 3px solid rgba(255,255,255,.2);
+  border-radius: 40px; padding: 14px 26px;
+}
+.stage.flip { flex-direction: row-reverse; }
+.stage.s1 { height: 288px; } .stage.s1 .art { width: 252px; height: 252px; }
+.stage.s2 { height: 330px; } .stage.s2 .art { width: 298px; height: 298px; }
+.stage.s3 { height: 392px; border-color: var(--accent); background: rgba(255,255,255,.14); }
+.stage.s3 .art { width: 352px; height: 352px; }
+.stage .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.stage .pill { font-size: 28px; padding: 8px 22px 6px; }
+.stage .name { font-size: 50px; font-weight: 900; line-height: 1.05; margin-top: 10px; }
+.stage .lvl { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+.stage .lvl b { font-size: 32px; color: var(--accent); white-space: nowrap; }
+.stage .xp { flex: 1; height: 16px; border-radius: 8px; background: rgba(0,0,0,.4); overflow: hidden; }
+.stage .xp i { display: block; height: 100%; background: var(--accent); border-radius: 8px; }
+.stage .why { font-size: 34px; font-weight: 500; line-height: 1.18; margin-top: 10px; text-wrap: balance; }
+.arrow { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 16px; }
+.arrow svg { width: 46px; height: 46px; flex: none; }
+.arrow span { font-size: 30px; font-weight: 700; font-style: italic; color: var(--accent); }
+
+/* ---- Cover ---- */
+.cover .top { display: flex; align-items: center; gap: 22px; flex: none; }
+.cover .top .kicker { font-size: 32px; font-weight: 700; letter-spacing: .04em; }
+.cover h1 { font-size: 146px; line-height: .94; margin-top: 28px; text-shadow: 0 9px 0 rgba(0,0,0,.35); flex: none; }
+.cover h1 .hot { color: var(--accent); }
+.cover .line { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 6px; }
+.cover .step { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cover .step b { font-size: 30px; color: var(--accent); }
+.cover .step.c1 .art { width: 170px; height: 170px; }
+.cover .step.c2 .art { width: 240px; height: 240px; }
+.cover .step.c3 .art { width: 310px; height: 310px; }
+.cover .go { width: 44px; height: 44px; flex: none; margin-bottom: 80px; }
+.cover .hook {
+  flex: none; margin-top: 22px; background: var(--accent); color: var(--ink);
+  border-radius: 32px; padding: 26px 34px; font-size: 44px; font-weight: 900; line-height: 1.12; text-wrap: balance;
+}
+
+.cover .say {
+  flex: none; margin-top: 30px; align-self: flex-start;
+  border: 4px solid #fff; border-radius: 18px; background: rgba(0,0,0,.35);
+  padding: 16px 26px; font-size: 36px; font-weight: 700;
+}
+/* ---- Closing ---- */
+.closing { justify-content: center; }
+.closing h1 { font-size: 150px; line-height: .98; margin-top: 30px; text-shadow: 0 9px 0 rgba(0,0,0,.35); }
+.closing .eggs { display: flex; align-items: center; gap: 18px; margin-top: 56px; }
+.closing .egg { position: relative; display: grid; place-items: center; flex: none; }
+.closing .egg .burst { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 45%, transparent 72%),
+    repeating-conic-gradient(from 0deg, var(--accent) 0deg 9deg, transparent 9deg 22.5deg);
+  -webkit-mask: radial-gradient(closest-side, #000 60%, transparent 100%); mask: radial-gradient(closest-side, #000 60%, transparent 100%); }
+.closing .egg span { position: relative; color: var(--ink); line-height: 1; }
+.closing .e1 { width: 150px; height: 150px; } .closing .e1 span { font-size: 70px; }
+.closing .e2 { width: 210px; height: 210px; } .closing .e2 span { font-size: 100px; }
+.closing .e3 { width: 290px; height: 290px; } .closing .e3 span { font-size: 140px; }
+.closing .go { width: 44px; height: 44px; flex: none; }
+.closing .ask { font-size: 44px; font-weight: 700; line-height: 1.2; margin-top: 56px; text-wrap: balance; }
+.closing .follow { margin-top: 44px; font-size: 44px; padding: 20px 40px 16px; }
+
+</style>
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide cover" style="--bg:#1B1464;--bg2:#0A0730;--accent:#FFD23F;--ink:#1B1464">
+  <div class="bleed grid"></div><div class="bleed shine"></div>
+  <div class="top"><span class="pill display">Part 1</span><span class="kicker">One partner. Three stages.</span></div>
+  <h1 class="display"><span>Your</span><br><span>partner</span><br><span class="hot">evolves</span><br><span>with you</span></h1>
+  <p class="say">What? Your partner is evolving!</p>
+  <div class="line"><div class="step c1"><div class="art"><div class="burst"></div><img src="../../sprites/pichu.png" alt="Pichu"></div><b class="display">Lv. 1</b></div><svg class="go" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-90 24 24)" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l16 13L40 8"/><path d="M8 27l16 13 16-13"/></g></svg><div class="step c2"><div class="art"><div class="burst"></div><img src="../../sprites/pikachu.png" alt="Pikachu"></div><b class="display">Lv. 30</b></div><svg class="go" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-90 24 24)" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l16 13L40 8"/><path d="M8 27l16 13 16-13"/></g></svg><div class="step c3"><div class="art"><div class="burst"></div><img src="../../sprites/raichu.png" alt="Raichu"></div><b class="display">Lv. 99</b></div></div>
+  <p class="hook">Day one or five years in: which stage are you?</p>
+</main>
+</body>
+</html>

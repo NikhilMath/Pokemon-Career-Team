@@ -1,3 +1,5 @@
+// `npm run export` renders every part that isn't frozen;
+// `npm run export -- <slug> <slug>` only those.
 // Renders every slides/part-<n>/*.html to a 1080x1920 PNG in export/part-<n>/
 // with Playwright, checks each slide's layout, and bundles each part's PNGs
 // into one .zip for the site.
@@ -26,14 +28,18 @@ const SAFE = { top: 160, right: W - 180, bottom: H - 400, left: 72 };
 
 // Frozen parts keep the PNGs they were posted with and are never re-rendered.
 const frozen = PARTS.filter((p) => p.frozen).map((p) => p.slug);
-const parts = PARTS.filter((p) => !p.frozen).map((p) => p.slug);
+const live = PARTS.filter((p) => !p.frozen).map((p) => p.slug);
+// `npm run export -- cities-part-3` renders only the parts named.
+const only = process.argv.slice(2);
+const parts = only.length ? live.filter((s) => only.includes(s)) : live;
+for (const slug of only) if (!live.includes(slug)) console.warn(`! ${slug} is not a part that can be exported (frozen, or no such part)\n`);
 for (const slug of frozen) console.log(`- ${slug} is frozen, keeping its PNGs as posted\n`);
 
 // Clear anything from an earlier layout or numbering so the site and the
 // .zips only hold current slides.
 await mkdir(EXPORT, { recursive: true });
 for (const e of await readdir(EXPORT, { withFileTypes: true })) {
-  if (!e.isDirectory() || ![...parts, ...frozen].includes(e.name)) await rm(join(EXPORT, e.name), { recursive: true });
+  if (!e.isDirectory() || ![...live, ...frozen].includes(e.name)) await rm(join(EXPORT, e.name), { recursive: true });
 }
 
 // Runs in the page: returns layout problems and the area the content uses.

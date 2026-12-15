@@ -25,11 +25,22 @@ export const TIMING = { cover: 2.5, item: 4, closing: 3, swipe: 0.35 };
 // Pokémon GO lists every Pokémon's moves. A 12-slide cities part still
 // comes in under a minute, so a Short with licensed music is not blocked.
 const ITEM_BY_SERIES = { cities: 5, attackers: 5 };
-export const timingFor = (slug) => ({ ...TIMING, item: ITEM_BY_SERIES[slug.split('-')[0]] ?? TIMING.item });
-export const lengthOf = (slug, slides) => {
+// A part can set its own timing and transition with `video`, for formats
+// that are really videos (a team revealed one Pokémon at a time):
+//   video: { transition: 'fade', swipe: 0.2, cover: 1.5, item: 1, closing: 3 }
+// `transition` is any ffmpeg xfade transition (slideleft, the swipe, by
+// default; fade for a cut that pops in). One slide can hold longer or
+// shorter than the rest with its own `hold` (seconds).
+const partOf = (slug) => PARTS.find((p) => p.slug === slug);
+export const timingFor = (slug) => ({ ...TIMING, item: ITEM_BY_SERIES[slug.split('-')[0]] ?? TIMING.item, ...partOf(slug)?.video });
+// Seconds each slide is held, cover first and closing slide last.
+const holdsFor = (slug, slides) => {
   const t = timingFor(slug);
-  return t.cover + t.closing + t.item * (slides - 2) + t.swipe * (slides - 1);
+  const items = partOf(slug)?.items ?? [];
+  return Array.from({ length: slides }, (_, i) => (i === 0 ? t.cover : i === slides - 1 ? t.closing : items[i - 1]?.hold ?? t.item));
 };
+export const lengthOf = (slug, slides) =>
+  holdsFor(slug, slides).reduce((a, b) => a + b, 0) + timingFor(slug).swipe * (slides - 1);
 const FPS = 30;
 
 export const videoName = (slug) => `pokemon-team-${slug}.mp4`;
@@ -40,7 +51,7 @@ export async function makeVideo(slug) {
   if (pngs.length < 2) throw new Error(`export/${slug} has no slides to make a video from`);
 
   const t = timingFor(slug);
-  const holds = pngs.map((f, i) => (i === 0 ? t.cover : i === pngs.length - 1 ? t.closing : t.item));
+  const holds = holdsFor(slug, pngs.length);
   const { swipe } = t;
   const args = ['-y', '-loglevel', 'error'];
   // Each slide's clip also covers the swipe in from the slide before and the
@@ -59,7 +70,7 @@ export async function makeVideo(slug) {
   for (let i = 1; i < pngs.length; i++) {
     offset += holds[i - 1];
     const out = i === pngs.length - 1 ? 'v' : `x${i}`;
-    filters.push(`[${last}][s${i}]xfade=transition=slideleft:duration=${swipe}:offset=${offset.toFixed(3)}[${out}]`);
+    filters.push(`[${last}][s${i}]xfade=transition=${t.transition ?? 'slideleft'}:duration=${swipe}:offset=${offset.toFixed(3)}[${out}]`);
     last = out;
     offset += swipe;
   }

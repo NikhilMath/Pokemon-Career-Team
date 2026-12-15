@@ -221,11 +221,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 900;
 }
 
-/* One square per part, and a dashed one for the part that comes next. */
-.boxes { display: flex; flex-wrap: wrap; gap: 4px; }
-.boxes span { width: 14px; height: 14px; border-radius: 4px; background: var(--c); }
-.boxes .next { background: none; border: 2px dashed var(--muted); opacity: 0.7; }
-
 /* Yield sign on a series or part that isn't finished yet. */
 .wip { flex: none; width: 16px; height: 15px; vertical-align: -2px; }
 .part-n .wip, .pill .wip { width: 13px; height: 12px; margin-left: 2px; }
@@ -244,6 +239,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .status-growing { color: #22C55E; }
 .status-finished { color: #EF4444; }
 .status-planned { color: var(--muted); }
+.status-testing { color: #38BDF8; }
 
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
 
@@ -362,32 +358,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .todo a { text-underline-offset: 3px; }
 .todo li span { margin-left: 6px; color: var(--muted); font-size: 14px; }
 
-.filters {
-  display: flex;
-  gap: 8px;
-  margin: 28px -24px 0;
-  padding: 0 24px 2px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.filters::-webkit-scrollbar { display: none; }
-
-.chip {
-  flex: none;
-  min-height: 38px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: none;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.chip:hover { background: var(--panel); }
-.chip[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--bg); }
-
 .shelf { margin-top: 36px; }
 
 .shelf h2 {
@@ -400,6 +370,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .shelf-growing h2 { color: #22C55E; }
 .shelf-planned h2 { color: #FACC15; }
 .shelf-finished h2 { color: #EF4444; }
+.shelf-testing h2 { color: #38BDF8; }
 
 .cards {
   list-style: none;
@@ -437,7 +408,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .card h3 { margin-top: 2px; font-size: 20px; font-weight: 900; line-height: 1.15; }
 .card .meta { margin-top: 4px; color: #CBD5E1; font-size: 14px; }
-.card .boxes { margin-top: 10px; }
 
 .next-up, .names {
   display: -webkit-box;
@@ -458,9 +428,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card.planned .meta { margin-top: 2px; color: var(--muted); font-size: 13px; }
 
 /* ---------- A series: its parts and what it has covered ---------- */
-
-.intro .boxes { justify-content: center; }
-.intro .boxes span { width: 20px; height: 20px; border-radius: 5px; }
 
 .page-series main > section, .all-covered { margin-top: 24px; }
 .page-series h2, .in-part h2, .covered-series h2 { font-size: 22px; font-weight: 900; }
@@ -590,6 +557,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pill.back { border-color: transparent; color: var(--muted); padding-left: 4px; }
 .pill.back::before { width: 7px; height: 7px; border-radius: 0; background: none; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); }
 
+/* Testing parts: the video, to watch on the page. */
+.watch { margin: 32px auto 0; padding: 0 24px; text-align: center; }
+.watch h2 { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.watch video { display: block; width: min(320px, 100%); height: auto; aspect-ratio: 9 / 16; margin: 12px auto 0; border-radius: 22px; background: #1E293B; box-shadow: 0 0 0 1px var(--line); }
+
 .in-part { max-width: 720px; margin: 32px auto 0; padding: 0 24px; text-align: center; }
 .in-part h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .in-part .chips { justify-content: center; margin-top: 12px; }
@@ -646,7 +618,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   .home { padding: 0 16px 16px; }
   .hero { padding-top: 28px; }
-  .filters { margin: 22px -16px 0; padding: 0 16px 2px; }
   .shelf { margin-top: 28px; }
   .cards, .shelf-planned .cards, .part-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .shelf-planned .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

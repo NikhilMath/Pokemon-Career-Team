@@ -36,6 +36,12 @@ import attackers1 from './attackers/part-1.mjs';
 import attackers2 from './attackers/part-2.mjs';
 import cities1 from './cities/part-1.mjs';
 import cities2 from './cities/part-2.mjs';
+import examples1 from './examples/part-1.mjs';
+import examples2 from './examples/part-2.mjs';
+import examples3 from './examples/part-3.mjs';
+import examples4 from './examples/part-4.mjs';
+import examples5 from './examples/part-5.mjs';
+import examples6 from './examples/part-6.mjs';
 
 export const SITE_TITLE = 'Pokémon Team Series';
 
@@ -53,11 +59,27 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //             sidebar
 //   size      how many items a full part has: a part with fewer shows the
 //             yellow yield sign on the site until it's full
-//   group     its theme (a key of GROUPS below): a tag on its card and a
-//             filter on the home page
+//   group     its theme (a key of GROUPS below): a tag on its card
+//   test      not a real series: formats being tried out. It sits under
+//             Testing at the bottom of the home page and isn't counted
 //   special   every team needs a legendary or mythical (checked by
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
+  {
+    // Not for posting: one part per slide or video format, to see what a
+    // format looks like before a real series uses it. Each part names its
+    // `format`, drawn by scripts/templates/examples/<format>.mjs.
+    id: 'examples',
+    group: 'test',
+    name: 'Testing / Examples',
+    title: 'Formats to try',
+    template: 'examples',
+    css: 'examples.css',
+    src: 'scripts/examples',
+    prefix: 'examples-part-',
+    test: true,
+    parts: [examples1, examples2, examples3, examples4, examples5, examples6],
+  },
   {
     // US cities, 10 a part: Part 1 was big cities drawn at random, Part 2
     // mid-sized cities, later parts the cities people comment.
@@ -185,8 +207,7 @@ const SERIES_LIST = [
   },
 ];
 
-// Themes a series can belong to, in the order their filters show on the
-// home page. A series with no `group` (or a new one not listed here) lands
+// Themes a series can belong to. A series with no `group` (or a new one not listed here) lands
 // in Other.
 export const GROUPS = {
   you: 'Who you are',
@@ -194,6 +215,7 @@ export const GROUPS = {
   work: 'School and work',
   into: 'What you’re into',
   go: 'Pokémon GO',
+  test: 'Testing',
   other: 'Other',
 };
 
@@ -225,7 +247,7 @@ export const SERIES = [...SERIES_LIST].sort((a, b) => a.name.localeCompare(b.nam
     slug: `${s.prefix}${i + 1}`,
     src: `${s.src}/part-${i + 1}.mjs`,
     series,
-    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.cities ?? p.birthdays ?? p.animals ?? p.teams ?? []).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.city ?? it.state ?? it.date ?? it.animal ?? it.group })),
+    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.cities ?? p.birthdays ?? p.animals ?? p.teams ?? p.slides ?? []).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.city ?? it.state ?? it.date ?? it.animal ?? it.group ?? it.name })),
   }));
   return series;
 });

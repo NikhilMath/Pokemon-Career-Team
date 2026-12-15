@@ -4,7 +4,7 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 **Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. It has three levels, so no page gets longer as series are added:
 
-- **Home** (`index.html`): every series as a card with its newest cover, how many parts and teams it has, and one square per part. Series sit under Ready to grow, Planned and Finished, and the theme buttons (Who you are, Where you live, …) show one theme at a time. Parts that still need work are listed at the top.
+- **Home** (`index.html`): every series as a card with its newest cover and how many parts and teams it has. Series sit under Ready to grow, Planned and Finished, each tagged with its theme (Who you are, Where you live, …). Parts that still need work are listed at the top.
 - **A series** (`series-<id>.html`): its parts with what each covered, and **Covered so far**, everything the series has done. Type in "Have I done… ?" and it says Already done (and in which part) or Not covered yet; A to Z sorts it, Copy list copies it, and Check a list of requests takes a pasted list of comments and marks each one new, already done or a maybe.
 - **A part** (`<slug>.html`): swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description. The series' other parts are a row of buttons at the top. On a phone, Save all, Title, Caption and Video stay along the bottom once you scroll.
 
@@ -13,6 +13,21 @@ Search (the button at the top of every page, or press `/`) looks through every s
 **Planned series** are ideas with nothing made yet. They're a list of names in `PLANNED` in `scripts/slides-data.mjs` and show as dashed cards under Planned on the home page, so they don't get forgotten: Hogwarts Houses, Car Make, NFL Team, Starbucks Order, Music Genre, Favorite Holiday, Premier League club, Love Language and Birth order.
 
 **Rule for every series** (from college majors and birth months on; zodiac and careers Parts 1 and 2 are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays or animals are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
+
+### Testing / Examples (not for posting)
+
+One part per format, to see what a format looks like before a real series uses it. It sits under Testing at the bottom of the home page and isn't counted with the real series. Each part names its `format`, and `scripts/templates/examples/<format>.mjs` draws it and carries its own styles.
+
+| Part | Format | What it is |
+| --- | --- | --- |
+| 1 | Reveal video | One team shown as silhouettes, then revealed one Pokémon a slide. Its video cuts instead of swiping, so it plays as a reveal |
+| 2 | Team with roles | Your ace, starter, legendary, tank, wildcard, and the one that would betray you, sized by rank |
+| 3 | Matchup | Two sides head to head on a fight card, then a verdict decided by type advantage |
+| 4 | Trainer card | A collectible card per personality: partner, team, signature move, weakness, catch rate and a badge |
+| 5 | Guess first | A team with only hints, then the answer on the next slide |
+| 6 | One evolving partner | One evolution line that grows up with you, in three stages |
+
+`node scripts/tools/preview-example.mjs <n> <png folder>` draws one of these parts on its own while working on it. A part can set how its video plays with `video` (`transition`, `swipe`, `cover`, `item`, `closing`) and hold one slide longer with `hold`; see `scripts/video.mjs`.
 
 ### Pokémon GO best attacking team
 
@@ -136,7 +151,7 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `sprites/*.png` | PokéAPI artwork, one per Pokémon (`porygon-z.png`, `sirfetchd.png`, …) |
 | `photos/part-<n>/*.jpg` | Careers Parts 1 and 2's job photos from [Pexels](https://www.pexels.com) (free to use). Later parts use a reason under each Pokémon instead |
 | `index.html`, `series-<id>.html`, `<slug>.html`, `covered.html` | The website (generated): the home page, one page per series, one per part, and everything covered on one page |
-| `assets/` | The site's CSS and JS: `site.js` runs a part's slideshow, `nav.js` runs search and the filters on every page, and `catalog.js` (generated) is the search index, loaded when search is first opened |
+| `assets/` | The site's CSS and JS: `site.js` runs a part's slideshow, `nav.js` runs search and the "have I done it?" checks, and `catalog.js` (generated) is the search index, loaded when search is first opened |
 | `thumbs/<slug>.jpg` | A small copy of each part's cover for the site's cards (`npm run thumbs`, also run by `npm run export`; needs ffmpeg) |
 
 ## Making changes
@@ -156,7 +171,7 @@ That runs three steps, which you can also run on their own:
 
 - `npm run sprites` downloads any missing sprites from PokéAPI and checks every typing against the API.
 - `npm run build` regenerates every part's slides and the website pages.
-- `npm run export` renders every slide to `export/<slug>/*.png` with Playwright, rebuilds each part's `.zip` and YouTube Shorts video, and warns about anything that lands under TikTok's UI.
+- `npm run export` (or `npm run export -- <slug>` for only the parts named) renders every slide to `export/<slug>/*.png` with Playwright, rebuilds each part's `.zip` and YouTube Shorts video, and warns about anything that lands under TikTok's UI.
 
 ### YouTube Shorts videos
 

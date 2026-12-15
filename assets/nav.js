@@ -1,5 +1,5 @@
 // On every page: search over everything (series, parts, what each part
-// covered, and planned series), the theme filters on the home page, and the
+// covered, and planned series), and the
 // "have I done it already?" tools on series pages and covered.html.
 // Without this script every page still works as plain links.
 (() => {
@@ -138,29 +138,6 @@
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
     if (openSearch()) e.preventDefault();
   });
-
-  // ---------- Home: one theme at a time ----------
-
-  const filters = document.querySelector('.filters');
-  if (filters) {
-    filters.hidden = false;
-    const chips = [...filters.querySelectorAll('.chip')];
-    const cards = [...document.querySelectorAll('.cards .card')];
-    const show = (group) => {
-      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === group)));
-      cards.forEach((c) => { c.hidden = !!group && c.dataset.group !== group; });
-      document.querySelectorAll('.shelf').forEach((sh) => {
-        const n = sh.querySelectorAll('.card:not([hidden])').length;
-        sh.hidden = !n;
-        sh.querySelector('.n').textContent = n;
-      });
-    };
-    chips.forEach((c) => c.addEventListener('click', () => show(c.dataset.filter)));
-    // A link to a shelf (search sends planned series here) shows every theme.
-    const shelfLink = () => { if (location.hash.startsWith('#shelf-')) { show(''); document.getElementById(location.hash.slice(1))?.scrollIntoView(); } };
-    shelfLink();
-    window.addEventListener('hashchange', shelfLink);
-  }
 
   // ---------- "Have I done it already?" ----------
 
