@@ -20,6 +20,10 @@ export default {
   // it's on TikTok.
   unposted: true,
 
+  // A try-out: big Pokémon two across, small reasons, no pin map or index
+  // card. Take this line out to go back to the atlas page.
+  layout: 'big',
+
   title: 'Your state’s Pokémon team, Round 2',
 
   // No states named here: people should swipe to find theirs.

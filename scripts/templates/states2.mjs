@@ -89,8 +89,47 @@ const unbroken = (text) => esc(text).split(' ').map((w) => (w.includes('-') ? `<
 
 const compass = '<svg class="compass bleed" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="78"/><circle r="62"/><path d="M0-96 14-14 96 0 14 14 0 96-14 14-96 0-14-14Z"/><path class="minor" d="M48-48 10 0 48 48 0 10-48 48-10 0-48-48 0-10Z"/></svg>';
 
+// The state's outline alone, no pins, to sit beside its name.
+const stateMark = (it) => {
+  const shape = STATE_SHAPES[it.state];
+  if (!shape) throw new Error(`No outline for "${it.state}" (use the full state name)`);
+  const x0 = (100 - shape.w) / 2, y0 = (100 - shape.h) / 2;
+  return `<svg class="mark" viewBox="${+(x0 - 2).toFixed(2)} ${+(y0 - 2).toFixed(2)} ${+(shape.w + 4).toFixed(2)} ${+(shape.h + 4).toFixed(2)}" role="img" aria-label="Map of ${esc(it.state)}"><path class="land" d="${shape.d}"/></svg>`;
+};
+
+// A big pick: the Pokémon large on its own chart, the words small below.
+const bigPick = (it) => ([name, , what, where, why]) => {
+  if (!what || !where || !why) throw new Error(`${it.state}: ${name} needs what it stands for, where that is, and a sentence on why`);
+  return `    <figure class="pick">
+      <div class="art"><img src="../../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
+      <figcaption>
+        <p class="where">${esc(name)} · ${esc(where)}</p>
+        <h2>${esc(what)}</h2>
+        <p class="why">${unbroken(why)}</p>
+      </figcaption>
+    </figure>`;
+};
+
+// `layout: 'big'` in a part file: no pin map and no index card. The state's
+// outline sits beside its name and the six Pokémon fill the page, two across.
+const bigSlide = (part, it) => slidePage(`Your Pokémon team if you’re from ${it.state}, Round 2`, `<main class="slide state big" style="--c:${it.bg};--deep:${it.deep}">
+  ${compass}
+  <header>
+    <p class="label"><b>Round 2</b>Your Pokémon team if you’re from…</p>
+    <div class="named">
+      <h1 class="title" style="font-size:${Math.min(132, Math.floor(640 / (it.state.length * 0.5)))}px">${esc(it.state)}</h1>
+      ${stateMark(it)}
+    </div>
+  </header>
+  <section class="team">
+${it.team.map(bigPick(it)).join('\n')}
+  </section>
+  <footer class="cta">${esc(part.cta ?? 'From here? Comment what I missed.')}</footer>
+</main>`, FONTS);
+
 export const itemSlide = (part, it) => {
   if (it.team.length !== 6) throw new Error(`${it.state} needs six Pokémon`);
+  if (part.layout === 'big') return bigSlide(part, it);
   return slidePage(`Your Pokémon team if you’re from ${it.state}, Round 2`, `<main class="slide state" style="--c:${it.bg};--deep:${it.deep}">
   ${compass}
   <header>

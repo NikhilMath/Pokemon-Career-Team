@@ -295,6 +295,78 @@ body {
   letter-spacing: 0.03em;
 }
 
+/* ---------- The big layout (layout: 'big' in a part file) ----------
+ * No pin map, no index card: the state's outline beside its name, then the
+ * six Pokémon two across, each large on its own little chart with the
+ * words small underneath. */
+
+.named {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 150px;
+}
+
+.mark { flex: none; width: 170px; height: 146px; overflow: visible; }
+
+.mark .land {
+  fill: var(--c);
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45));
+}
+
+.big .team {
+  margin-top: 26px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 30px 14px;
+}
+
+.big .pick {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 8px 8px 0;
+  border-radius: 20px;
+}
+
+/* The Pokémon's own chart; it stands taller than the frame. */
+.big .art {
+  flex: 1;
+  min-height: 0;
+  width: auto;
+  margin: 0;
+  border-radius: 14px;
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--c) 80%, transparent), transparent),
+    repeating-linear-gradient(0deg, transparent 0 35px, rgba(255, 255, 255, 0.1) 35px 36px),
+    repeating-linear-gradient(90deg, transparent 0 35px, rgba(255, 255, 255, 0.1) 35px 36px),
+    var(--deep);
+}
+
+.big .art::before { content: none; }
+
+.big .art img {
+  inset: -26px 0 4px;
+  height: calc(100% + 22px);
+  filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.5));
+}
+
+.big .pick figcaption { flex: none; padding: 7px 8px 9px; }
+
+.big .where { font-size: 15px; }
+.big .pick h2 { font-size: 30px; margin-top: 1px; }
+
+.big .why {
+  margin-top: 3px;
+  min-height: 40px;
+  font-size: 17.5px;
+  line-height: 1.14;
+}
+
 /* ---------- Cover and closing: the whole US chart ---------- */
 
 .chartpage {
