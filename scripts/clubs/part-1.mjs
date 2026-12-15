@@ -123,7 +123,7 @@ Not in here, or did we get yours wrong? Comment your club and follow. It could b
         ['Palafin', ['Water'], 'They were the Dolphins before the Seagulls.'],
         ['Vanilluxe', ['Ice'], 'Ice cream on the seafront. Mind the gulls.'],
         ['Geodude', ['Rock', 'Ground'], 'Brighton beach is all pebbles. Here is one.'],
-        ['Lugia', ['Psychic', 'Flying'], 'A legendary seabird in blue and white.', 'c'],
+        ['Lugia', ['Psychic', 'Flying'], 'A great seabird in blue and white.', 'c'],
         ['Cloyster', ['Water', 'Ice'], 'A seaside shell that clamps shut. Nothing gets in.'],
       ],
     },
@@ -240,7 +240,7 @@ Not in here, or did we get yours wrong? Comment your club and follow. It could b
       mow: 'rings',
       // Solgaleo and Pyroar are the lion on the shirt (and the Holte End's roar), Meowth is a villain for the Villans, Salamence is blue with claret wings, Nidoking is for the future king who supports Villa, and Relicanth is the old timer: Villa helped found the Football League in 1888.
       team: [
-        ['Solgaleo', ['Psychic', 'Steel'], 'The lion on the shirt, gone legendary.', 'c'],
+        ['Solgaleo', ['Psychic', 'Steel'], 'The lion on the shirt, at full power.', 'c'],
         ['Meowth', ['Normal'], 'They are the Villans. Here is a villain.'],
         ['Salamence', ['Dragon', 'Flying'], 'Blue with claret wings. Born in the colours.'],
         ['Nidoking', ['Poison', 'Ground'], 'Even the future king is a Villa fan.'],

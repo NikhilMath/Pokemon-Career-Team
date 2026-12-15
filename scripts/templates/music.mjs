@@ -16,7 +16,8 @@
 // picks the lettering here, the colors in slides/music.css (.g-<look>) and
 // the drawing in music/scenes.mjs. A team member is
 // [name, [types], reason]; the team's legendary adds 'legendary' (or
-// 'mythical') as a fourth item, which is the word on its mark.
+// 'mythical') as a fourth item. Its mark says "Headliner", never the word
+// legendary: people know one when they see it.
 //
 // Like every series, the cover, closing slide and caption never say which
 // genres are in a part, so people swipe to find theirs.
@@ -57,7 +58,7 @@ const track = (side, i, [name, , why, flag], genre) => {
   if (flag && flag !== 'legendary' && flag !== 'mythical') throw new Error(`${genre}: ${name} is marked "${flag}", which is not legendary or mythical`);
   const hit = Boolean(flag);
   return `      <article class="track${hit ? ' hit' : ''}">
-        <span class="no">${side}${i + 1}</span>${hit ? `\n        <span class="mark">${esc(flag)}</span>` : ''}
+        <span class="no">${side}${i + 1}</span>${hit ? `\n        <span class="mark">Headliner</span>` : ''}
         <div class="art">${img(name)}</div>
         <h3>${esc(name)}</h3>
         <p class="why">${esc(why)}</p>

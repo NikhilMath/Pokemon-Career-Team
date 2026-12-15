@@ -236,7 +236,7 @@ img { display: block; object-fit: contain; }
   line-height: 80px;
   color: color-mix(in srgb, var(--ink) 24%, transparent);
 }
-/* The legendary: a gold stamp, a gold "Legendary" label and a postmark. */
+/* The legendary: a gold stamp, a gold "First class" label and a postmark. */
 .legend .face {
   background:
     radial-gradient(170px 150px at 26% 46%, rgba(255, 255, 255, .95), transparent 72%),

@@ -92,6 +92,8 @@ From Part 2 on, every date also has a **reverse birthday Pokémon**: the same da
 | 2 | June 2, April 12 (commented), then April 13, February 9, July 29, September 3, January 18, December 22 (drawn at random; posted and frozen) |
 | 3 | May 1, August 11, November 25, February 25, February 21, June 28 (commented), then March 17, October 9 (drawn at random; posted and frozen) |
 
+**No slide says "Legendary"** (from 2026-12-15 on; posted parts keep theirs). A team's legendary or mythical stands out by its look or a label in the series' own theme ("Headliner" on a record, "First class" on a stamp), never by the word.
+
 ### The eight series started 2026-12-15
 
 Each has its first part made and none is on TikTok yet. Every one has its own template in `scripts/templates/<id>.mjs` (some with a folder of drawings beside it), its own stylesheet `slides/<id>.css`, and parts in `scripts/<id>/part-<n>.mjs` under the key `slides`, each with a `name`. Every team has a legendary or mythical and a reason under every Pokémon.
@@ -104,7 +106,7 @@ Each has its first part made and none is on TikTok yet. Every one has its own te
 | Music Genre (`music`) | Open, 10 genres a part | Country, Hip-hop, Pop, Metal, Indie, EDM, K-pop, Classic rock, R&B, Emo | A record collection: each slide is a sleeve with the genre as the album title in its own lettering, a vinyl sliding out, a drawn scene, and the team as the tracklist, A1 to B3. No artists named. Unbounded and Rubik, plus one title font per genre. |
 | Favorite Holiday (`holidays`) | Open, 8 holidays a part | Fourth of July, Halloween, Valentine's Day, Thanksgiving, Diwali, New Year's Eve, St. Patrick's Day, Christmas | A spiral-bound wall calendar page hanging in that holiday's own drawn world, with a date leaf pinned to the corner and the team in six day squares, reasons handwritten, a gold star on the legendary. Fraunces and Caveat. |
 | Premier League club (`clubs`) | 2 parts, 10 clubs each | Newcastle United, Everton, Arsenal, Brighton, West Ham United, Liverpool, Crystal Palace, Leeds United, Manchester City, Aston Villa | Matchday from above: six Pokémon in formation on a mown pitch under a supporters' scarf with the club's name, each with a name plate, a small shirt in the club's kit and a squad number, and a captain's C on the legendary. No crests, sponsors or players. Saira Condensed. Part 2's ten clubs are listed at the top of the part file. |
-| Love Language (`love`) | 1 part, all five | Quality time, Acts of service, Words of affirmation, Receiving gifts, Physical touch | A love letter in an airmail envelope with a wax seal; the team is six postage stamps with a handwritten line each, the legendary a gold "Special delivery" stamp. Fraunces and Kalam. |
+| Love Language (`love`) | 1 part, all five | Quality time, Acts of service, Words of affirmation, Receiving gifts, Physical touch | A love letter in an airmail envelope with a wax seal; the team is six postage stamps with a handwritten line each, the legendary a gold "First class" stamp with a "Special delivery" postmark. Fraunces and Kalam. |
 | Birth order (`siblings`) | 1 part | Youngest child, Oldest child, Only child, Twin, Oldest daughter, Middle child | The family fridge: the birth order in alphabet magnets, the team as six snapshots under magnets with handwritten reasons, a gold star sticker on the legendary, and that kid's own things stuck to the door. Fredoka and Patrick Hand. |
 
 ### US states, Round 2 (5 parts)

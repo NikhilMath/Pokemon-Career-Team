@@ -206,7 +206,7 @@ const card = ([name, , why, legend], i, key) => {
         <div class="pic">${art(name)}</div>
         <div class="info">
           <h3 style="--fit:${fit(name, 146, 0.62)}px">${esc(name)}</h3>
-          ${legend ? '<span class="rare">Legendary</span>' : `<span class="post">Love post</span>`}
+          ${legend ? '<span class="rare">First class</span>' : `<span class="post">Love post</span>`}
           <span class="no">${i + 1}</span>
         </div>
         ${legend ? postmark(`${key}-${i}`) : ''}
