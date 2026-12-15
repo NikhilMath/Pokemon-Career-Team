@@ -19,6 +19,7 @@
 export default {
   title: 'Your Hogwarts house’s Pokémon team',
   total: 1,
+  frozen: true, // posted on TikTok 2026-12-14
 
   // No Pokémon named here: people should swipe to find their house's team.
   tiktok: {

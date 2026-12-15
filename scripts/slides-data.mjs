@@ -79,6 +79,7 @@ const SERIES_LIST = [
     prefix: 'hogwarts-part-',
     special: true,
     total: 1,
+    finished: true,
     parts: [hogwarts1],
   },
   {
