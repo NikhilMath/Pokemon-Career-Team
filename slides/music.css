@@ -1,0 +1,467 @@
+/* Styles for the Music Genre series' 1080x1920 slides: a record
+ * collection. Every genre slide is a record sleeve: the genre is the album
+ * title in that genre's own lettering, the team is the tracklist (side A
+ * on the left, side B on the right) and the record slides out on the
+ * right edge. A genre sets its colors, its title's look and its tracks'
+ * look in its own .g-<look> block below; its drawing comes from
+ * scripts/templates/music/scenes.mjs. Track names are set in Unbounded,
+ * the reasons in Rubik.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box (export.mjs checks this on every export):
+ * x 72–900, y 160–1520. Only decorative .bleed elements may cross it.
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:root { --display: 'Unbounded', 'Rubik', sans-serif; }
+
+/* The safe box is 828 wide and 1360 tall. */
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 160px 180px 400px 72px;
+  background: var(--sleeve, #160a2c);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Decoration that may run under TikTok's UI. */
+.bleed { position: absolute; inset: 0; pointer-events: none; }
+.slide > *:not(.bleed) { position: relative; }
+.scene { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+
+img { display: block; object-fit: contain; }
+
+/* ---------- Genre slides ---------- */
+
+/* What a genre sets. */
+.lp {
+  --accent: #fff;          /* the record's label, track numbers, the ask */
+  --accent2: #000;         /* the legendary's outline and mark */
+  --on-accent: #000;       /* text on --accent */
+  --on-accent2: #fff;      /* text on --accent2 */
+  --kicker: #fff;          /* the small line over the title */
+  --track: rgba(0, 0, 0, 0.7);   /* a track's panel */
+  --ink: #fff;             /* a track's name */
+  --why: #fff;             /* a track's reason */
+  --line: rgba(255, 255, 255, 0.3);  /* a track's outline */
+  --radius: 18px;
+  --title: 150px;          /* the title's size */
+}
+
+/* The album title: a small line, the genre, then its tagline. */
+.head { height: 268px; flex: none; display: flex; flex-direction: column; }
+.kicker {
+  font: 700 29px/36px 'Rubik', sans-serif;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--kicker);
+  white-space: nowrap;
+}
+.head h1 {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-size: var(--title);
+  min-height: 0;
+  line-height: 1;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.head h1 i { font-style: normal; }
+.tag {
+  font: 700 31px/40px 'Rubik', sans-serif;
+  color: var(--kicker);
+  white-space: nowrap;
+}
+
+/* The tracklist: side A and side B, three tracks each. */
+.sides { flex: 1; min-height: 0; display: flex; gap: 14px; margin-top: 14px; }
+.side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.track {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 14px 14px;
+  background: var(--track);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+.track .art {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.track img {
+  max-width: 310px;
+  max-height: 100%;
+  height: 100%;
+  filter:
+    drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+    drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+    drop-shadow(0 8px 8px rgba(0, 0, 0, 0.4));
+}
+.track h3 {
+  margin-top: 8px;
+  font: 800 30px/36px var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.why {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 25px/31px 'Rubik', sans-serif;
+  color: var(--why);
+  text-wrap: balance;
+}
+.track .no {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  min-width: 66px;
+  padding: 0 12px;
+  font: 900 25px/46px var(--display);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius) 0 var(--radius) 0;
+  z-index: 2;
+}
+.track.hit { border-color: var(--accent2); box-shadow: 0 0 0 3px var(--accent2), 0 10px 22px rgba(0, 0, 0, 0.35); }
+.mark {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 0 14px;
+  font: 900 22px/40px 'Rubik', sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: var(--accent2);
+  color: var(--on-accent2);
+  border-radius: 8px;
+  transform: rotate(4deg);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+/* The comment ask under the tracklist. */
+.ask { flex: none; height: 66px; display: flex; align-items: flex-end; justify-content: center; }
+.ask span {
+  padding: 0 30px;
+  font: 700 29px/52px 'Rubik', sans-serif;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 26px;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* ----- Country: neon over a wooden wall, dusk outside ----- */
+.g-country {
+  --sleeve: linear-gradient(#170c36 0%, #3a1650 40%, #7a2452 68%, #c4503a 86%, #f08a3c 100%);
+  --accent: #FFC24B; --accent2: #FF5D8F; --on-accent: #2a1220; --on-accent2: #2a1220;
+  --kicker: #FFE3B0;
+  --track: repeating-linear-gradient(90deg, #3b1f1a 0 66px, #33190f 66px 68px, #40221c 68px 134px, #2e170e 134px 136px);
+  --line: #6b3a26; --ink: #FFC24B; --why: #FFF2DC; --radius: 10px; --title: 166px;
+}
+.g-country h1 {
+  font-family: 'Rye', serif;
+  color: #FFF2DC;
+  text-shadow: 0 0 10px #FF5D8F, 0 0 26px #FF5D8F, 0 0 60px #FF2E78, 0 5px 0 #7a1840;
+  letter-spacing: 2px;
+}
+
+/* ----- Hip-hop: gold on black, block letters ----- */
+.g-hiphop {
+  --sleeve: #1b1b1e;
+  --accent: #FFC53D; --accent2: #E8342A; --on-accent: #111; --on-accent2: #fff;
+  --kicker: #fff;
+  --track: #101010; --line: #FFC53D; --ink: #FFC53D; --why: #f2f2f2; --radius: 6px; --title: 140px;
+}
+.g-hiphop h1 {
+  font-family: 'Bungee', sans-serif;
+  color: #FFC53D;
+  text-shadow: 4px 4px 0 #111, 9px 9px 0 #E8342A, 13px 13px 0 #111;
+  transform: rotate(-3deg);
+  transform-origin: center;
+  align-self: flex-start;
+  margin-left: 14px;
+}
+.g-hiphop .track { border-width: 4px; box-shadow: 8px 8px 0 #000; }
+.g-hiphop .track.hit { border-color: #E8342A; box-shadow: 8px 8px 0 #E8342A; }
+
+/* ----- Pop: bubblegum and glitter ----- */
+.g-pop {
+  --sleeve: linear-gradient(165deg, #FF7ABF 0%, #F45BD0 30%, #A459FF 62%, #5B6CFF 100%);
+  --accent: #FFF06A; --accent2: #FF2E93; --on-accent: #5a1f6e; --on-accent2: #fff;
+  --kicker: #fff;
+  --track: rgba(255, 255, 255, 0.94); --line: #fff; --ink: #C2187A; --why: #4a1d63; --radius: 38px; --title: 158px;
+}
+.g-pop h1 {
+  font-family: 'Pacifico', cursive;
+  color: #fff;
+  text-shadow: 0 6px 0 #C2187A, 0 12px 0 #7a1fa8, 0 0 40px rgba(255, 255, 255, 0.7);
+  padding-left: 8px;
+  transform: translateY(-30px);
+}
+.g-pop .track { box-shadow: 0 10px 0 rgba(122, 31, 168, 0.45); }
+.g-pop .track.hit { box-shadow: 0 0 0 4px #FF2E93, 0 10px 0 rgba(122, 31, 168, 0.45); }
+.g-pop .track img { filter: drop-shadow(0 8px 8px rgba(90, 31, 110, 0.35)); }
+
+/* ----- Metal: black, steel and blood red ----- */
+.g-metal {
+  --sleeve: radial-gradient(900px 700px at 50% 22%, #3a070c, #070708 70%);
+  --accent: #E01E2B; --accent2: #d6d6da; --on-accent: #fff; --on-accent2: #0b0b0d;
+  --kicker: #d6d6da;
+  --track: linear-gradient(#17171a, #0a0a0c); --line: #5a5a62; --ink: #fff; --why: #d6d6da; --radius: 0px; --title: 190px;
+}
+.g-metal h1 {
+  font-family: 'Metal Mania', serif;
+  background: linear-gradient(#ffffff 12%, #9a9aa2 46%, #2c2c31 52%, #d6d6da 62%, #f4f4f6 86%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 0 #E01E2B) drop-shadow(0 0 22px rgba(224, 30, 43, 0.8));
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+.g-metal .track { clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px); border-width: 4px; }
+.g-metal .track.hit { border-color: #E01E2B; }
+.g-metal .track .no { left: 8px; top: 4px; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding: 0 18px; }
+.g-metal .mark { right: 12px; top: 10px; transform: none; border-radius: 0; }
+.g-metal .track h3 { letter-spacing: 1px; }
+
+/* ----- Indie: cream paper, tape and a handwritten title ----- */
+.g-indie {
+  --sleeve: linear-gradient(#3f5d49, #2f4838);
+  --accent: #E8B84A; --accent2: #C8553D; --on-accent: #22342a; --on-accent2: #fff;
+  --kicker: #f6efe0;
+  --track: #f6efe0; --line: #f6efe0; --ink: #22342a; --why: #3a4a3e; --radius: 4px; --title: 184px;
+}
+.g-indie h1 {
+  font-family: 'Caveat Brush', cursive;
+  color: #f6efe0;
+  text-transform: lowercase;
+  transform: rotate(-3deg);
+  transform-origin: center;
+  align-self: flex-start;
+  margin-left: 14px;
+  text-shadow: 5px 6px 0 #22342a;
+}
+.g-indie .tag { font-style: italic; }
+.g-indie .sides { padding: 0 5px; }
+.g-indie .track { box-shadow: 0 8px 14px rgba(0, 0, 0, 0.35); }
+.g-indie .side:first-child .track:nth-child(odd), .g-indie .side:last-child .track:nth-child(even) { transform: rotate(-0.8deg); }
+.g-indie .side:first-child .track:nth-child(even), .g-indie .side:last-child .track:nth-child(odd) { transform: rotate(0.7deg); }
+.g-indie .track::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 30px;
+  margin-left: -55px;
+  background: rgba(232, 184, 74, 0.85);
+  transform: rotate(-2deg);
+  z-index: 3;
+}
+.g-indie .track .no { top: 8px; left: 8px; border-radius: 50%; min-width: 0; width: 54px; padding: 0; line-height: 54px; font-size: 21px; }
+.g-indie .track.hit { border-color: #f6efe0; box-shadow: 0 0 0 4px #C8553D, 0 8px 14px rgba(0, 0, 0, 0.35); }
+.g-indie .track img { filter: drop-shadow(0 6px 5px rgba(34, 52, 42, 0.35)); }
+
+/* ----- EDM: lasers in the dark ----- */
+.g-edm {
+  --sleeve: radial-gradient(1000px 800px at 50% 0%, #241a7a, #05051a 70%);
+  --accent: #19E3FF; --accent2: #FF2BD6; --on-accent: #05051a; --on-accent2: #fff;
+  --kicker: #B6FF3C;
+  --track: rgba(6, 7, 28, 0.9); --line: #19E3FF; --ink: #fff; --why: #cfe9ff; --radius: 20px; --title: 196px;
+}
+.g-edm h1 {
+  font-family: 'Audiowide', sans-serif;
+  color: #fff;
+  text-shadow: -7px 0 0 #FF2BD6, 7px 0 0 #19E3FF, 0 0 36px rgba(25, 227, 255, 0.9);
+  letter-spacing: 10px;
+  padding-left: 8px;
+}
+.g-edm .track { box-shadow: 0 0 18px rgba(25, 227, 255, 0.55), inset 0 0 26px rgba(25, 227, 255, 0.14); }
+.g-edm .track.hit { box-shadow: 0 0 22px rgba(255, 43, 214, 0.9), inset 0 0 26px rgba(255, 43, 214, 0.2); }
+
+/* ----- K-pop: photocards and pastel light ----- */
+.g-kpop {
+  --sleeve: linear-gradient(#1f1466 0%, #4b2bb5 45%, #a45bdc 78%, #ff8ad8 100%);
+  --accent: #8AF3FF; --accent2: #FF5FB8; --on-accent: #2a1a7a; --on-accent2: #fff;
+  --kicker: #fff;
+  --track: linear-gradient(160deg, #ffffff, #efe6ff 60%, #ffe3f5); --line: #fff; --ink: #4b2bb5; --why: #3b2a7a; --radius: 30px; --title: 158px;
+}
+.g-kpop h1 {
+  font-family: 'Bagel Fat One', sans-serif;
+  color: #fff;
+  text-shadow: 0 7px 0 #FF5FB8, 0 14px 0 #4b2bb5, 0 0 44px rgba(138, 243, 255, 0.9);
+  letter-spacing: 2px;
+  transform: translateY(-20px);
+}
+.g-kpop .track { border: 5px solid transparent; background: var(--track) padding-box, linear-gradient(135deg, #8AF3FF, #FF8AD8, #FFF3A6, #C9A7FF, #8AF3FF) border-box; }
+.g-kpop .track.hit { background: var(--track) padding-box, linear-gradient(135deg, #FF5FB8, #FFB13D, #FF5FB8) border-box; box-shadow: 0 0 24px rgba(255, 95, 184, 0.9); }
+.g-kpop .track .no { top: -5px; left: -5px; }
+.g-kpop .track img { filter: drop-shadow(0 8px 8px rgba(59, 42, 122, 0.3)); }
+
+/* ----- Classic rock: a seventies tour poster ----- */
+.g-rock {
+  --sleeve: radial-gradient(1100px 900px at 50% 100%, #6a2c10, #2b1608 75%);
+  --accent: #F2A93B; --accent2: #D9482B; --on-accent: #2b1608; --on-accent2: #fff;
+  --kicker: #F4E3BF;
+  --track: #F4E3BF; --line: #2b1608; --ink: #B8321A; --why: #3a1a0c; --radius: 12px; --title: 112px;
+}
+.g-rock h1 {
+  font-family: 'Righteous', sans-serif;
+  color: #F4E3BF;
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0 #F2A93B, 8px 8px 0 #D9482B, 12px 12px 0 #7a2a12;
+  letter-spacing: 1px;
+}
+.g-rock .track { border-width: 4px; box-shadow: inset 0 0 0 5px #F4E3BF, inset 0 0 0 8px #F2A93B, 0 10px 20px rgba(0, 0, 0, 0.45); }
+.g-rock .track.hit { border-color: #2b1608; box-shadow: inset 0 0 0 5px #F4E3BF, inset 0 0 0 9px #D9482B, 0 10px 20px rgba(0, 0, 0, 0.45); }
+.g-rock .track img { filter: drop-shadow(0 6px 5px rgba(58, 26, 12, 0.4)); }
+
+/* ----- R&B: velvet, candlelight and gold ----- */
+.g-rnb {
+  --sleeve: radial-gradient(900px 900px at 30% 100%, #7a1a4a, #2a0a2e 70%);
+  --accent: #F0C27B; --accent2: #ff7aa8; --on-accent: #2a0a2e; --on-accent2: #2a0a2e;
+  --kicker: #F6DDB0;
+  --track: linear-gradient(rgba(60, 12, 56, 0.92), rgba(28, 5, 30, 0.94)); --line: #b08a4a; --ink: #F0C27B; --why: #fbeedd; --radius: 14px; --title: 190px;
+}
+.g-rnb h1 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 900;
+  background: linear-gradient(100deg, #b8873a, #ffe7b0 40%, #F0C27B 60%, #a8742c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+  padding-right: 20px;
+}
+.g-rnb .tag { font-style: italic; }
+.g-rnb .track { border-width: 2px; border-radius: 96px 96px 14px 14px; padding-top: 16px; }
+.g-rnb .track .no { top: 14px; left: 14px; border-radius: 50%; min-width: 0; width: 58px; padding: 0; line-height: 58px; font-size: 21px; }
+.g-rnb .mark { top: 22px; right: 8px; }
+.g-rnb .track.hit { border-color: #ff7aa8; box-shadow: 0 0 0 2px #ff7aa8, 0 0 26px rgba(255, 122, 168, 0.55); }
+
+/* ----- Emo: black, a ransom note and stitches ----- */
+.g-emo {
+  --sleeve: #0b0b0c;
+  --accent: #FF2E63; --accent2: #fff; --on-accent: #fff; --on-accent2: #0b0b0c;
+  --kicker: #fff;
+  --track: #141416; --line: #fff; --ink: #fff; --why: #e9e9ee; --radius: 0px; --title: 140px;
+}
+.g-emo h1 { font-family: 'Special Elite', monospace; gap: 12px; text-transform: uppercase; padding-left: 12px; }
+.g-emo h1 i { display: block; padding: 20px 20px 2px; line-height: 1; box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.6); }
+.g-emo h1 .c0 { background: #f1ece0; color: #0b0b0c; transform: rotate(-5deg); }
+.g-emo h1 .c1 { background: #FF2E63; color: #fff; transform: rotate(4deg) translateY(8px); }
+.g-emo h1 .c2 { background: #0b0b0c; color: #fff; outline: 4px solid #fff; transform: rotate(-3deg); }
+.g-emo h1 .c3 { background: #fff; color: #FF2E63; transform: rotate(5deg); }
+.g-emo h1 .c4 { background: #f1ece0; color: #0b0b0c; transform: rotate(-2deg); }
+.g-emo .track { border: 3px dashed #fff; }
+.g-emo .track.hit { border: 3px dashed #FF2E63; box-shadow: 0 0 0 5px #141416, 0 0 0 8px #FF2E63; }
+.g-emo .track .no { top: 6px; left: 6px; transform: rotate(-4deg); }
+.g-emo .mark { transform: rotate(5deg); top: 10px; }
+
+/* ---------- Cover and closing slide ---------- */
+
+.cover, .closing {
+  --sleeve: radial-gradient(1000px 900px at 50% 52%, #3a1c8a, #160a2c 72%);
+  font-family: var(--display);
+  text-transform: uppercase;
+}
+.part { flex: none; }
+.part span {
+  display: inline-block;
+  padding: 0 28px;
+  font: 900 36px/62px var(--display);
+  background: #FFD23F;
+  color: #160a2c;
+  border-radius: 12px;
+  margin: 8px 0 0 6px;
+  transform: rotate(-3deg);
+  box-shadow: 6px 6px 0 #FF2E93;
+}
+.cover h1 { margin-top: 26px; font-weight: 900; display: flex; flex-direction: column; }
+.cover h1 span { display: block; white-space: nowrap; }
+.cover .l1 { font-size: 55px; line-height: 66px; }
+.cover .l2 { font-size: 40px; line-height: 50px; font-weight: 600; color: #cdbcff; }
+.cover .l3 {
+  font-size: 214px;
+  line-height: 196px;
+  letter-spacing: -4px;
+  background: linear-gradient(90deg, #FFD23F, #FF5FA8 45%, #19E3FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(7px 7px 0 #160a2c) drop-shadow(0 0 30px rgba(123, 77, 255, 0.9));
+}
+.cover .l4 { font-size: 66px; line-height: 76px; }
+.hero { flex: 1; min-height: 0; display: flex; align-items: flex-end; }
+.hero img {
+  height: 360px;
+  max-width: 400px;
+  margin-left: 20px;
+  filter:
+    drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff)
+    drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
+    drop-shadow(0 16px 14px rgba(0, 0, 0, 0.55));
+}
+.hook {
+  flex: none;
+  margin-top: 16px;
+  font: 900 53px/64px var(--display);
+  color: #FFD23F;
+  white-space: nowrap;
+  text-shadow: 4px 4px 0 #160a2c;
+}
+.sub {
+  flex: none;
+  font: 700 33px/42px 'Rubik', sans-serif;
+  text-transform: none;
+  color: #fff;
+  text-shadow: 0 2px 6px #160a2c;
+}
+
+.closing h1 { font-size: 74px; line-height: 90px; white-space: nowrap; font-weight: 900; text-shadow: 6px 6px 0 #160a2c; }
+.closing h1 em {
+  display: block;
+  font-style: normal;
+  font-size: 106px;
+  line-height: 124px;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #FFD23F, #FF5FA8 50%, #19E3FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(6px 6px 0 #160a2c);
+}
+.closing .sub { margin-top: 18px; font-size: 38px; line-height: 48px; text-wrap: balance; }
+.closing .hero img { height: 340px; }
+.closing .part { margin: 14px 0 14px; text-align: center; }
+.closing .part span { font-size: 44px; line-height: 84px; padding: 0 40px; transform: rotate(-2deg); }

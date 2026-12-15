@@ -40,7 +40,7 @@ From one of these states? Tell me what I missed. Not in yet? Follow, the last te
         ['Bouffalant', ['Normal'], 'Wings', 'Anchor Bar, Buffalo', 'Invented here in 1964. Nobody in Buffalo calls them Buffalo wings.', [-78.87, 42.9]],
         ['Garbodor', ['Poison'], 'The Garbage Plate', 'Rochester', 'Mac salad, home fries, two hots and meat sauce. Best ordered at 2 a.m.', [-77.61, 43.16]],
         ['Pumpkaboo', ['Ghost', 'Grass'], 'The Headless Horseman', 'Sleepy Hollow', 'North Tarrytown officially renamed itself Sleepy Hollow in 1996.', [-73.86, 41.09]],
-        ['Comfey', ['Fairy'], 'Woodstock', 'Bethel', 'It wasn’t in Woodstock. It was on a dairy farm 40 miles away, in Bethel.', [-74.88, 41.7]],
+        ['Comfey', ['Fairy'], 'Woodstock', 'Bethel', 'It wasn’t in Woodstock. It was on a dairy farm over 40 miles away, in Bethel.', [-74.88, 41.7]],
         ['Swalot', ['Poison'], 'The hot dog contest', 'Coney Island', 'Every Fourth of July. The record is 76 hot dogs in ten minutes.', [-73.98, 40.575]],
       ],
     },

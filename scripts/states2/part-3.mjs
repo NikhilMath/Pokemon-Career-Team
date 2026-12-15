@@ -115,7 +115,7 @@ From one of these states? Tell me what I missed. Not in yet? Follow, 20 more are
         ['Chandelure', ['Ghost', 'Fire'], 'Zozobra', 'Santa Fe', 'A 50-foot puppet stuffed with everyone’s written worries, burned every year since 1924.', [-105.94, 35.69]],
         ['Magnezone', ['Electric', 'Steel'], 'The Very Large Array', 'Magdalena', '27 radio dishes on railroad tracks across the plains. Yes, from Contact.', [-107.62, 34.08]],
         ['Aerodactyl', ['Rock', 'Flying'], 'Shiprock', 'Navajo Nation', 'Tsé Bitʼaʼí, the rock with wings. It stands 1,583 feet above the desert.', [-108.84, 36.69]],
-        ['Chatot', ['Normal', 'Flying'], 'Truth or Consequences', 'T or C', 'The town renamed itself after a radio game show in 1950, on a dare.', [-107.25, 33.13]],
+        ['Chatot', ['Normal', 'Flying'], 'Truth or Consequences', 'T or C', 'The town renamed itself after a radio game show in 1950 to win a broadcast.', [-107.25, 33.13]],
         ['Azumarill', ['Water', 'Fairy'], 'The Blue Hole', 'Santa Rosa', 'An 80-foot-deep spring in the desert, 62 degrees all year. People scuba here.', [-104.67, 34.94]],
       ],
     },

@@ -32,6 +32,14 @@ import statesR2 from './states2/part-2.mjs';
 import statesR3 from './states2/part-3.mjs';
 import statesR4 from './states2/part-4.mjs';
 import statesR5 from './states2/part-5.mjs';
+import cars1 from './cars/part-1.mjs';
+import nfl1 from './nfl/part-1.mjs';
+import coffee1 from './coffee/part-1.mjs';
+import music1 from './music/part-1.mjs';
+import holidays1 from './holidays/part-1.mjs';
+import clubs1 from './clubs/part-1.mjs';
+import love1 from './love/part-1.mjs';
+import siblings1 from './siblings/part-1.mjs';
 import birthdays1 from './birthdays/part-1.mjs';
 import birthdays2 from './birthdays/part-2.mjs';
 import birthdays3 from './birthdays/part-3.mjs';
@@ -194,6 +202,130 @@ const SERIES_LIST = [
     finished: true,
   },
   {
+    // The view from each make's driver's seat: the team in the gauges.
+    id: 'cars',
+    group: 'into',
+    name: 'Car Make',
+    title: 'Your car’s Pokémon team',
+    template: 'cars',
+    css: 'cars.css',
+    src: 'scripts/cars',
+    prefix: 'cars-part-',
+    special: true,
+    size: 10,
+    upcoming: 'Next up: the cars people comment.',
+    parts: [cars1],
+  },
+  {
+    // Rivalries, two slides each: the kickoff, then the final, where three
+    // drives are won by real type advantage. A night game on television.
+    id: 'nfl',
+    group: 'into',
+    name: 'NFL Team',
+    title: 'Your NFL team’s Pokémon team',
+    template: 'nfl',
+    css: 'nfl.css',
+    src: 'scripts/nfl',
+    prefix: 'nfl-part-',
+    special: true,
+    size: 10,
+    upcoming: 'Next up: the rivalries people comment.',
+    parts: [nfl1],
+  },
+  {
+    // A drawn café: each order's own cup on the shelf, the team on the
+    // chalk menu board under it.
+    id: 'coffee',
+    group: 'into',
+    name: 'Starbucks Order',
+    title: 'Your Starbucks order’s Pokémon team',
+    template: 'coffee',
+    css: 'coffee.css',
+    src: 'scripts/coffee',
+    prefix: 'coffee-part-',
+    special: true,
+    size: 10,
+    upcoming: 'Next up: the orders people comment.',
+    parts: [coffee1],
+  },
+  {
+    // Every genre is a record sleeve in its own lettering, the team its
+    // tracklist.
+    id: 'music',
+    group: 'into',
+    name: 'Music Genre',
+    title: 'Your music taste’s Pokémon team',
+    template: 'music',
+    css: 'music.css',
+    src: 'scripts/music',
+    prefix: 'music-part-',
+    special: true,
+    size: 10,
+    upcoming: 'Next up: the genres people comment.',
+    parts: [music1],
+  },
+  {
+    // A wall calendar page hanging in each holiday's own drawn world.
+    id: 'holidays',
+    group: 'into',
+    name: 'Favorite Holiday',
+    title: 'Your favorite holiday’s Pokémon team',
+    template: 'holidays',
+    css: 'holidays.css',
+    src: 'scripts/holidays',
+    prefix: 'holidays-part-',
+    special: true,
+    size: 8,
+    upcoming: 'Next up: the holidays people comment.',
+    parts: [holidays1],
+  },
+  {
+    // Matchday from above: six in formation on the pitch, under a
+    // supporters' scarf with the club's name. 20 clubs in two parts.
+    id: 'clubs',
+    group: 'into',
+    name: 'Premier League club',
+    title: 'Your club’s Pokémon team',
+    template: 'clubs',
+    css: 'clubs.css',
+    src: 'scripts/clubs',
+    prefix: 'clubs-part-',
+    special: true,
+    size: 10,
+    total: 2,
+    upcoming: 'Next up: the other ten clubs.',
+    parts: [clubs1],
+  },
+  {
+    // All five in one part: a love letter in an envelope, the team as
+    // postage stamps.
+    id: 'love',
+    group: 'you',
+    name: 'Love Language',
+    title: 'Your love language’s Pokémon team',
+    template: 'love',
+    css: 'love.css',
+    src: 'scripts/love',
+    prefix: 'love-part-',
+    special: true,
+    total: 1,
+    parts: [love1],
+  },
+  {
+    // One part: the family fridge, the team as snapshots under magnets.
+    id: 'siblings',
+    group: 'you',
+    name: 'Birth order',
+    title: 'Your birth order’s Pokémon team',
+    template: 'siblings',
+    css: 'siblings.css',
+    src: 'scripts/siblings',
+    prefix: 'siblings-part-',
+    special: true,
+    total: 1,
+    parts: [siblings1],
+  },
+  {
     // All 50 states again, ten a part: an atlas page per state, with every
     // pick about one real place and pinned there on the state's own map.
     id: 'states2',
@@ -282,16 +414,6 @@ export const GROUPS = {
 // its template, styles and first part, and delete it here. `note` is an
 // optional line under the name.
 export const PLANNED = [
-  { name: 'Car Make', group: 'into' },
-  // The user's call (2026-12-14): the matchup format, rivals against each
-  // other (Cowboys vs Eagles is the example in Testing / Examples Part 2).
-  { name: 'NFL Team', group: 'into', note: 'Matchups: rivals fight each other' },
-  { name: 'Starbucks Order', group: 'into' },
-  { name: 'Music Genre', group: 'into' },
-  { name: 'Favorite Holiday', group: 'into' },
-  { name: 'Premier League club', group: 'into' },
-  { name: 'Love Language', group: 'you' },
-  { name: 'Birth order', group: 'you' },
 ];
 
 // Each part learns its number, slug and series, and its slides (`items`:

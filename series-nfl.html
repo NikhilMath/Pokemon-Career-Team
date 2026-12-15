@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NFL Team · Pokémon Team Series</title>
+<meta name="description" content="NFL Team: 1 part and everything they covered.">
+<meta name="theme-color" content="#0F172A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=559f5606">
+</head>
+<body class="page-series">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="bars" aria-hidden="true"><span style="--c:#EF4444"></span><span style="--c:#F59E0B"></span><span style="--c:#FACC15"></span><span style="--c:#22C55E"></span><span style="--c:#3B82F6"></span><span style="--c:#A855F7"></span></span><span class="brand-name">Pokémon Team Series</span></a>
+  <nav class="crumbs" aria-label="You are here"><span aria-current="page">NFL Team</span></nav>
+  <a class="top-link" href="covered.html">Covered</a>
+  <a class="search-btn" href="covered.html" data-search role="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></a>
+</header>
+
+<header class="intro">
+  <p class="eyebrow">What you’re into · <span class="status-growing">Ready to grow</span></p>
+  <h1>NFL Team</h1>
+  <p>Your NFL team’s Pokémon team. 1 part, 10 teams.</p>
+  <div class="actions">
+    <a class="btn primary" href="nfl-part-1.html">Open the newest part (Part 1)</a>
+    <a class="btn" href="#covered">What’s been covered</a>
+  </div>
+</header>
+
+<main>
+  <section class="wide" aria-labelledby="parts-heading">
+    <h2 id="parts-heading">Parts</h2>
+    <ol class="part-cards">
+      <li class="part-card upcoming">
+        <span class="cover blank idea" aria-hidden="true">2</span>
+        <div class="card-body">
+          <p class="part-n">Part 2</p>
+          <p class="names">Next up: the rivalries people comment.</p>
+        </div>
+      </li>
+      <li class="part-card">
+        <img class="cover" src="thumbs/nfl-part-1.jpg?v=521b9c45" width="360" height="640" alt="" loading="lazy">
+        <div class="card-body">
+          <h3><a href="nfl-part-1.html">Part 1</a></h3>
+          <p class="part-n">10 teams</p>
+          <span class="unposted">Not on TikTok yet</span>
+          <span class="bars" aria-hidden="true"><span style="--c:#1A5C3A"></span><span style="--c:#0F1E4A"></span><span style="--c:#C8102E"></span><span style="--c:#17191D"></span><span style="--c:#1B1C20"></span><span style="--c:#3A1C8F"></span><span style="--c:#A3080C"></span><span style="--c:#0B2A52"></span><span style="--c:#0C3A8C"></span><span style="--c:#00545C"></span></span>
+          <p class="names">Packers vs Bears, Packers vs Bears: the final, Chiefs vs Raiders, Chiefs vs Raiders: the final, Steelers vs Ravens, Steelers vs Ravens: the final, 49ers vs Seahawks, 49ers vs Seahawks: the final, Cowboys vs Eagles, Cowboys vs Eagles: the final</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wide ledger" id="covered" aria-labelledby="covered-heading" data-ledger data-name="NFL Team">
+    <div class="ledger-head">
+      <h2 id="covered-heading">Covered so far <span class="n">5</span></h2>
+      <div class="ledger-tools" hidden>
+        <button class="copy" type="button" data-sort aria-pressed="false">A to Z</button>
+        <button class="copy" type="button" data-copy-list>Copy list</button>
+      </div>
+    </div>
+    <p class="ledger-note">Nothing repeats inside a series, so check here before planning the next part.</p>
+    <input class="filter" type="search" placeholder="Have I done… ?" aria-label="Check whether something is already covered in NFL Team" autocomplete="off" hidden>
+    <p class="verdict" aria-live="polite" hidden></p>
+    <ul class="ledger-list">
+      <li data-key="packersvsbears" data-label="Packers vs Bears" data-i="0" style="--c:#1A5C3A"><a href="nfl-part-1.html#02-packers-vs-bears">Packers vs Bears <span>Part 1</span></a></li>
+      <li data-key="chiefsvsraiders" data-label="Chiefs vs Raiders" data-i="1" style="--c:#C8102E"><a href="nfl-part-1.html#04-chiefs-vs-raiders">Chiefs vs Raiders <span>Part 1</span></a></li>
+      <li data-key="steelersvsravens" data-label="Steelers vs Ravens" data-i="2" style="--c:#1B1C20"><a href="nfl-part-1.html#06-steelers-vs-ravens">Steelers vs Ravens <span>Part 1</span></a></li>
+      <li data-key="49ersvsseahawks" data-label="49ers vs Seahawks" data-i="3" style="--c:#A3080C"><a href="nfl-part-1.html#08-49ers-vs-seahawks">49ers vs Seahawks <span>Part 1</span></a></li>
+      <li data-key="cowboysvseagles" data-label="Cowboys vs Eagles" data-i="4" style="--c:#0C3A8C"><a href="nfl-part-1.html#10-cowboys-vs-eagles">Cowboys vs Eagles <span>Part 1</span></a></li>
+    </ul>
+    <details class="checker" hidden>
+      <summary>Check a list of requests</summary>
+      <p>Paste what people commented, one per line or separated by commas.</p>
+      <textarea rows="5" aria-label="Requests to check"></textarea>
+      <div class="actions"><button class="btn" type="button" data-check>Check them</button><button class="btn" type="button" data-copy-new hidden>Copy the new ones</button></div>
+      <ul class="checked"></ul>
+    </details>
+  </section>
+</main>
+
+<footer class="credits">
+  <p>Sprites and type data from <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>. Pokémon and Pokémon names are trademarks of Nintendo, Creatures and Game Freak. Fan-made, not affiliated.</p>
+</footer>
+<script defer src="assets/nav.js?v=1c5794af" data-catalog="assets/catalog.js?v=7361688b"></script>
+</body>
+</html>

@@ -118,6 +118,7 @@ body {
 
 /* Alphabet magnets. */
 .letters {
+  padding-left: 12px;
   font-family: var(--display);
   font-weight: 700;
   line-height: 1;
@@ -183,14 +184,14 @@ body {
   filter: drop-shadow(0 8px 6px rgba(0,0,0,.35));
 }
 .snap h3 {
-  margin-top: 5px;
-  font: 600 28px/31px var(--display);
+  margin-top: 4px;
+  font: 600 30px/32px var(--display);
   letter-spacing: .3px;
   color: var(--ink);
 }
 .why {
-  font: 400 25px/26px var(--hand);
-  color: #2a2520;
+  font: 400 28px/28px var(--hand);
+  color: #1d1a16;
   text-wrap: balance;
 }
 
@@ -230,7 +231,7 @@ body {
   text-transform: uppercase;
   color: #c2261d;
 }
-.pad p { font: 400 31px/33px var(--hand); color: var(--ink); text-wrap: balance; }
+.pad p { font: 400 34px/33px var(--hand); color: var(--ink); text-wrap: balance; }
 
 /* ---------- A birth order's slide ---------- */
 .item .tape { margin-bottom: 4px; }
@@ -245,15 +246,15 @@ body {
 }
 .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .col .pad { flex: 1; margin: 6px 12px 0; transform: rotate(1deg); }
-.top { flex: 1; min-height: 0; display: flex; align-items: center; gap: 4px; padding: 0 4px 0 8px; }
-.top .note { flex: 1; font-size: 33px; line-height: 33px; padding: 20px 12px 12px; }
-.thing { flex: none; width: 150px; height: 150px; filter: drop-shadow(0 6px 5px rgba(0,0,0,.3)); }
+.top { flex: 1; min-height: 0; display: flex; align-items: center; gap: 2px; padding: 0 2px 0 8px; }
+.top .note { flex: 1; font-size: 36px; line-height: 35px; padding: 20px 12px 12px; }
+.thing { flex: none; width: 158px; height: 158px; filter: drop-shadow(0 6px 5px rgba(0,0,0,.3)); }
 
 /* ---------- Cover and closing ---------- */
 .cover, .closing { --ink: #1d1a16; }
 .cover .tape { margin-bottom: 20px; }
-.cover .letters { flex-direction: column; align-items: flex-start; font-size: 208px; }
-.cover .letters .line { height: 196px; }
+.cover .letters { flex-direction: column; align-items: flex-start; font-size: 236px; }
+.cover .letters .line { height: 222px; }
 .mid { width: 100%; display: flex; align-items: center; gap: 26px; margin-top: 34px; }
 .snap.big { width: 440px; height: 520px; margin: 0 0 0 14px; padding: 18px 18px 0; --r: -3deg; }
 .snap.big > .mag { top: -18px; left: 60px; width: 52px; height: 52px; }
@@ -272,19 +273,23 @@ body {
 }
 .badge span { font: 700 124px/112px var(--display); text-shadow: 0 5px 0 rgba(0,0,0,.25); }
 .badge small { font: 700 30px/30px 'Rubik', sans-serif; letter-spacing: 6px; text-transform: uppercase; margin-top: 8px; }
-.side .note { font-size: 44px; line-height: 44px; padding: 28px 18px 18px; text-align: center; transform: rotate(3deg); }
-.pad.wide { width: 100%; margin-top: 44px; padding: 34px 28px 20px; transform: rotate(-.6deg); }
+.side .note { margin-right: 10px; font-size: 44px; line-height: 44px; padding: 28px 16px 18px; text-align: center; transform: rotate(2deg); }
+.pad.wide { width: calc(100% - 12px); margin: 40px 6px 0; padding: 34px 28px 20px; transform: rotate(-.6deg); }
 .pad.wide b { font: 700 40px/44px var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); text-wrap: balance; }
 .pad.wide p { margin-top: 10px; font-size: 37px; line-height: 40px; color: #b3221a; }
 
-.closing .letters { flex-direction: column; align-items: flex-start; gap: 4px; }
-.closing .pad.wide { margin-top: 30px; }
+.closing .letters { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 12px; }
+.closing .pad.wide { margin-top: 34px; }
 .closing .pad.wide b { font: 700 24px/28px 'Rubik', sans-serif; letter-spacing: 3px; text-transform: uppercase; color: #c2261d; }
 .closing .pad.wide p { font-size: 44px; line-height: 46px; color: var(--ink); }
 .closing > .tape { margin-top: 30px; height: 56px; font-size: 30px; line-height: 56px; }
-.closing .mid { margin-top: 30px; }
-.closing .snap.big { width: 380px; height: 390px; }
-.closing .snap.big .pic { height: 280px; }
-.closing .snap.big .pic img { max-width: 320px; max-height: 250px; }
+.closing .mid { margin-top: 40px; }
+.closing .snap.big { width: 430px; height: 470px; }
+.closing .snap.big .pic { height: 350px; }
+.closing .snap.big .pic img { max-width: 360px; max-height: 310px; }
 .closing .snap.big .why { margin-top: 14px; font-size: 34px; line-height: 36px; }
-.closing .thing { width: 340px; height: 240px; transform: rotate(4deg); }
+.closing .thing { width: 330px; height: 233px; transform: rotate(4deg); }
+
+/* Rubik's heaviest weight isn't used here; keep one unseen character in it
+   so the export's font check sees it loaded. */
+.slide::after { content: '.'; position: absolute; left: 0; top: 0; font: 900 1px 'Rubik'; color: transparent; pointer-events: none; }

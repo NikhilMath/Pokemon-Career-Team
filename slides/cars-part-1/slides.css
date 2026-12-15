@@ -1,0 +1,327 @@
+/* Styles for the Car Make series' 1080x1920 slides: the view from the
+ * driver's seat. A make's name is on a banner across the top of the
+ * windshield, a scene shows through the glass, and the team is six gauges
+ * in the instrument cluster with a trip computer underneath. Each make
+ * sets --strip (banner), --ink (its lettering), --glow (gauge lighting)
+ * and --dash (dashboard). Names are set in Racing Sans One, readouts and
+ * reasons in Chakra Petch.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box: x 72–900, y 160–1520. Only decorative
+ * .bleed elements may cross it.
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:root {
+  --display: 'Racing Sans One', 'Rubik', sans-serif;
+  --text: 'Chakra Petch', 'Rubik', sans-serif;
+  --hot: #FFC61A;
+}
+
+/* The safe box is 828 wide and 1360 tall. */
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 160px 180px 400px 72px;
+  background: #0A0B10;
+  color: #fff;
+  font-family: var(--text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Decoration that may run under TikTok's UI. */
+.bleed { position: absolute; inset: 0; pointer-events: none; }
+.slide > *:not(.bleed) { position: relative; }
+.cab { width: 1080px; height: 1920px; display: block; }
+/* Every slide page loads Rubik and the export checks that it arrived, but
+ * nothing here is set in it: one unseen character keeps it loaded. */
+.slide::before { content: '.'; position: absolute; font: 900 1px 'Rubik'; color: transparent; }
+
+h1, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; }
+img { display: block; object-fit: contain; }
+.fit { white-space: nowrap; }
+
+/* ---------- A make's slide ---------- */
+
+/* What the cabin drawing paints with. */
+.cab .strip { fill: var(--strip); opacity: 0.95; }
+.cab .pin { fill: var(--ink); opacity: 0.55; }
+.cab .stripes { fill: var(--ink); opacity: 0.4; }
+.cab .c-dash { fill: var(--dash); }
+.cab .c-lip { fill: color-mix(in srgb, #fff 26%, var(--dash)); }
+.cab .thread { stroke: color-mix(in srgb, var(--glow) 70%, var(--dash)); opacity: 0.8; }
+.cab .lit circle { fill: var(--glow); }
+.cab .lit-line { stroke: var(--glow); }
+.cab .wheel .thread { stroke: var(--glow); opacity: 0.75; }
+
+/* The banner across the top of the windshield: 160 to 340. */
+.banner { height: 180px; flex: none; }
+.kicker {
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.92;
+}
+.banner h1 {
+  font-size: min(150px, var(--fit));
+  line-height: 136px;
+  color: var(--ink);
+  letter-spacing: 1px;
+  text-shadow: 0 6px 0 color-mix(in srgb, #000 28%, var(--strip));
+}
+
+/* The six gauges: 574 to 1342, clear of the scene above. */
+.cluster {
+  flex: none;
+  margin-top: 234px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 14px;
+}
+.pod {
+  position: relative;
+  height: 378px;
+  min-width: 0;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 26px;
+  background: linear-gradient(#1A1C26, #0B0C11);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 1px #000, inset 0 0 40px color-mix(in srgb, var(--glow) 9%, transparent);
+}
+.gauge { position: relative; flex: none; width: 232px; height: 232px; }
+.gauge svg { position: absolute; inset: 0; width: 232px; height: 232px; }
+.gauge .tick { fill: none; stroke: rgba(255, 255, 255, 0.75); }
+.gauge .red { fill: none; stroke: #FF3B30; }
+.gauge .sweep { fill: none; stroke: var(--glow); filter: drop-shadow(0 0 5px var(--glow)); }
+.gauge .needle { fill: var(--glow); filter: drop-shadow(0 0 4px var(--glow)); }
+/* The Pokémon: as big as the dial allows, with a white sticker edge. */
+.gauge img {
+  position: absolute;
+  left: 13px;
+  top: 10px;
+  width: 206px;
+  height: 206px;
+  filter:
+    drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+    drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+    drop-shadow(0 8px 6px rgba(0, 0, 0, 0.55));
+}
+.pod h3 {
+  font-size: min(36px, var(--fit));
+  line-height: 40px;
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+.why {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 600;
+  padding: 0 6px;
+  color: #DCE0EA;
+  text-wrap: balance;
+}
+
+/* The legendary: a gold bezel, a plate across the foot of its dial, and
+ * its pod lit in the make's color. */
+.pod.legend {
+  border-color: #E7B02E;
+  background: linear-gradient(color-mix(in srgb, #E7B02E 22%, #1A1C26), #0B0C11);
+}
+.pod.legend h3 { color: #FFD866; }
+.plate {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: #1B1300;
+  background: linear-gradient(#FFE58A, #E7B02E);
+  box-shadow: 0 3px 0 #6B4708;
+}
+.pod.legend h3 { margin-top: 6px; line-height: 36px; }
+
+/* The trip computer: 1354 to 1520. The make's joke as a readout, its
+ * warning lights, and the comment ask along the bottom. */
+.trip {
+  flex: none;
+  height: 166px;
+  margin-top: 12px;
+  border-radius: 22px;
+  background: linear-gradient(#0E1118, #05060A);
+  border: 2px solid color-mix(in srgb, var(--glow) 55%, #000);
+  box-shadow: inset 0 0 36px color-mix(in srgb, var(--glow) 14%, transparent);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: minmax(0, 1fr) 46px;
+  overflow: hidden;
+}
+.read { padding: 10px 0 0 24px; min-width: 0; }
+.label {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #AEB4C2;
+  white-space: nowrap;
+}
+.value {
+  font-size: 70px;
+  line-height: 74px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--glow);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--glow) 60%, transparent);
+}
+.side { padding: 10px 22px 0 12px; width: 372px; text-align: right; }
+.lights { display: flex; justify-content: flex-end; gap: 10px; }
+.lights svg { width: 40px; height: 40px; }
+.lights .off { color: rgba(255, 255, 255, 0.13); }
+.lights .amber { color: #FFB300; filter: drop-shadow(0 0 6px #FFB300); }
+.lights .red { color: #FF3B30; filter: drop-shadow(0 0 6px #FF3B30); }
+.note { font-size: 25px; line-height: 27px; font-weight: 600; color: #fff; margin-top: 4px; text-wrap: balance; }
+.ask {
+  grid-column: 1 / -1;
+  font-size: 28px;
+  line-height: 46px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #07080B;
+  background: var(--glow);
+}
+
+/* ---------- Cover and closing slide ---------- */
+
+.cover, .closing { background: linear-gradient(#05060C, #10142A 45%, #0A0B14); }
+.cab .streak { stroke: var(--hot); opacity: 0.5; }
+.cab .lane { fill: var(--hot); }
+
+/* The part number on an odometer. */
+.odo { display: flex; align-items: center; gap: 6px; height: 76px; flex: none; }
+.odo .word {
+  font-family: var(--display);
+  font-size: 54px;
+  line-height: 76px;
+  text-transform: uppercase;
+  margin-right: 14px;
+  color: var(--hot);
+}
+.odo b {
+  width: 56px;
+  height: 76px;
+  border-radius: 8px;
+  font-family: var(--text);
+  font-size: 58px;
+  line-height: 76px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(#000 0, #2B2E3A 22%, #3A3E4C 50%, #2B2E3A 78%, #000 100%);
+  border: 2px solid #4A4E5B;
+}
+.odo b:last-child { color: #111; background: linear-gradient(#8E929B 0, #F4F4F0 25%, #fff 50%, #F4F4F0 75%, #8E929B 100%); border-color: #fff; }
+
+/* Cover: the title, with CAR as big as the slide allows. */
+.cover h1 { margin-top: 18px; flex: none; }
+.cover h1 span { display: block; white-space: nowrap; }
+.cover h1 .sm { font-size: 68px; line-height: 72px; }
+.cover h1 .big {
+  font-size: 380px;
+  line-height: 304px;
+  margin: 6px 0 0;
+  color: var(--hot);
+  text-shadow: 0 10px 0 #9A5B00, 0 0 60px rgba(255, 198, 26, 0.45);
+}
+.cover h1 .md { font-size: 132px; line-height: 132px; }
+
+/* The speedometer with the mascot in the middle of it. */
+.dialbox { position: relative; flex: 1; min-height: 0; margin-top: 8px; }
+.speedo { position: absolute; left: 0; bottom: 0; width: 828px; height: 470px; }
+.speedo .num { font-family: var(--text); font-weight: 700; font-size: 38px; }
+.speedo .pointer { fill: #FF3B30; filter: drop-shadow(0 0 8px #FF3B30); }
+.dialbox img {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 350px;
+  height: 300px;
+  transform: translateX(-50%);
+  filter:
+    drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff)
+    drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)
+    drop-shadow(0 16px 14px rgba(0, 0, 0, 0.6));
+}
+
+/* A dash screen for the hook and the ask. */
+.lcd {
+  flex: none;
+  margin-top: 14px;
+  padding: 14px 24px 18px;
+  border-radius: 24px;
+  text-align: center;
+  background: linear-gradient(#0E1118, #05060A);
+  border: 3px solid var(--hot);
+  box-shadow: inset 0 0 40px rgba(255, 198, 26, 0.16);
+}
+.hook {
+  font-family: var(--display);
+  font-size: 78px;
+  line-height: 86px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--hot);
+}
+.askline { font-size: 36px; line-height: 44px; font-weight: 700; text-wrap: balance; }
+
+/* Closing: the question, what to comment, the start button, the mascot. */
+.closing h1 { font-size: 136px; line-height: 132px; margin-top: 26px; flex: none; }
+.closing h1 em { display: block; font-style: normal; color: var(--hot); white-space: nowrap; }
+.closing .sub { font-size: 52px; line-height: 60px; font-weight: 700; margin-top: 22px; text-wrap: balance; }
+.closing .row { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: space-between; }
+.start { position: relative; width: 430px; height: 430px; flex: none; z-index: 1; }
+.start svg { position: absolute; inset: 0; width: 430px; height: 430px; }
+.start .ring { stroke: var(--hot); filter: drop-shadow(0 0 12px var(--hot)); }
+.start .led { fill: #3ED46B; filter: drop-shadow(0 0 8px #3ED46B); }
+.start p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-transform: uppercase; padding-top: 22px; }
+.start p b { font-family: var(--display); font-weight: 400; font-size: 76px; line-height: 84px; color: #fff; }
+.start p span { font-size: 40px; line-height: 46px; font-weight: 700; letter-spacing: 2px; color: var(--hot); }
+.hero { flex: none; width: 398px; display: flex; justify-content: flex-end; }
+.hero img {
+  width: 440px;
+  height: 440px;
+  flex: none;
+  filter:
+    drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff)
+    drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)
+    drop-shadow(0 16px 14px rgba(0, 0, 0, 0.6));
+}
+.closing .lcd { margin-top: 0; padding: 20px 24px; }
+.closing .askline { font-size: 46px; line-height: 54px; }

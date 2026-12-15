@@ -102,7 +102,8 @@ const STATUS = { growing: 'Ready to grow', planned: 'Planned', finished: 'Finish
 // its five teams have the same names every time.
 const coveredBy = (p) => (p.type
   ? [{ label: p.type, color: p.items[0]?.bg ?? p.cover.bg, hash: '' }]
-  : p.items.map((it) => ({ label: it.short ?? it.label, color: it.bg, hash: `#${it.file}` })));
+  // A matchup's second slide (its result) isn't a thing of its own.
+  : p.items.filter((it) => !it.verdict).map((it) => ({ label: it.short ?? it.label, color: it.bg, hash: `#${it.file}` })));
 // Like the key the no-repeat check in slides-data.mjs uses (lowercase
 // letters and digits only), with accents folded so é matches e. nav.js
 // builds the same key from what's typed.
@@ -200,7 +201,7 @@ ${topbar()}
     <ul class="home-team" aria-hidden="true">
 ${HOME_TEAM.map((n) => `      <li><img src="sprites/${n}.png" alt="" width="96" height="96"></li>`).join('\n')}
     </ul>
-    <p class="stats">${plural(real.length, 'series', 'series')} · ${plural(realParts.length, 'part')} · ${plural(teams, 'team')} · ${PLANNED.length} planned</p>
+    <p class="stats">${plural(real.length, 'series', 'series')} · ${plural(realParts.length, 'part')} · ${plural(teams, 'team')}${PLANNED.length ? ` · ${PLANNED.length} planned` : ''}</p>
     <a class="search-field" href="covered.html" data-search role="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Have I done it already? Search everything</span></a>
   </section>
 ${todo.length ? `

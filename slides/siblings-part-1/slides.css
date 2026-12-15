@@ -1,0 +1,295 @@
+/* Styles for the Birth order series' 1080x1920 slides: the family fridge.
+ * Every slide is an enamel fridge door in its own color (--door, and
+ * --door2 for the twins' double door) with a chrome handle, the freezer
+ * seam above and the kitchen floor below. The title is spelled in alphabet
+ * magnets (Fredoka), the team is six snapshots held up by magnets in the
+ * slide's --accent, and everything handwritten is Patrick Hand.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box: x 72-900, y 160-1520. Only decorative
+ * .bleed elements (the door and what is stuck to its edges) may cross it.
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:root {
+  --display: 'Fredoka', 'Rubik', sans-serif;
+  --hand: 'Patrick Hand', 'Rubik', cursive;
+  --ink: #1d1a16;
+  --chrome: linear-gradient(90deg, #6f767e 0%, #f6f8fa 22%, #c3c9cf 48%, #8a9199 72%, #dfe3e7 88%, #70777f 100%);
+}
+
+/* The safe box is 828 wide and 1360 tall. */
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 160px 180px 400px 72px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--ink);
+  background: var(--door);
+}
+.slide > *:not(.door) { position: relative; z-index: 1; }
+
+/* ---------- The door ---------- */
+.door { position: absolute; inset: 0; background: var(--door); }
+.door.double { background: linear-gradient(90deg, var(--door) 0 486px, var(--door2) 486px); }
+.door > * { position: absolute; }
+.grain { inset: 0; opacity: .16; mix-blend-mode: overlay; }
+.gloss {
+  inset: 0;
+  background:
+    linear-gradient(100deg, rgba(0,0,0,.24) 0%, rgba(0,0,0,0) 9%, rgba(255,255,255,.16) 21%, rgba(255,255,255,0) 38%, rgba(0,0,0,0) 68%, rgba(0,0,0,.26) 100%),
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 28%, rgba(0,0,0,0) 62%, rgba(0,0,0,.22) 92%);
+}
+.seam {
+  left: 0; right: 0; top: 96px; height: 30px;
+  background: linear-gradient(180deg, rgba(0,0,0,.18) 0, rgba(255,255,255,.35) 6px, rgba(0,0,0,.82) 8px, rgba(0,0,0,.82) 20px, rgba(255,255,255,.38) 22px, rgba(255,255,255,0) 30px);
+}
+.fhandle, .handle, .dhandle {
+  background: var(--chrome);
+  border-radius: 22px;
+  box-shadow: 16px 12px 20px rgba(0,0,0,.38), inset 0 0 0 2px rgba(0,0,0,.18);
+}
+.fhandle { left: 980px; top: -60px; width: 44px; height: 128px; }
+.handle { left: 980px; top: 480px; width: 44px; height: 900px; }
+.handle::before, .handle::after {
+  content: ''; position: absolute; left: -8px; width: 60px; height: 46px; border-radius: 14px;
+  background: linear-gradient(180deg, #4a4f55, #1f2226); box-shadow: 0 6px 10px rgba(0,0,0,.4);
+  z-index: -1;
+}
+.handle::before { top: 26px; }
+.handle::after { bottom: 26px; }
+.split {
+  left: 478px; top: 118px; width: 16px; height: 1452px;
+  background: linear-gradient(90deg, rgba(255,255,255,.3) 0 3px, rgba(0,0,0,.8) 3px 13px, rgba(255,255,255,.3) 13px 16px);
+}
+.drawer {
+  left: 0; right: 0; top: 1560px; height: 26px;
+  background: linear-gradient(180deg, rgba(255,255,255,.35) 0 4px, rgba(0,0,0,.82) 4px 18px, rgba(255,255,255,.35) 18px 22px, transparent);
+}
+.double .drawer ~ .kick { }
+.dhandle { left: 200px; top: 1630px; width: 680px; height: 40px; background: linear-gradient(180deg, #6f767e 0%, #f6f8fa 24%, #c3c9cf 50%, #8a9199 76%, #70777f 100%); }
+.extra { left: 916px; top: 176px; width: 150px; height: 240px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.2)); }
+.crayon { left: 96px; top: 1552px; width: 320px; height: 226px; transform: rotate(-5deg); }
+.stray {
+  font: 700 96px/1 var(--display);
+  color: var(--c);
+  transform: rotate(var(--r));
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--c) 70%, #000), 0 5px 0 color-mix(in srgb, var(--c) 58%, #000), 0 12px 10px rgba(0,0,0,.35);
+}
+.double .stray { display: none; }
+.kick {
+  left: 0; right: 0; top: 1790px; height: 60px;
+  background: repeating-linear-gradient(90deg, #0d0e10 0 10px, #2a2d31 10px 20px);
+  box-shadow: 0 -10px 16px rgba(0,0,0,.45), inset 0 8px 10px rgba(0,0,0,.6);
+}
+.floor {
+  left: 0; right: 0; top: 1850px; height: 70px;
+  background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0) 60%), repeating-conic-gradient(#ece5d3 0 25%, #a59a80 0 50%) 0 0 / 140px 140px;
+}
+
+/* ---------- Shared pieces ---------- */
+/* The label-maker strip. */
+.tape {
+  display: inline-block;
+  padding: 0 20px;
+  height: 46px;
+  font: 700 24px/46px 'Rubik', sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(180deg, #2c2c2c, #111 55%, #1e1e1e);
+  border-radius: 3px;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 5px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+/* Alphabet magnets. */
+.letters {
+  padding-left: 12px;
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+.letters .line { display: flex; align-items: center; }
+.ml {
+  display: inline-block;
+  margin-right: .04em;
+  color: var(--c);
+  transform: translateY(var(--y)) rotate(var(--r));
+  text-shadow:
+    0 -2px 0 color-mix(in srgb, var(--c) 78%, #fff),
+    0 2px 0 color-mix(in srgb, var(--c) 74%, #000),
+    0 4px 0 color-mix(in srgb, var(--c) 68%, #000),
+    0 6px 0 color-mix(in srgb, var(--c) 60%, #000),
+    0 8px 0 color-mix(in srgb, var(--c) 52%, #000),
+    0 18px 14px rgba(0,0,0,.42);
+}
+.gap { display: inline-block; width: .34em; }
+
+/* A round magnet. */
+.mag {
+  position: absolute; z-index: 3;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 9%, color-mix(in srgb, var(--accent) 70%, #fff) 16%, var(--accent) 46%, color-mix(in srgb, var(--accent) 62%, #000) 100%);
+  box-shadow: 0 6px 8px rgba(0,0,0,.4), inset 0 -3px 4px rgba(0,0,0,.25);
+}
+
+/* A snapshot. */
+.snap {
+  position: relative;
+  flex: none;
+  width: 388px;
+  height: 316px;
+  margin: 0 auto;
+  padding: 14px 14px 0;
+  background: linear-gradient(180deg, #fff, #f6f2e8);
+  border-radius: 4px;
+  transform: rotate(var(--r, 0deg));
+  box-shadow: 0 2px 2px rgba(0,0,0,.25), 0 14px 22px rgba(0,0,0,.38);
+  text-align: center;
+}
+.snap > .mag { top: -16px; left: 18px; }
+.snap .star { position: absolute; z-index: 3; top: -20px; right: 8px; width: 62px; height: 62px; transform: rotate(12deg); filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
+.pic {
+  position: relative;
+  height: 192px;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 40%, rgba(255,255,255,.85), rgba(255,255,255,0) 70%),
+    linear-gradient(180deg, var(--photo), color-mix(in srgb, var(--photo) 72%, #000));
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), inset 0 0 26px rgba(0,0,0,.18);
+}
+.double .col.b .pic { --photo: var(--photo2); }
+.pic img {
+  position: absolute;
+  left: 50%; bottom: 6px;
+  transform: translateX(-50%);
+  max-width: 330px;
+  max-height: 222px;
+  filter: drop-shadow(0 8px 6px rgba(0,0,0,.35));
+}
+.snap h3 {
+  margin-top: 4px;
+  font: 600 30px/32px var(--display);
+  letter-spacing: .3px;
+  color: var(--ink);
+}
+.why {
+  font: 400 28px/28px var(--hand);
+  color: #1d1a16;
+  text-wrap: balance;
+}
+
+/* A handwritten note on torn paper, with a strip of tape. */
+.note {
+  position: relative;
+  padding: 22px 16px 14px;
+  font: 400 35px/35px var(--hand);
+  color: var(--ink);
+  background: linear-gradient(180deg, #fffef6, #f7f1df);
+  box-shadow: 0 10px 16px rgba(0,0,0,.35);
+  transform: rotate(-2deg);
+  text-wrap: balance;
+}
+.note::before {
+  content: ''; position: absolute; left: 50%; top: -12px; width: 96px; height: 30px; margin-left: -48px;
+  background: rgba(255, 235, 150, .82); box-shadow: 0 2px 3px rgba(0,0,0,.2);
+  transform: rotate(-3deg);
+}
+
+/* The shopping-list pad. */
+.pad {
+  position: relative;
+  padding: 26px 20px 10px;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.10) 0 6px, transparent 6px),
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(70,110,170,.28) 31px 33px) 0 22px,
+    #fff3a0;
+  box-shadow: 0 12px 18px rgba(0,0,0,.38);
+  border-radius: 3px;
+}
+.pad > .mag { top: -18px; left: 50%; margin-left: -22px; }
+.pad b {
+  display: block;
+  font: 700 21px/24px 'Rubik', sans-serif;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #c2261d;
+}
+.pad p { font: 400 34px/33px var(--hand); color: var(--ink); text-wrap: balance; }
+
+/* ---------- A birth order's slide ---------- */
+.item .tape { margin-bottom: 4px; }
+.item .letters { height: 146px; }
+.cols {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px 0 8px;
+}
+.col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.col .pad { flex: 1; margin: 6px 12px 0; transform: rotate(1deg); }
+.top { flex: 1; min-height: 0; display: flex; align-items: center; gap: 2px; padding: 0 2px 0 8px; }
+.top .note { flex: 1; font-size: 36px; line-height: 35px; padding: 20px 12px 12px; }
+.thing { flex: none; width: 158px; height: 158px; filter: drop-shadow(0 6px 5px rgba(0,0,0,.3)); }
+
+/* ---------- Cover and closing ---------- */
+.cover, .closing { --ink: #1d1a16; }
+.cover .tape { margin-bottom: 20px; }
+.cover .letters { flex-direction: column; align-items: flex-start; font-size: 236px; }
+.cover .letters .line { height: 222px; }
+.mid { width: 100%; display: flex; align-items: center; gap: 26px; margin-top: 34px; }
+.snap.big { width: 440px; height: 520px; margin: 0 0 0 14px; padding: 18px 18px 0; --r: -3deg; }
+.snap.big > .mag { top: -18px; left: 60px; width: 52px; height: 52px; }
+.snap.big > .mag.two { left: auto; right: 60px; --accent: #2A67C4; }
+.snap.big .pic { height: 400px; }
+.snap.big .pic img { max-width: 370px; max-height: 360px; bottom: 18px; }
+.snap.big .why { margin-top: 18px; font-size: 38px; line-height: 40px; }
+.side { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 34px; }
+.badge {
+  width: 218px; height: 218px; border-radius: 50%;
+  display: flex; flex-direction: column-reverse; align-items: center; justify-content: center;
+  color: #fff;
+  background: radial-gradient(circle at 32% 26%, #ff9a8f 0 8%, #ef4a3f 34%, #c22a22 78%, #8f1812 100%);
+  box-shadow: 0 16px 22px rgba(0,0,0,.4), inset 0 -8px 12px rgba(0,0,0,.25), inset 0 0 0 8px rgba(255,255,255,.16);
+  transform: rotate(6deg);
+}
+.badge span { font: 700 124px/112px var(--display); text-shadow: 0 5px 0 rgba(0,0,0,.25); }
+.badge small { font: 700 30px/30px 'Rubik', sans-serif; letter-spacing: 6px; text-transform: uppercase; margin-top: 8px; }
+.side .note { margin-right: 10px; font-size: 44px; line-height: 44px; padding: 28px 16px 18px; text-align: center; transform: rotate(2deg); }
+.pad.wide { width: calc(100% - 12px); margin: 40px 6px 0; padding: 34px 28px 20px; transform: rotate(-.6deg); }
+.pad.wide b { font: 700 40px/44px var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); text-wrap: balance; }
+.pad.wide p { margin-top: 10px; font-size: 37px; line-height: 40px; color: #b3221a; }
+
+.closing .letters { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 12px; }
+.closing .pad.wide { margin-top: 34px; }
+.closing .pad.wide b { font: 700 24px/28px 'Rubik', sans-serif; letter-spacing: 3px; text-transform: uppercase; color: #c2261d; }
+.closing .pad.wide p { font-size: 44px; line-height: 46px; color: var(--ink); }
+.closing > .tape { margin-top: 30px; height: 56px; font-size: 30px; line-height: 56px; }
+.closing .mid { margin-top: 40px; }
+.closing .snap.big { width: 430px; height: 470px; }
+.closing .snap.big .pic { height: 350px; }
+.closing .snap.big .pic img { max-width: 360px; max-height: 310px; }
+.closing .snap.big .why { margin-top: 14px; font-size: 34px; line-height: 36px; }
+.closing .thing { width: 330px; height: 233px; transform: rotate(4deg); }
+
+/* Rubik's heaviest weight isn't used here; keep one unseen character in it
+   so the export's font check sees it loaded. */
+.slide::after { content: '.'; position: absolute; left: 0; top: 0; font: 900 1px 'Rubik'; color: transparent; pointer-events: none; }

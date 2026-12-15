@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Did we miss your car?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide closing">
+  <svg class="bleed cab" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F8FA"/><stop offset="0.35" stop-color="#8E929B"/><stop offset="0.6" stop-color="#2C2E35"/><stop offset="1" stop-color="#B4B8C0"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B8"/><stop offset="0.35" stop-color="#E7B02E"/><stop offset="0.62" stop-color="#8A5A0C"/><stop offset="1" stop-color="#FFD866"/></linearGradient>
+  <radialGradient id="face" cx="0.5" cy="0.42" r="0.6"><stop offset="0" stop-color="#3A3E4B"/><stop offset="0.7" stop-color="#171922"/><stop offset="1" stop-color="#07080B"/></radialGradient>
+  <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE9A8" stop-opacity="0.5"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient>
+  <radialGradient id="lamp" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#9FD0FF" stop-opacity="0.45"/><stop offset="1" stop-color="#9FD0FF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="0" y="0" width="1080" height="700" fill="url(#lamp)"/>
+  <g fill="#DDF0FF"><polygon points="130,26 950,26 930,46 150,46"/><polygon points="250,86 830,86 816,100 264,100"/><polygon points="330,128 750,128 740,138 340,138"/></g>
+  <g fill="#DDF0FF" opacity="0.22"><polygon points="90,14 990,14 960,60 120,60"/><polygon points="226,78 854,78 836,108 244,108"/></g>
+  <g stroke="#2A3050" stroke-width="5"><path d="M0,66 H1080 M0,116 H1080 M0,150 H1080"/></g>
+  <g class="streak" stroke-linecap="round">
+    <path d="M-20,330 H52 M-20,420 H30 M-20,560 H60 M-20,700 H40 M-20,930 H56 M-20,1120 H36 M-20,1290 H58" stroke-width="8"/>
+    <path d="M916,250 H1100 M960,360 H1100 M930,470 H1100 M990,610 H1100 M940,760 H1100 M972,900 H1100 M924,1060 H1100 M980,1210 H1100 M944,1380 H1100" stroke-width="8"/>
+    <path d="M940,300 H1100 M1000,520 H1100 M960,690 H1100 M1010,980 H1100 M950,1140 H1100 M1000,1310 H1100" stroke-width="3" opacity="0.6"/>
+  </g>
+  <polygon points="420,1530 552,1530 1500,1920 -420,1920" fill="#1B1D27"/>
+  <polygon points="200,1920 420,1530 552,1530 780,1920" fill="url(#beam)" opacity="0.5"/>
+  <g fill="#F4F4F4"><polygon points="420,1530 426,1530 -300,1920 -400,1920"/><polygon points="546,1530 552,1530 1480,1920 1380,1920"/></g>
+  <g class="lane"><polygon points="483,1546 489,1546 492,1580 480,1580"/><polygon points="478,1610 494,1610 500,1680 472,1680"/><polygon points="468,1730 504,1730 516,1860 456,1860"/><polygon points="452,1900 520,1900 524,1920 448,1920"/></g>
+</svg>
+  <p class="odo"><span class="word">Part</span><b>0</b><b>0</b><b>1</b></p>
+  <h1>Did we miss <em>your car?</em></h1>
+  <p class="sub">Comment what you drive. The next part comes from the comments.</p>
+  <div class="row">
+    <div class="start">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="198" fill="url(#chrome)"/><circle cx="200" cy="200" r="176" fill="#07080D"/>
+        <circle cx="200" cy="200" r="164" fill="none" class="ring" stroke-width="10"/>
+        <circle cx="200" cy="200" r="150" fill="url(#face)"/>
+        <rect x="170" y="84" width="60" height="12" rx="6" class="led"/>
+      </svg>
+      <p><b>Follow</b><span>for Part 2</span></p>
+    </div>
+    <div class="hero"><img src="../../sprites/cover-revavroom.png" alt="Revavroom" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
+  </div>
+  <div class="lcd">
+    <p class="askline">Your car could be the next one in the garage.</p>
+  </div>
+</main>
+</body>
+</html>
