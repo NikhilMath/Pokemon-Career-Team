@@ -111,7 +111,6 @@ const bigPick = (it) => ([name, , what]) => {
 const bigSlide = (part, it) => slidePage(`Your Pokémon team if you’re from ${it.state}, Round 2`, `<main class="slide state big" style="--c:${it.bg};--deep:${it.deep}">
   ${stateBackdrop(it)}
   <header>
-    <p class="label"><b>Round 2</b>Your Pokémon team if you’re from…</p>
     <h1 class="title" style="font-size:${titleSize(it.state)}px">${esc(it.state)}</h1>
   </header>
   <section class="team">

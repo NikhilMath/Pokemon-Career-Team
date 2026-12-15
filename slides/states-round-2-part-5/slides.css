@@ -312,9 +312,9 @@ body {
  * allows, in a quiet shade of its own color behind the team. */
 .backdrop {
   left: 30px;
-  top: 372px;
+  top: 330px;
   width: 912px;
-  height: 1170px;
+  height: 1210px;
   fill: color-mix(in srgb, var(--c) 42%, var(--deep));
 }
 
