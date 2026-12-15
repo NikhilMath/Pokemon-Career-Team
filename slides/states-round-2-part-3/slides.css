@@ -297,7 +297,7 @@ body {
 
 /* ---------- The big layout (layout: 'big' in a part file) ----------
  * Plain and flat: no pin map, no index card, no cards at all. The state's
- * outline sits beside its name, then the six Pokémon two across, each big
+ * outline is the backdrop, with the six Pokémon on it two across, each big
  * with a white line around it like a sticker, and what it stands for
  * underneath and nothing else. No glows, frames or soft shadows. */
 
@@ -308,17 +308,15 @@ body {
     var(--deep);
 }
 
-.named {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  height: 150px;
+/* The state itself is the backdrop: its outline, as big as the page
+ * allows, in a quiet shade of its own color behind the team. */
+.backdrop {
+  left: 30px;
+  top: 372px;
+  width: 912px;
+  height: 1170px;
+  fill: color-mix(in srgb, var(--c) 42%, var(--deep));
 }
-
-.mark { flex: none; width: 170px; height: 146px; overflow: visible; }
-
-.mark .land { fill: var(--c); }
 
 .big .team {
   margin-top: 20px;
