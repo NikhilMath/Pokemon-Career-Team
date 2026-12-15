@@ -13,6 +13,10 @@
 // stop, and the why is a short sentence under its name.
 
 export default {
+  // Posted. Frozen parts are never rebuilt or re-exported, so their slides
+  // stay exactly as they went out, whatever changes in later parts.
+  frozen: true,
+
   title: 'Your city’s Pokémon team',
 
   // No cities named here: people should swipe to find theirs.

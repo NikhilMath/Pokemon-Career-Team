@@ -27,6 +27,11 @@ import states3 from './states/part-3.mjs';
 import states4 from './states/part-4.mjs';
 import states5 from './states/part-5.mjs';
 import states6 from './states/part-6.mjs';
+import statesR1 from './states2/part-1.mjs';
+import statesR2 from './states2/part-2.mjs';
+import statesR3 from './states2/part-3.mjs';
+import statesR4 from './states2/part-4.mjs';
+import statesR5 from './states2/part-5.mjs';
 import birthdays1 from './birthdays/part-1.mjs';
 import birthdays2 from './birthdays/part-2.mjs';
 import birthdays3 from './birthdays/part-3.mjs';
@@ -187,6 +192,22 @@ const SERIES_LIST = [
     total: 6,
     parts: [states1, states2, states3, states4, states5, states6],
     finished: true,
+  },
+  {
+    // All 50 states again, ten a part: an atlas page per state, with every
+    // pick about one real place and pinned there on the state's own map.
+    id: 'states2',
+    group: 'place',
+    name: 'US states, Round 2',
+    title: 'Your state’s Pokémon team, Round 2',
+    template: 'states2',
+    css: 'states2.css',
+    src: 'scripts/states2',
+    prefix: 'states-round-2-part-',
+    size: 10,
+    special: true,
+    total: 5,
+    parts: [statesR1, statesR2, statesR3, statesR4, statesR5],
   },
   {
     id: 'majors',

@@ -1,0 +1,306 @@
+/* Styles for the Premier League club series' 1080x1920 slides: matchday.
+ * A club slide is a pitch seen from above with the team in formation (one
+ * up front, two in midfield, two at the back, the keeper), under a stand of
+ * supporters holding up a knitted scarf with the club's name. The club sets
+ * its kit colors (--c1, --c2), its scarf (--sbg, --sbar, --stx) and the
+ * stand's dark base (--dark). Everything large is Saira Condensed.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box: x 72–900, y 160–1520. Only decorative
+ * .bleed elements may cross it.
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:root { --display: 'Saira Condensed', 'Rubik', sans-serif; --gold: #FFD21F; }
+
+/* The safe box is 828 wide and 1360 tall. */
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 160px 180px 400px 72px;
+  background: #1E8B3C;
+  color: #fff;
+  font-family: var(--display);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bleed { position: absolute; inset: 0; pointer-events: none; }
+.slide > *:not(.bleed) { position: relative; }
+.bleed svg { display: block; }
+svg text { font-family: var(--display); font-weight: 900; }
+img { display: block; object-fit: contain; }
+
+/* Rubik is loaded on every slide page; keep one unseen character in it so
+ * the font is always fetched. */
+.slide::after { content: '.'; position: absolute; font: 900 1px 'Rubik'; color: transparent; }
+
+/* ---------- Club slides ---------- */
+
+/* The LED hoarding between the stand and the pitch (the lit strip itself
+ * is background; its words are .board, below). */
+.led {
+  position: absolute;
+  left: 0; right: 0; top: 398px; height: 50px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.09) 0 1.2px, transparent 1.6px) 0 0 / 6px 6px,
+    #07090C;
+  border-top: 4px solid #2A2F38;
+  border-bottom: 4px solid #000;
+}
+
+.kicker {
+  height: 40px;
+  font-size: 37px;
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.7), 0 0 18px rgba(0, 0, 0, 0.9);
+}
+
+/* The scarf: a knitted bar scarf held up at both ends, a touch off level.
+ * The band runs off both sides of the slide; the name sits on it. */
+.scarfrow {
+  height: 132px;
+  margin: 12px 8px 0;
+  transform: rotate(-1.4deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scarf {
+  inset: 0 -344px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.13) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 3px, transparent 3px 6px),
+    linear-gradient(180deg,
+      var(--sbar) 0 9%, var(--sbg) 9% 13%, var(--sbar) 13% 17%,
+      var(--sbg) 17% 83%,
+      var(--sbar) 83% 87%, var(--sbg) 87% 91%, var(--sbar) 91% 100%);
+  box-shadow: 0 14px 22px rgba(0, 0, 0, 0.55), inset 0 6px 8px rgba(255, 255, 255, 0.14), inset 0 -8px 10px rgba(0, 0, 0, 0.25);
+}
+.scarf svg { position: absolute; left: 0; top: 0; }
+.scarfrow h1 {
+  position: relative;
+  font-size: min(108px, var(--fit));
+  line-height: 86px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--stx);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+}
+
+/* Under the scarf: the nickname in the club's color and something the
+ * supporters say. */
+.chips { display: flex; gap: 12px; margin-top: 14px; height: 46px; }
+.chip {
+  font-size: 32px;
+  line-height: 46px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 0 18px;
+  border-radius: 8px;
+  white-space: nowrap;
+  background: rgba(8, 10, 14, 0.82);
+  color: #fff;
+  text-transform: uppercase;
+}
+.chip.nick { background: var(--chip); color: var(--onchip); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5) inset; }
+
+/* The words on the LED hoarding. */
+.board {
+  margin-top: 10px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 33px;
+  line-height: 42px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 0 14px rgba(255, 210, 31, 0.7);
+  white-space: nowrap;
+}
+.board i { flex: 1; height: 4px; margin: 0 18px; background: repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 20px); opacity: 0.6; }
+
+/* The line-up: four rows down the pitch. */
+.pitch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; padding-top: 14px; }
+.line { display: flex; gap: 20px; }
+
+.player { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.art { position: relative; width: 100%; height: 178px; display: flex; justify-content: center; align-items: flex-end; }
+/* The shadow each one throws on the grass. */
+.art::before {
+  content: '';
+  position: absolute;
+  left: 50%; bottom: -8px;
+  width: 210px; height: 34px;
+  margin-left: -105px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.42), transparent);
+}
+.art img {
+  position: relative;
+  max-width: 330px;
+  width: 100%;
+  height: 100%;
+  object-position: center bottom;
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 6px rgba(0, 0, 0, 0.35));
+}
+.txt { width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+/* The name plate: the shirt with its number, then the name. */
+.plate {
+  position: relative;
+  margin-top: 8px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px 0 58px;
+  border-radius: 8px;
+  background: var(--c1);
+  color: var(--on1);
+  box-shadow: 0 0 0 3px #fff, 0 6px 0 3px rgba(0, 0, 0, 0.35);
+}
+.shirt { position: absolute; left: -12px; top: -9px; width: 66px; height: 66px; overflow: visible; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35)); }
+.plate h3 { font-size: 42px; line-height: 52px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+.cap {
+  margin-left: 12px;
+  width: 34px; height: 34px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: #14161A;
+  font-size: 30px; line-height: 34px; font-weight: 900;
+  text-align: center;
+  box-shadow: 0 0 0 2px #14161A;
+}
+.why {
+  margin-top: 10px;
+  max-width: 100%;
+  padding: 3px 14px 5px;
+  border-radius: 8px;
+  background: rgba(5, 28, 13, 0.86);
+  font-size: 31px;
+  line-height: 33px;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* The striker and the keeper stand alone, bigger, the words beside them. */
+.player.solo { flex: none; flex-direction: row; justify-content: center; gap: 22px; }
+.player.keeper { flex-direction: row-reverse; }
+.solo .art { width: 330px; height: 218px; flex: none; }
+.solo .txt { width: 400px; align-items: flex-start; }
+.solo .why { text-align: left; }
+.keeper .txt { align-items: flex-end; }
+.keeper .why { text-align: right; }
+
+/* ---------- Cover and closing slide ---------- */
+
+.mast { display: flex; justify-content: space-between; align-items: center; height: 62px; }
+.prog {
+  font-size: 40px; line-height: 62px; font-weight: 800; letter-spacing: 5px; text-transform: uppercase;
+  border-top: 5px solid #fff; border-bottom: 5px solid #fff; line-height: 52px;
+}
+.no {
+  font-size: 40px; line-height: 62px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
+  padding: 0 22px; border-radius: 8px; background: var(--gold); color: #0A1030;
+}
+
+.cover h1 { margin-top: 30px; font-weight: 900; text-transform: uppercase; display: flex; flex-direction: column; }
+.cover h1 span { font-size: 96px; line-height: 96px; letter-spacing: 1px; white-space: nowrap; }
+.cover h1 em {
+  font-style: normal;
+  font-size: 390px;
+  line-height: 300px;
+  margin: 8px 0 0 -10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-shadow: 0 10px 0 #0A1030, 0 0 60px rgba(255, 210, 31, 0.45);
+}
+.cover h1 .big { font-size: 172px; line-height: 160px; letter-spacing: 2px; text-shadow: 0 8px 0 #0A1030; }
+
+.hero { position: relative; display: flex; justify-content: center; align-items: flex-end; }
+.hero img { filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 22px 14px rgba(0, 0, 0, 0.45)); }
+.cover .hero { flex: 1; min-height: 0; margin-top: 6px; }
+.cover .hero img { height: 100%; max-width: 560px; }
+
+.hook {
+  align-self: center;
+  margin-top: 18px;
+  font-size: 78px; line-height: 104px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
+  padding: 0 34px;
+  white-space: nowrap;
+  color: var(--gold);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.1) 0 1.2px, transparent 1.6px) 0 0 / 6px 6px,
+    #07090C;
+  border: 5px solid #2A2F38;
+  border-radius: 10px;
+  text-shadow: 0 0 22px rgba(255, 210, 31, 0.75);
+  box-shadow: 0 12px 0 rgba(0, 0, 0, 0.4);
+}
+.ask { margin-top: 24px; font-size: 44px; line-height: 48px; font-weight: 800; text-align: center; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55); text-wrap: balance; }
+
+.closing h1 {
+  margin-top: 40px;
+  font-size: 196px; line-height: 172px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px;
+  text-shadow: 0 9px 0 #0A1030;
+  text-wrap: balance;
+}
+.closing .sub { margin-top: 34px; font-size: 62px; line-height: 66px; font-weight: 800; color: var(--gold); text-shadow: 0 4px 0 #0A1030; text-wrap: balance; }
+.closing .foot { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: space-between; }
+.closing .hero { width: 330px; height: 400px; }
+.closing .hero img { width: 100%; height: 100%; object-position: center bottom; }
+
+/* The ticket for the next part: a stub, a row of perforations, the rest. */
+.ticket {
+  display: flex;
+  width: 470px;
+  height: 280px;
+  margin-bottom: 40px;
+  transform: rotate(-5deg);
+  color: #14161A;
+  filter: drop-shadow(0 16px 0 rgba(0, 0, 0, 0.35));
+}
+.ticket .stub {
+  width: 104px;
+  background: var(--gold);
+  border-radius: 14px 0 0 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 44px; line-height: 44px; font-weight: 900; text-transform: uppercase; letter-spacing: 3px;
+  border-left: 6px dashed #14161A;
+}
+.ticket .stub b { font-weight: 900; }
+.ticket .main {
+  flex: 1;
+  background: #FBF4DF;
+  border-radius: 0 14px 14px 0;
+  padding: 18px 24px;
+  display: flex; flex-direction: column;
+  -webkit-mask: radial-gradient(circle 16px at 100% 50%, transparent 98%, #000);
+  mask: radial-gradient(circle 16px at 100% 50%, transparent 98%, #000);
+}
+.ticket small { font-family: 'Rubik', sans-serif; font-size: 25px; line-height: 30px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #5A5F6B; }
+.ticket strong { font-size: 118px; line-height: 104px; font-weight: 900; text-transform: uppercase; }
+.ticket span { font-size: 40px; line-height: 44px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #0B3FA8; }
+.ticket svg { margin-top: auto; }
