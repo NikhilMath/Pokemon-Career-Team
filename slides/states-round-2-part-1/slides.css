@@ -298,8 +298,8 @@ body {
 /* ---------- The big layout (layout: 'big' in a part file) ----------
  * Plain and flat: no pin map, no index card, no cards at all. The state's
  * outline sits beside its name, then the six Pokémon two across, each big
- * on a flat disc of the state's color, with what it stands for and a short
- * line on why underneath. No glows, frames or soft shadows. */
+ * on a flat disc of the state's color, with what it stands for underneath
+ * and nothing else. No glows, frames or soft shadows. */
 
 .big {
   background:
@@ -352,28 +352,18 @@ body {
   inset: auto;
   left: 50%;
   bottom: 0;
-  width: 232px;
-  height: 232px;
-  margin-left: -116px;
+  width: 270px;
+  height: 270px;
+  margin-left: -135px;
   border-radius: 50%;
   background: var(--c);
 }
 
 .big .art img { filter: none; }
 
-.big .pick figcaption { flex: none; padding: 8px 0 0; }
+.big .pick figcaption { flex: none; padding: 10px 0 0; }
 
-.big .pick h2 { font-size: 31px; white-space: nowrap; }
-
-.big .why {
-  margin-top: 3px;
-  min-height: 42px;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.16;
-  color: rgba(255, 255, 255, 0.78);
-  text-wrap: balance;
-}
+.big .pick h2 { font-size: 38px; white-space: nowrap; }
 
 /* ---------- Cover and closing: the whole US chart ---------- */
 

@@ -13,7 +13,9 @@
 // site), `deep` the dark page behind it. (`capital`, `joined`, `order` and
 // `tell` are for the atlas layout's index card, which this part's `big`
 // layout leaves out.) Each team member is
-//   [name, types, what it stands for, a short line on why this Pokémon]
+//   [name, types, what it stands for]
+// and those few words are all the slide says, so they have to read on
+// their own.
 // Six per state, at least one legendary or mythical, no two from one
 // evolution line.
 
@@ -22,8 +24,8 @@ export default {
   // it's on TikTok.
   unposted: true,
 
-  // Big Pokémon two across on flat discs, a short reason under each, no
-  // pin map or index card.
+  // Big Pokémon two across on flat discs with what each stands for under
+  // it, and nothing else: no pin map, index card or comment line.
   layout: 'big',
 
   title: 'Your state’s Pokémon team, Round 2',
@@ -53,12 +55,12 @@ From one of these states? Tell me what I missed. All 50 are coming in 5 parts, s
       tell: '“We’ll stop at Buc-ee’s on the way.”',
       bg: '#F0803C', deep: '#2E1407',
       team: [
-        ['Jirachi', ['Steel', 'Psychic'], 'The Lone Star', 'A star, for the Lone Star State.'],
-        ['Bibarel', ['Normal', 'Water'], 'Buc-ee’s', 'It’s a beaver. So is Buc-ee.'],
-        ['Passimian', ['Fighting'], 'Friday night lights', 'Throws berries like a quarterback.'],
-        ['Excadrill', ['Ground', 'Steel'], 'Oil country', 'A living drill.'],
-        ['Bramblin', ['Grass', 'Ghost'], 'Tumbleweeds', 'It is one.'],
-        ['Seviper', ['Poison'], 'Rattlesnakes', 'A venomous snake. Watch your step.'],
+        ['Jirachi', ['Steel', 'Psychic'], 'The Lone Star'],
+        ['Bibarel', ['Normal', 'Water'], 'Buc-ee’s'],
+        ['Passimian', ['Fighting'], 'Friday night lights'],
+        ['Excadrill', ['Ground', 'Steel'], 'Oil country'],
+        ['Bramblin', ['Grass', 'Ghost'], 'Tumbleweeds'],
+        ['Seviper', ['Poison'], 'Rattlesnakes'],
       ],
     },
     {
@@ -68,12 +70,12 @@ From one of these states? Tell me what I missed. All 50 are coming in 5 parts, s
       tell: '“O-H!” (and you answer “I-O!”)',
       bg: '#E5484D', deep: '#2B090C',
       team: [
-        ['Lunala', ['Psychic', 'Ghost'], 'First on the moon', 'The moon, for Neil Armstrong’s home state.'],
-        ['Tangela', ['Grass'], 'Cincinnati chili', 'Looks like spaghetti. That’s what the chili goes on.'],
-        ['Machamp', ['Fighting'], 'Where the NFL began', 'All muscle, for football’s hometown.'],
-        ['Fletchling', ['Normal', 'Flying'], 'Cardinals', 'A little red bird, like the state bird.'],
-        ['Houndoom', ['Dark', 'Fire'], 'The Hell Is Real sign', 'A hellhound for the highway billboard.'],
-        ['Mudsdale', ['Ground'], 'Amish country', 'A draft horse to pull the buggy.'],
+        ['Lunala', ['Psychic', 'Ghost'], 'First man on the moon'],
+        ['Tangela', ['Grass'], 'Cincinnati chili'],
+        ['Machamp', ['Fighting'], 'Birthplace of the NFL'],
+        ['Fletchling', ['Normal', 'Flying'], 'Cardinals'],
+        ['Houndoom', ['Dark', 'Fire'], 'The Hell Is Real sign'],
+        ['Mudsdale', ['Ground'], 'Amish country'],
       ],
     },
     {
@@ -83,12 +85,12 @@ From one of these states? Tell me what I missed. All 50 are coming in 5 parts, s
       tell: '“Oh yeah? What exit?”',
       bg: '#F2B824', deep: '#16203F',
       team: [
-        ['Regigigas', ['Normal'], 'The Giants', 'A giant. New York’s Giants play in Jersey.'],
-        ['Koffing', ['Poison'], 'Full-service gas', 'Full of gas. You can’t pump your own here.'],
-        ['Honchkrow', ['Dark', 'Flying'], 'The Sopranos', 'It’s called the Big Boss Pokémon.'],
-        ['Meowth', ['Normal'], 'Atlantic City', 'It loves coins. So do the casinos.'],
-        ['Toxtricity', ['Electric', 'Poison'], 'Springsteen', 'Strums its chest like a guitar.'],
-        ['Munchlax', ['Normal'], 'Diners', 'Always hungry, and a diner is always open.'],
+        ['Regigigas', ['Normal'], 'Home of the Giants'],
+        ['Koffing', ['Poison'], 'Full-service gas'],
+        ['Honchkrow', ['Dark', 'Flying'], 'The Sopranos'],
+        ['Meowth', ['Normal'], 'Atlantic City casinos'],
+        ['Toxtricity', ['Electric', 'Poison'], 'Springsteen'],
+        ['Munchlax', ['Normal'], 'Diners'],
       ],
     },
     {
@@ -98,12 +100,12 @@ From one of these states? Tell me what I missed. All 50 are coming in 5 parts, s
       tell: '“Duck, duck, gray duck.”',
       bg: '#3FBAD1', deep: '#06262E',
       team: [
-        ['Meloetta', ['Normal', 'Psychic'], 'Prince', 'The singing Pokémon, for Prince.'],
-        ['Lechonk', ['Normal'], 'Spam', 'A pig. Spam was invented here.'],
-        ['Audino', ['Normal'], 'Minnesota Nice', 'The kindest Pokémon there is.'],
-        ['Glalie', ['Ice'], 'Winter', 'A frozen face. Yours too, in January.'],
-        ['Decidueye', ['Grass', 'Ghost'], 'Target', 'An archer that never misses. Target is from here.'],
-        ['Slugma', ['Fire'], 'The Jucy Lucy', 'Molten inside, like the burger.'],
+        ['Meloetta', ['Normal', 'Psychic'], 'Prince'],
+        ['Lechonk', ['Normal'], 'Spam'],
+        ['Audino', ['Normal'], 'Minnesota Nice'],
+        ['Glalie', ['Ice'], 'Brutal winters'],
+        ['Decidueye', ['Grass', 'Ghost'], 'Target HQ'],
+        ['Slugma', ['Fire'], 'The Jucy Lucy'],
       ],
     },
     {
@@ -113,12 +115,12 @@ From one of these states? Tell me what I missed. All 50 are coming in 5 parts, s
       tell: '“I-70 was a parking lot.”',
       bg: '#5AA9F0', deep: '#0B2038',
       team: [
-        ['Spectrier', ['Ghost'], 'The airport horse', 'A ghost horse. Denver’s has glowing red eyes.'],
-        ['Gogoat', ['Grass'], 'Mountain goats', 'A goat built for climbing.'],
-        ['Sentret', ['Normal'], 'Prairie dogs', 'Stands up tall to keep watch, just like them.'],
-        ['Gengar', ['Ghost', 'Poison'], 'The Shining hotel', 'A ghost for the haunted Stanley Hotel.'],
-        ['Sunflora', ['Grass'], '300 days of sun', 'Happiest in the sunshine.'],
-        ['Combusken', ['Fire', 'Fighting'], 'Mike the Headless Chicken', 'A chicken. Mike lived 18 months without a head.'],
+        ['Spectrier', ['Ghost'], 'The demon airport horse'],
+        ['Gogoat', ['Grass'], 'Mountain goats'],
+        ['Sentret', ['Normal'], 'Prairie dogs'],
+        ['Gengar', ['Ghost', 'Poison'], 'The Shining hotel'],
+        ['Sunflora', ['Grass'], '300 days of sun'],
+        ['Combusken', ['Fire', 'Fighting'], 'The headless chicken'],
       ],
     },
     {
@@ -128,12 +130,12 @@ From one of these states? Tell me what I missed. All 50 are coming in 5 parts, s
       tell: '“Which Peachtree?”',
       bg: '#F28B6B', deep: '#2E100B',
       team: [
-        ['Celebi', ['Psychic', 'Grass'], 'Vidalia onions', 'Fans call it the onion fairy.'],
-        ['Greedent', ['Normal'], 'Waffle House', 'Never stops eating. Waffle House never closes.'],
-        ['Granbull', ['Fairy'], 'Uga', 'A bulldog, like the one on the sideline.'],
-        ['Vileplume', ['Grass', 'Poison'], 'Pollen season', 'Sheds clouds of pollen. Everything turns yellow.'],
-        ['Tangrowth', ['Grass'], 'Kudzu', 'A mass of vines that covers everything.'],
-        ['Sceptile', ['Grass'], 'The Masters', 'As green as the jacket.'],
+        ['Celebi', ['Psychic', 'Grass'], 'Vidalia onions'],
+        ['Greedent', ['Normal'], 'Waffle House'],
+        ['Granbull', ['Fairy'], 'Uga the bulldog'],
+        ['Vileplume', ['Grass', 'Poison'], 'Pollen season'],
+        ['Tangrowth', ['Grass'], 'Kudzu'],
+        ['Sceptile', ['Grass'], 'The Masters'],
       ],
     },
     {
@@ -143,12 +145,12 @@ From one of these states? Tell me what I missed. All 50 are coming in 5 parts, s
       tell: '“You can’t get there from here.”',
       bg: '#6CC08B', deep: '#0A2A1C',
       team: [
-        ['Articuno', ['Ice', 'Flying'], 'Nor’easters', 'A blizzard with wings.'],
-        ['Stantler', ['Normal'], 'Moose', 'The closest thing Pokémon has to a moose.'],
-        ['Hitmonlee', ['Fighting'], 'The L.L.Bean boot', 'All leg, for the famous boot.'],
-        ['Toucannon', ['Normal', 'Flying'], 'Puffins', 'Big bright beak, like a puffin.'],
-        ['Seel', ['Water'], 'Harbor seals', 'A seal, like the ones on the rocks.'],
-        ['Ursaring', ['Normal'], 'Black bears', 'A big bear in the woods.'],
+        ['Articuno', ['Ice', 'Flying'], 'Nor’easters'],
+        ['Stantler', ['Normal'], 'Moose'],
+        ['Hitmonlee', ['Fighting'], 'The L.L.Bean boot'],
+        ['Toucannon', ['Normal', 'Flying'], 'Puffins'],
+        ['Seel', ['Water'], 'Harbor seals'],
+        ['Ursaring', ['Normal'], 'Black bears'],
       ],
     },
     {
@@ -158,12 +160,12 @@ From one of these states? Tell me what I missed. All 50 are coming in 5 parts, s
       tell: '“Oh my heck.”',
       bg: '#F2994A', deep: '#2C1408',
       team: [
-        ['Zeraora', ['Electric'], 'The Salt Flats', 'Lightning fast. Cars pass 600 mph here.'],
-        ['Reuniclus', ['Psychic'], 'Green Jell-O', 'It’s green jelly. So is the state snack.'],
-        ['Gholdengo', ['Steel', 'Ghost'], 'The Golden Spike', 'Solid gold, like the last spike in the railroad.'],
-        ['Togekiss', ['Fairy', 'Flying'], 'Angels Landing', 'Angel wings for Angels Landing.'],
-        ['Miltank', ['Normal'], 'Bear Lake shakes', 'The milk Pokémon, for raspberry shakes.'],
-        ['Chatot', ['Normal', 'Flying'], 'The Jazz', 'Its head is a music note.'],
+        ['Zeraora', ['Electric'], 'Salt Flats speed runs'],
+        ['Reuniclus', ['Psychic'], 'Green Jell-O'],
+        ['Gholdengo', ['Steel', 'Ghost'], 'The Golden Spike'],
+        ['Togekiss', ['Fairy', 'Flying'], 'Angels Landing'],
+        ['Miltank', ['Normal'], 'Bear Lake shakes'],
+        ['Chatot', ['Normal', 'Flying'], 'Utah Jazz'],
       ],
     },
     {
@@ -173,12 +175,12 @@ From one of these states? Tell me what I missed. All 50 are coming in 5 parts, s
       tell: '“I’m going to make groceries.”',
       bg: '#A66BE0', deep: '#1D0C33',
       team: [
-        ['Raikou', ['Electric'], 'LSU Tigers', 'A tiger that roars like thunder. So does the stadium.'],
-        ['Scovillain', ['Grass', 'Fire'], 'Tabasco', 'A hot pepper. Tabasco is made here.'],
-        ['Fidough', ['Fairy'], 'Beignets', 'A dog made of dough, for fried dough.'],
-        ['Feraligatr', ['Water'], 'Gators', 'A gator. The swamp is full of them.'],
-        ['Lycanroc', ['Rock'], 'The Rougarou', 'A werewolf, like the one in Cajun stories.'],
-        ['Rillaboom', ['Grass'], 'Jazz', 'A drummer, for where jazz was born.'],
+        ['Raikou', ['Electric'], 'LSU Tigers'],
+        ['Scovillain', ['Grass', 'Fire'], 'Tabasco'],
+        ['Fidough', ['Fairy'], 'Beignets'],
+        ['Feraligatr', ['Water'], 'Gators'],
+        ['Lycanroc', ['Rock'], 'The Rougarou'],
+        ['Rillaboom', ['Grass'], 'New Orleans jazz'],
       ],
     },
     {
@@ -188,12 +190,12 @@ From one of these states? Tell me what I missed. All 50 are coming in 5 parts, s
       tell: '“I live right here.” (points at hand)',
       bg: '#4C8DF0', deep: '#0A1A3A',
       team: [
-        ['Glastrier', ['Ice'], 'Mackinac Island', 'A horse. Cars are banned on the island.'],
-        ['Snorlax', ['Normal'], 'Sleeping Bear Dunes', 'A sleeping bear. It’s in the name.'],
-        ['Dhelmise', ['Ghost', 'Grass'], 'The Edmund Fitzgerald', 'A sunken ship’s anchor, for the famous wreck.'],
-        ['Corsola', ['Water', 'Rock'], 'Petoskey stones', 'Coral. The stones are fossil coral.'],
-        ['Houndour', ['Dark', 'Fire'], 'Coney dogs', 'A hot dog, for Detroit’s coney dogs.'],
-        ['Pyroar', ['Fire', 'Normal'], 'The Lions', 'A lion. Detroit never stopped believing.'],
+        ['Glastrier', ['Ice'], 'Mackinac’s horses'],
+        ['Snorlax', ['Normal'], 'Sleeping Bear Dunes'],
+        ['Dhelmise', ['Ghost', 'Grass'], 'The Edmund Fitzgerald'],
+        ['Corsola', ['Water', 'Rock'], 'Petoskey stones'],
+        ['Houndour', ['Dark', 'Fire'], 'Coney dogs'],
+        ['Pyroar', ['Fire', 'Normal'], 'Detroit Lions'],
       ],
     },
   ],

@@ -97,15 +97,12 @@ const stateMark = (it) => {
   return `<svg class="mark" viewBox="${+(x0 - 2).toFixed(2)} ${+(y0 - 2).toFixed(2)} ${+(shape.w + 4).toFixed(2)} ${+(shape.h + 4).toFixed(2)}" role="img" aria-label="Map of ${esc(it.state)}"><path class="land" d="${shape.d}"/></svg>`;
 };
 
-// A big pick: the Pokémon large on its own chart, the words small below.
-const bigPick = (it) => ([name, , what, why]) => {
-  if (!what || !why || Array.isArray(why)) throw new Error(`${it.state}: ${name} needs what it stands for and a short line on why`);
+// A big pick: the Pokémon large, and a few words on what it stands for.
+const bigPick = (it) => ([name, , what]) => {
+  if (!what) throw new Error(`${it.state}: ${name} needs what it stands for`);
   return `    <figure class="pick">
       <div class="art"><img src="../../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
-      <figcaption>
-        <h2>${esc(what)}</h2>
-        <p class="why">${unbroken(why)}</p>
-      </figcaption>
+      <figcaption><h2>${esc(what)}</h2></figcaption>
     </figure>`;
 };
 
@@ -123,7 +120,6 @@ const bigSlide = (part, it) => slidePage(`Your Pokémon team if you’re from ${
   <section class="team">
 ${it.team.map(bigPick(it)).join('\n')}
   </section>
-  <footer class="cta">${esc(part.cta ?? 'From here? Comment what I missed.')}</footer>
 </main>`, FONTS);
 
 export const itemSlide = (part, it) => {
