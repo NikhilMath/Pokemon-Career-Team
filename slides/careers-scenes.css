@@ -1,0 +1,438 @@
+/* Careers from Part 4 on: a drawn scene of each workplace, the job on a
+ * name tag and the team as stickers on dark tiles. A part opts in with
+ * `look: 'scenes'` and `css: 'careers-scenes.css'` in its part file; Parts
+ * 1 to 3 keep slides.css. The designs are in
+ * scripts/templates/careers/look.mjs, the scenes in careers/scenes.mjs.
+ *
+ * TikTok draws its UI over the edges of a photo post, so every slide keeps
+ * its content inside a safe box (export.mjs checks this on every export):
+ *   top 160    "Following | For You" tabs
+ *   right 180  like / comment / save / share column and the "1/8" counter
+ *   bottom 400 username, caption, sound and the bottom bar
+ *   left 72    edge margin
+ * That leaves x 72–900, y 160–1520. Only decorative .bleed elements (the
+ * scene, the lanyard) may cross into the edges.
+ *
+ * A job slide sets three colors: --bg (its dark base), --accent (its one
+ * bright color) and --ink (dark text on the accent, and the darkest tile
+ * shade).
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 172px 180px 400px 72px;
+  background: var(--bg);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.backdrop { position: absolute; inset: 0; }
+.backdrop svg { display: block; width: 1080px; height: 1920px; }
+
+.slide > :not(.bleed) { position: relative; }
+
+/* ---------- Job slides ---------- */
+
+/* The name tag: the series' line on a colored band, then the job. */
+.tag {
+  flex: none;
+  border-radius: 36px;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 93%, transparent), color-mix(in srgb, var(--ink) 95%, transparent));
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 85%, #fff),
+    0 22px 44px rgba(0, 0, 0, 0.45);
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px 10px 30px;
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.label {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.seal {
+  flex: none;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.seal svg { width: 40px; height: 40px; }
+
+.title {
+  margin: 20px 30px 0;
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  color: #fff;
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.subtitle {
+  margin: 14px 30px 24px;
+  font-size: 35px;
+  font-weight: 500;
+  line-height: 1.18;
+  color: color-mix(in srgb, var(--accent) 70%, #fff);
+  text-wrap: balance;
+}
+
+/* Three across, two down. Each Pokémon is a sticker standing on a dark
+   tile, a little taller than the tile so it pops off the top edge, with
+   its reason on a white label across the bottom. */
+.team {
+  flex: 1;
+  min-height: 0;
+  margin-top: 56px;
+  padding-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 62px;
+}
+
+.mon {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 30px;
+  background:
+    radial-gradient(120% 70% at 50% 42%, color-mix(in srgb, var(--accent) 34%, transparent) 0, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 90%, transparent), color-mix(in srgb, var(--ink) 94%, transparent));
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.2),
+    0 16px 30px rgba(0, 0, 0, 0.4);
+}
+
+.mon .art {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: -30px 0 0;
+}
+
+/* The white sticker outline the careers slides have had since Part 1. */
+.mon img {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  object-fit: contain;
+  object-position: 50% 82%;
+  filter:
+    drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff)
+    drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)
+    drop-shadow(0 10px 6px rgba(0, 0, 0, 0.4));
+}
+
+/* The label is a small name tag of its own: the Pokémon's name on a strip
+   in the slide's color, the reason it's on the team under it. */
+.mon figcaption {
+  flex: none;
+  margin: 10px 7px -20px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Barlow Condensed', 'Rubik', sans-serif;
+  text-align: center;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1.2deg);
+}
+
+.mon .name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 4px 5px;
+  background: var(--accent);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mon .why {
+  display: grid;
+  place-items: center;
+  min-height: 80px;
+  padding: 3px 8px 8px;
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.mon:nth-child(even) figcaption { transform: rotate(1.2deg); }
+
+/* The team's legendary or mythical: a gold edge, and gold stars by its name. */
+.mon.legend {
+  box-shadow:
+    inset 0 0 0 4px #FACC15,
+    0 0 34px rgba(250, 204, 21, 0.4),
+    0 16px 30px rgba(0, 0, 0, 0.4);
+}
+
+.mon.legend .name { background: linear-gradient(180deg, #FDE047, #F59E0B); color: #422006; }
+
+.mon .star {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: #422006;
+}
+
+.mon.missing .art::after {
+  content: 'sprite';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+}
+
+.cta {
+  flex: none;
+  margin-top: 26px;
+  text-align: center;
+}
+
+.cta span {
+  display: inline-block;
+  padding: 9px 24px 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 92%, transparent);
+  box-shadow: inset 0 0 0 3px var(--accent);
+  font: 700 36px/1.15 'Barlow Condensed', 'Rubik', sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ---------- Cover and closing: a staff badge on a lanyard ---------- */
+
+.cover, .closing {
+  --ink: #1E1033;
+  --accent: #FACC15;
+  --hot: #E11D48;
+  --strap: #E11D48;
+  --strap2: #BE123C;
+  padding-top: 160px;
+}
+
+.lanyard { position: absolute; top: -20px; left: 0; }
+
+.badge {
+  flex: none;
+  margin: 176px 22px 0;
+  padding: 66px 38px 28px;
+  border-radius: 46px;
+  background: #FFFBEB;
+  color: var(--ink);
+  border: 8px solid var(--ink);
+  box-shadow: 16px 18px 0 rgba(0, 0, 0, 0.3), 0 40px 70px rgba(0, 0, 0, 0.4);
+  transform: rotate(-2deg);
+}
+
+.badge .slot {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 124px;
+  height: 28px;
+  margin-left: -62px;
+  border-radius: 14px;
+  background: #3B1A7A;
+  box-shadow: inset 0 5px 0 rgba(0, 0, 0, 0.45);
+}
+
+.badge .edition {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--accent);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.badge h1 {
+  margin: 22px 0 22px;
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.badge .id {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  gap: 24px;
+  height: 336px;
+}
+
+.badge .photo {
+  position: relative;
+  border-radius: 28px;
+  border: 7px solid var(--ink);
+  background: #F472B6;
+  overflow: hidden;
+}
+
+.badge .rays {
+  position: absolute;
+  inset: -60%;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, #FB7185 0 12deg, #F9A8D4 12deg 24deg);
+}
+
+.badge .photo img {
+  position: absolute;
+  inset: 22px;
+  width: calc(100% - 44px);
+  height: calc(100% - 44px);
+  object-fit: contain;
+  filter:
+    drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff)
+    drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
+    drop-shadow(0 12px 0 rgba(0, 0, 0, 0.22));
+}
+
+.badge .part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.badge .part span {
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.badge .part b {
+  font-size: 226px;
+  font-weight: 900;
+  line-height: 0.92;
+  color: var(--accent);
+  text-shadow: 9px 9px 0 var(--hot);
+}
+
+.badge .hook {
+  margin-top: 20px;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.badge .barcode {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-top: 18px;
+  fill: var(--ink);
+}
+
+.follow {
+  flex: none;
+  align-self: center;
+  margin-top: auto;
+  padding: 16px 34px;
+  border-radius: 999px;
+  background: #fff;
+  color: #1E1033;
+  font-size: 35px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 9px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Closing: the same badge as a "now hiring" card. */
+.closing .badge h1 { font-size: 104px; margin: 30px 0 22px; }
+
+.steps { list-style: none; }
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  border-top: 5px dashed rgba(30, 16, 51, 0.25);
+  font-size: 43px;
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.steps b {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 50px;
+  font-weight: 900;
+}
+
+.closing .foot {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 6px;
+  padding-top: 22px;
+  border-top: 5px dashed rgba(30, 16, 51, 0.25);
+}
+
+.closing .hook { margin: 0; flex: 1; color: var(--hot); font-size: 44px; }
+
+.closing .peek {
+  flex: none;
+  width: 210px;
+  height: 230px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.18));
+}

@@ -19,6 +19,9 @@ const TEMPLATES = Object.fromEntries(await Promise.all(
   [...new Set(SERIES.map((s) => s.template))].map(async (t) => [t, await import(`./templates/${t}.mjs`)]),
 ));
 const tpl = (part) => TEMPLATES[part.series.template];
+// A part's stylesheet: its series' one, unless the part names its own
+// (`css` in its part file: a new look that leaves earlier parts alone).
+const cssOf = (part) => part.css ?? part.series.css;
 
 // Cache-busting: GitHub Pages lets browsers keep files for 10 minutes, so
 // every asset URL on the site carries a hash of whatever it's made from.
@@ -36,7 +39,7 @@ const templateFiles = (await readdir(join(ROOT, 'scripts/templates'))).sort().ma
 const versionOf = async (part) => part.frozen
   ? hashOf((await readdir(join(ROOT, 'export', part.slug))).filter((f) => !f.endsWith('.mp4')).sort().map((f) => `export/${part.slug}/${f}`))
   : hashOf([
-    part.src, 'scripts/slides-data.mjs', 'scripts/build.mjs', ...templateFiles, `slides/${part.series.css}`,
+    part.src, 'scripts/slides-data.mjs', 'scripts/build.mjs', ...templateFiles, `slides/${cssOf(part)}`,
     ...spriteFiles, ...tpl(part).assets(part),
   ]);
 // A part's YouTube Shorts video, if `npm run video` has made one.
@@ -506,7 +509,7 @@ for (const part of PARTS) {
 
   // Each part gets its own copy of its series' styles, so freezing it later
   // also freezes how it looks.
-  await copyFile(join(SLIDES_DIR, part.series.css), join(dir, 'slides.css'));
+  await copyFile(join(SLIDES_DIR, cssOf(part)), join(dir, 'slides.css'));
   await writeFile(join(dir, `${part.cover.file}.html`), t.coverSlide(part));
   for (const it of part.items) await writeFile(join(dir, `${it.file}.html`), t.itemSlide(part, it));
   await writeFile(join(dir, `${part.closing.file}.html`), t.closingSlide(part));

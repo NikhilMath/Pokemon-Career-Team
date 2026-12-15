@@ -145,11 +145,14 @@ Parts 1 to 3 are posted and frozen. From Part 3 on, each part has eight majors (
 
 "Your Pokémon team based on your job". Each part is a cover, its jobs and a closing slide (six jobs in Parts 1 and 2, eight from Part 3 on). Parts 1 and 2 showed three photos of the job under the team; from Part 3 on, a white tag under each Pokémon says why it's on the team (the third item in its team entry), and every team has a legendary or mythical. A slide that isn't a job title (like Unemployed) sets `lead` to change the line above the title to "Your Pokémon team if you're…".
 
+From Part 4 on the slides have a new look (Parts 1 to 3 are frozen and keep theirs). A part opts in with `look: 'scenes'` and `css: 'careers-scenes.css'` in its part file. Each job is a drawn scene of its workplace (a rink, a cellar, a stadium: the job's `scene`, one of the drawings in `scripts/templates/careers/scenes.mjs`), with the job on a name tag and the six Pokémon as stickers on tiles. Each tile's label is a small name tag too: the Pokémon's name on a strip in the slide's color and its reason under it. The first Pokémon in a team is its legendary or mythical and gets a gold edge and gold stars by its name. The cover and closing slide are a staff badge on a lanyard. Part 4 is the niche jobs edition: jobs nobody ever makes a team for.
+
 | Part | Jobs |
 | --- | --- |
 | 1 | IT Worker, Nurse, Teacher, Chef, Construction Worker, Office Worker |
 | 2 | 911 Dispatcher, Ranch Worker, Barista, Electrician, Flight Attendant, Lifeguard |
 | 3 | Firefighter, Doctor, Truck Driver, Retail Worker, Mechanic, Veterinarian, On Disability, Unemployed |
+| 4 | Zamboni Driver, Beekeeper, Storm Chaser, Tattoo Artist, Mascot Performer, Lighthouse Keeper, Sommelier, Mortician |
 
 Nothing repeats inside a series: `npm run build` stops if a job (or sign) from an earlier part comes back.
 
@@ -167,8 +170,8 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `scripts/hobbies/part-<n>.mjs` | One hobbies part: hobbies, teams of five (which Pokémon is the buddy, slot `ace`; which the legendary, and the reason for each), each slide's background, bright color and scene, cover and TikTok copy |
 | `scripts/attackers/part-<n>.mjs` | One Pokémon GO part: its type, five teams, cover and TikTok copy. Each attacker's moves and damage are in a file per type (`fire.mjs`) |
 | `scripts/slides-data.mjs` | Every series and its parts, each series' theme (`group`), the planned series (`PLANNED`), plus shared icons |
-| `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons; `majors.mjs`; `states.mjs`, with every state's outline in `state-shapes.mjs`; `birthdays.mjs`, which works out each date's sign, birthstone and day of the year; `hobbies.mjs`, which places a squad around its ace, with each hobby's background scene in `hobbies/scenes.mjs`) |
-| `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`, `slides/birthdays.css`, `slides/hobbies.css`) |
+| `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`, with the look from Part 4 on in `careers/look.mjs` and its workplace scenes in `careers/scenes.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons; `majors.mjs`; `states.mjs`, with every state's outline in `state-shapes.mjs`; `birthdays.mjs`, which works out each date's sign, birthstone and day of the year; `hobbies.mjs`, which places a squad around its ace, with each hobby's background scene in `hobbies/scenes.mjs`) |
+| `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers Parts 1 to 3 and `slides/careers-scenes.css` from Part 4 on, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`, `slides/birthdays.css`, `slides/hobbies.css`) |
 | `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers, `zodiac-part-<n>`, `months-part-<n>`, `majors-part-<n>`, `states-part-<n>`, `birthdays-part-<n>` and `hobbies-part-<n>` |
 | `sprites/*.png` | PokéAPI artwork, one per Pokémon (`porygon-z.png`, `sirfetchd.png`, …) |
 | `photos/part-<n>/*.jpg` | Careers Parts 1 and 2's job photos from [Pexels](https://www.pexels.com) (free to use). Later parts use a reason under each Pokémon instead |

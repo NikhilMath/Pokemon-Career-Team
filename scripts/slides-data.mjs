@@ -9,6 +9,7 @@
 import careers1 from './parts/part-1.mjs';
 import careers2 from './parts/part-2.mjs';
 import careers3 from './parts/part-3.mjs';
+import careers4 from './parts/part-4.mjs';
 import zodiac1 from './zodiac/part-1.mjs';
 import zodiac2 from './zodiac/part-2.mjs';
 import zodiac3 from './zodiac/part-3.mjs';
@@ -52,6 +53,8 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //
 //   template  which slide designs it uses (scripts/templates/<template>.mjs)
 //   css       its slide stylesheet in slides/, copied into each part's folder
+//             (a part file can name its own `css` for a new look: careers
+//             Part 4 on use slides/careers-scenes.css)
 //   prefix    file and URL prefix: careers keep the plain part-<n> they
 //             launched with
 //   total     how many parts the series has, if it's a fixed run (careers,
@@ -235,7 +238,7 @@ const SERIES_LIST = [
     src: 'scripts/parts',
     prefix: 'part-',
     special: true,
-    parts: [careers1, careers2, careers3],
+    parts: [careers1, careers2, careers3, careers4],
     upcoming: 'Next up: the most-liked careers from the comments.',
   },
 ];
@@ -385,6 +388,22 @@ export const ICONS = {
     '<circle cx="5.5" cy="10" r="2"/><circle cx="9" cy="5.5" r="2"/><circle cx="15" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3.5 2.3c1.6-.7 3.4-.7 5 0A2.5 2.5 0 0 0 18 18c0-2.5-3-7-6-7z"/>',
   search:
     '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  snowflake:
+    '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/><path d="m9.5 4 2.5 2 2.5-2M9.5 20l2.5-2 2.5 2M4 10.5l2.8-.9-.5-3M20 13.5l-2.8.9.5 3M20 10.5l-2.8-.9.5-3M4 13.5l2.8.9-.5 3"/>',
+  honeycomb:
+    '<path d="m12 2.5 4 2.3v4.6l-4 2.3-4-2.3V4.8z"/><path d="m8 11.7 4 2.3v4.6l-4 2.3-4-2.3V14z"/><path d="m16 11.7 4 2.3v4.6l-4 2.3-4-2.3"/>',
+  tornado:
+    '<path d="M3 4.5h18M5.5 8.5h13M8 12.5h9M10.5 16.5h5M12.5 20.5h1.5"/>',
+  needle:
+    '<path d="M12 3c3.5 4.5 5.5 7.3 5.5 10.3a5.5 5.5 0 0 1-11 0C6.5 10.3 8.5 7.5 12 3z"/><path d="M9.5 13.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+  star:
+    '<path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/>',
+  lighthouse:
+    '<path d="M9.5 9h5l1.5 12H8z"/><path d="M9 6h6v3H9zM10.5 6V4l1.5-1.5L13.5 4v2M8.8 14h6.4M3 5.5l3.5 1.5M3 9.5l3.5-1M21 5.5 17.5 7M21 9.5l-3.5-1M5 21h14"/>',
+  wineglass:
+    '<path d="M7 3h10c.3 5-1.5 9-5 9S6.7 8 7 3z"/><path d="M12 12v8.5M8 20.5h8M7.2 7h9.6"/>',
+  lily:
+    '<path d="M12 21V11"/><path d="M12 11C8.5 9.5 7.5 6 8 3c2 .5 3.3 1.8 4 3.5.7-1.7 2-3 4-3.5.5 3-.5 6.5-4 8z"/><path d="M12 17c-2-.2-3.5-1.2-4.5-3M12 19c2-.2 3.5-1.2 4.5-3"/>',
 };
 
 // "Porygon-Z" -> "porygon-z", "Sirfetch'd" -> "sirfetchd"
