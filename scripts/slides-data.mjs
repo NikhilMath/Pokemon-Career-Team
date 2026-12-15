@@ -83,12 +83,12 @@ const SERIES_LIST = [
     parts: [hogwarts1],
   },
   {
-    // Hobbies, 10 a part. A team here is a squad of five with a role each
-    // (ace, starter, legendary, tank, wildcard) instead of six equals.
+    // Hobbies, 10 a part. A team here is five built around one Pokémon,
+    // your buddy (slot 'ace' in the data), instead of six equals.
     id: 'hobbies',
     group: 'into',
     name: 'Hobbies',
-    title: 'Your hobby’s Pokémon squad',
+    title: 'Your hobby’s Pokémon team',
     template: 'hobbies',
     css: 'hobbies.css',
     src: 'scripts/hobbies',
