@@ -98,8 +98,8 @@ const stateMark = (it) => {
 };
 
 // A big pick: the Pokémon large on its own chart, the words small below.
-const bigPick = (it) => ([name, , what, where, why]) => {
-  if (!what || !where || !why) throw new Error(`${it.state}: ${name} needs what it stands for, where that is, and a sentence on why`);
+const bigPick = (it) => ([name, , what, why]) => {
+  if (!what || !why || Array.isArray(why)) throw new Error(`${it.state}: ${name} needs what it stands for and a short line on why`);
   return `    <figure class="pick">
       <div class="art"><img src="../../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
       <figcaption>
