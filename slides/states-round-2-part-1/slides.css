@@ -205,6 +205,14 @@ body {
   border-radius: 16px;
 }
 
+.art::before {
+  content: '';
+  position: absolute;
+  inset: 14px 6px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 55%, transparent), transparent);
+}
+
 .art img {
   position: absolute;
   inset: 0;
@@ -390,7 +398,7 @@ body {
   box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
 }
 
-.closing { justify-content: center; }
+.closing { justify-content: flex-start; padding-top: 250px; }
 .closing .stamp { margin-top: 0; font-size: 120px; }
 .closing .head { margin-top: 50px; font-size: 118px; }
 
