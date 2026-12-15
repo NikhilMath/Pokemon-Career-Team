@@ -7,6 +7,10 @@
 export default {
   title: 'Your Pokémon team based on your job',
 
+  // Posted on TikTok: its slides never change. (Three teams have two Pokémon
+  // from one evolution line; that rule came after it was posted.)
+  frozen: true,
+
   // The caption never names the jobs, so people swipe to find theirs.
   tiktok: {
     title: "Your job's Pokémon team, Part 3",

@@ -82,6 +82,9 @@ const colorOf = (p) => p.cover?.bg ?? p.items[0]?.bg ?? '#64748B';
 // on its series' card, in its series' list of parts and on its own page.
 // Take the line out of the part's file once it's posted.
 const notPosted = '<span class="unposted">Not on TikTok yet</span>';
+// A frozen part is one that was posted, so it says that too.
+const posted = '<span class="posted">On TikTok</span>';
+const postedTag = (p) => (p.unposted ? notPosted : p.frozen ? posted : '');
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const seriesUrl = (s) => `series-${s.id}.html`;
 const latest = (s) => s.parts[s.parts.length - 1];
@@ -249,8 +252,8 @@ ${s.upcoming ? `      <li class="part-card upcoming">
         ${thumb(p)}
         <div class="card-body">
           <h3><a href="${p.slug}.html">Part ${p.n}</a>${unfinished(s, p) ? ` ${yieldSign('Not finished yet')}` : ''}</h3>
-          <p class="part-n">${p.title === s.title ? plural(p.items.length, 'team') : esc(p.title)}</p>${p.unposted ? `
-          ${notPosted}` : ''}
+          <p class="part-n">${p.title === s.title ? plural(p.items.length, 'team') : esc(p.title)}</p>${postedTag(p) ? `
+          ${postedTag(p)}` : ''}
           ${bars(p.items)}
           <p class="names">${p.items.map((it) => esc(it.short ?? it.label)).join(', ')}</p>
         </div>
@@ -360,8 +363,8 @@ ${s.parts.map((p) => `  <a class="pill"${p === part ? ' aria-current="page"' : '
 <header class="intro">
   ${bars(part.items)}
   <p class="eyebrow">${esc(s.name)} · ${partOf}</p>
-  <h1>${esc(part.title)}</h1>${part.unposted ? `
-  ${notPosted}` : ''}
+  <h1>${esc(part.title)}</h1>${postedTag(part) ? `
+  ${postedTag(part)}` : ''}
   <p>${slides.length} slides for a TikTok photo slideshow, each one at TikTok’s full 1080×1920 size.</p>
   <div class="actions" id="main-actions">
     <button class="btn primary" id="save-all" type="button" hidden>Save all to Photos</button>
