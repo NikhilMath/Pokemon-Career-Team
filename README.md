@@ -6,7 +6,7 @@ TikTok photo-slideshow series of "your Pokémon team based on …", released in 
 
 - **Home** (`index.html`): every series as a card with its newest cover and how many parts and teams it has. Series sit under Ready to grow, Planned and Finished, each tagged with its theme (Who you are, Where you live, …). Parts that still need work are listed at the top.
 - **A series** (`series-<id>.html`): its parts with what each covered, and **Covered so far**, everything the series has done. Type in "Have I done… ?" and it says Already done (and in which part) or Not covered yet; A to Z sorts it, Copy list copies it, and Check a list of requests takes a pasted list of comments and marks each one new, already done or a maybe.
-- **A part** (`<slug>.html`): swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description. The series' other parts are a row of buttons at the top. On a phone, Save all, Title, Caption and Video stay along the bottom once you scroll.
+- **A part** (`<slug>.html`): swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description. The series' other parts are a row of buttons at the top. On a phone, Save all, Title and Caption stay along the bottom once you scroll.
 
 Search (the button at the top of every page, or press `/`) looks through every series, part and everything covered, plus the planned series; a result for one item opens its part on that slide (`cities-part-2.html#03-boise`). `covered.html` lists everything every series has covered on one page.
 
@@ -228,11 +228,11 @@ That runs three steps, which you can also run on their own:
 
 - `npm run sprites` downloads any missing sprites from PokéAPI and checks every typing against the API.
 - `npm run build` regenerates every part's slides and the website pages.
-- `npm run export` (or `npm run export -- <slug>` for only the parts named) renders every slide to `export/<slug>/*.png` with Playwright, rebuilds each part's `.zip` and YouTube Shorts video, and warns about anything that lands under TikTok's UI.
+- `npm run export` (or `npm run export -- <slug>` for only the parts named) renders every slide to `export/<slug>/*.png` with Playwright, rebuilds each part's `.zip`, and warns about anything that lands under TikTok's UI.
 
-### YouTube Shorts videos
+### Videos
 
-Shorts only takes videos, so every part also has a 1080×1920 MP4 (`export/<slug>/pokemon-team-<slug>.mp4`), with a Download video button on its page and Save video to Photos on phones. `npm run video` makes them from the exported PNGs (`npm run video -- majors-part-5` for one part), so it works on frozen parts without touching their slides; it needs ffmpeg (`brew install ffmpeg`). The cover holds 2.5 seconds, each item slide 4 (5 for Cities and Pokémon GO, which have more to read), the closing slide 3, with a quick swipe between slides. Every video stays under a minute and has a silent audio track, so you can add a sound in the YouTube app.
+Parts are photo slideshows and have no video: no page offers one to download and `npm run export` does not make one. The only videos are the testing series' formats, which play on their own pages. `npm run video -- <slug>` still makes a 1080×1920 MP4 from any part's exported PNGs if one is ever needed (it needs ffmpeg, `brew install ffmpeg`).
 
 ### Starting a new part
 

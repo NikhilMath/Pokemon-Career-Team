@@ -42,7 +42,8 @@ const versionOf = async (part) => part.frozen
     part.src, 'scripts/slides-data.mjs', 'scripts/build.mjs', ...templateFiles, `slides/${cssOf(part)}`,
     ...spriteFiles, ...tpl(part).assets(part),
   ]);
-// A part's YouTube Shorts video, if `npm run video` has made one.
+// A testing part's video, to watch on its page, if `npm run video` has made
+// one. Parts are photo slideshows; nothing offers a video to download.
 const videoOf = async (part) => {
   const file = videoName(part.slug);
   const path = `export/${part.slug}/${file}`;
@@ -373,12 +374,7 @@ ${s.parts.map((p) => `  <a class="pill"${p === part ? ' aria-current="page"' : '
   <div class="actions" id="main-actions">
     <button class="btn primary" id="save-all" type="button" hidden>Save all to Photos</button>
     <a class="btn primary" id="zip-all" href="export/${part.slug}/${zip}?v=${v}" download="${zip}">Download all ${slides.length} (.zip)</a>
-  </div>${video ? `
-  <div class="actions video">
-    <button class="btn" id="save-video" type="button" data-src="export/${part.slug}/${video.file}?v=${video.v}" data-name="${video.file}" hidden>Save video to Photos</button>
-    <a class="btn" id="download-video" href="export/${part.slug}/${video.file}?v=${video.v}" download="${video.file}">Download video (.mp4)</a>
-    <span class="note">For YouTube Shorts, ${Math.round(video.seconds)} seconds</span>
-  </div>` : ''}
+  </div>
 </header>
 
 <main>
@@ -452,8 +448,7 @@ ${footer(tpl(part).siteCredits(part))}
 <div class="quickbar" id="quickbar" hidden>
   <button type="button" data-proxy="save-all zip-all" data-label="Save all">Save all</button>${part.tiktok ? `
   <button type="button" data-copy="post-title">Title</button>
-  <button type="button" data-copy="post-description">Caption</button>` : ''}${video ? `
-  <button type="button" data-proxy="save-video download-video" data-label="Video">Video</button>` : ''}
+  <button type="button" data-copy="post-description">Caption</button>` : ''}
 </div>
 
 <script src="assets/site.js?v=${V_JS}"></script>
