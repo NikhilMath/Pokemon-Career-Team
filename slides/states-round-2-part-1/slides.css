@@ -296,16 +296,15 @@ body {
 }
 
 /* ---------- The big layout (layout: 'big' in a part file) ----------
- * A scrapbook page instead of an atlas page: no pin map, no index card.
- * The state's outline sits beside its name, then six snapshots taped down
- * two across, a little crooked. Each is a Pokémon cut out like a sticker on
- * flat color, with a short handwritten note on why it was picked. No glows
- * and no soft shadows here: flat color and hard edges, like cut paper. */
+ * Plain and flat: no pin map, no index card, no cards at all. The state's
+ * outline sits beside its name, then the six Pokémon two across, each big
+ * on a flat disc of the state's color, with what it stands for and a short
+ * line on why underneath. No glows, frames or soft shadows. */
 
 .big {
   background:
-    repeating-linear-gradient(0deg, transparent 0 119px, rgba(255, 255, 255, 0.06) 119px 121px),
-    repeating-linear-gradient(90deg, transparent 0 119px, rgba(255, 255, 255, 0.06) 119px 121px),
+    repeating-linear-gradient(0deg, transparent 0 119px, rgba(255, 255, 255, 0.05) 119px 121px),
+    repeating-linear-gradient(90deg, transparent 0 119px, rgba(255, 255, 255, 0.05) 119px 121px),
     var(--deep);
 }
 
@@ -317,92 +316,63 @@ body {
   height: 150px;
 }
 
-.mark { flex: none; width: 170px; height: 146px; overflow: visible; margin-right: 10px; transform: rotate(4deg); }
+.mark { flex: none; width: 170px; height: 146px; overflow: visible; }
 
-.mark .land {
-  fill: var(--c);
-  stroke: #fff;
-  stroke-width: 2.4;
-  stroke-linejoin: round;
-}
+.mark .land { fill: var(--c); }
 
 .big .team {
-  margin-top: 30px;
-  padding: 0 8px;
+  margin-top: 20px;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: repeat(3, minmax(0, 1fr));
-  gap: 30px 22px;
+  gap: 14px 20px;
 }
 
 .big .pick {
   flex-direction: column;
   align-items: stretch;
   gap: 0;
-  padding: 10px 10px 0;
-  border-radius: 3px;
-  background: #FBF8EF;
-  box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.35);
-  transform: rotate(-1.4deg);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  box-shadow: none;
+  text-align: center;
 }
 
-.big .pick:nth-child(2) { transform: rotate(1.1deg); }
-.big .pick:nth-child(3) { transform: rotate(0.9deg); }
-.big .pick:nth-child(4) { transform: rotate(-0.7deg); }
-.big .pick:nth-child(5) { transform: rotate(-0.5deg); }
-.big .pick:nth-child(6) { transform: rotate(1.5deg); }
-
-/* A strip of masking tape holding the snapshot down. */
-.tape {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: -15px;
-  width: 104px;
-  height: 30px;
-  margin-left: -52px;
-  background: color-mix(in srgb, var(--c) 30%, #EFE6C8);
-  opacity: 0.88;
-  transform: rotate(-3deg);
-}
-
-.big .pick:nth-child(even) .tape { left: 26%; transform: rotate(4deg); }
-.big .pick:nth-child(3n) .tape { left: 70%; transform: rotate(-6deg); }
-
-/* The snapshot: flat state color, the Pokémon cut out like a sticker. */
 .big .art {
   flex: 1;
   min-height: 0;
   width: auto;
   margin: 0;
   border-radius: 0;
-  background: color-mix(in srgb, var(--c) 62%, var(--deep));
 }
 
-.big .art::before { content: none; }
-
-.big .art img {
-  inset: 8px 6px 6px;
-  width: calc(100% - 12px);
-  height: calc(100% - 14px);
-  filter:
-    drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
-    drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
-    drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.3));
+/* A flat disc of the state's color for the Pokémon to stand on. */
+.big .art::before {
+  inset: auto;
+  left: 50%;
+  bottom: 0;
+  width: 232px;
+  height: 232px;
+  margin-left: -116px;
+  border-radius: 50%;
+  background: var(--c);
 }
 
-.big .pick figcaption { flex: none; padding: 6px 4px 8px; }
+.big .art img { filter: none; }
 
-.big .where { font-size: 14px; opacity: 0.8; }
-.big .pick h2 { font-size: 29px; margin-top: 1px; }
+.big .pick figcaption { flex: none; padding: 8px 0 0; }
 
-/* The note on why, in handwriting. */
+.big .pick h2 { font-size: 31px; white-space: nowrap; }
+
 .big .why {
-  margin-top: 1px;
-  min-height: 46px;
-  font-family: 'Patrick Hand', 'Rubik', sans-serif;
-  font-size: 22px;
-  font-weight: 400;
-  line-height: 1.05;
+  margin-top: 3px;
+  min-height: 42px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.16;
+  color: rgba(255, 255, 255, 0.78);
+  text-wrap: balance;
 }
 
 /* ---------- Cover and closing: the whole US chart ---------- */

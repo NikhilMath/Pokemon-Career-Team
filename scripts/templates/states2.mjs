@@ -101,10 +101,8 @@ const stateMark = (it) => {
 const bigPick = (it) => ([name, , what, where, why]) => {
   if (!what || !where || !why) throw new Error(`${it.state}: ${name} needs what it stands for, where that is, and a sentence on why`);
   return `    <figure class="pick">
-      <i class="tape" aria-hidden="true"></i>
       <div class="art"><img src="../../sprites/${spriteSlug(name)}.png" alt="${esc(name)}" onerror="this.parentElement.classList.add('missing');this.remove()"></div>
       <figcaption>
-        <p class="where">${esc(name)} · ${esc(where)}</p>
         <h2>${esc(what)}</h2>
         <p class="why">${unbroken(why)}</p>
       </figcaption>
@@ -126,7 +124,7 @@ const bigSlide = (part, it) => slidePage(`Your Pokémon team if you’re from ${
 ${it.team.map(bigPick(it)).join('\n')}
   </section>
   <footer class="cta">${esc(part.cta ?? 'From here? Comment what I missed.')}</footer>
-</main>`, FONTS.replace('&display', '&family=Patrick+Hand&display'));
+</main>`, FONTS);
 
 export const itemSlide = (part, it) => {
   if (it.team.length !== 6) throw new Error(`${it.state} needs six Pokémon`);
