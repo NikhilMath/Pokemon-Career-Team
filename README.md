@@ -2,7 +2,15 @@
 
 TikTok photo-slideshow series of "your Pokémon team based on …", released in parts. Slides are built as HTML and exported to 1080×1920 PNGs. Sprites and type data come from [PokéAPI](https://pokeapi.co).
 
-**Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. It opens on a home page (the logo and a welcome) with every series closed. Every series is a dropdown down the left side, listing its parts and what each covered. Pick one to swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description that go with it.
+**Website:** https://nikhilmath.github.io/Pokemon-Career-Team/. It has three levels, so no page gets longer as series are added:
+
+- **Home** (`index.html`): every series as a card with its newest cover, how many parts and teams it has, and one square per part. Series sit under Ready to grow, Planned and Finished, and the theme buttons (Who you are, Where you live, …) show one theme at a time. Parts that still need work are listed at the top.
+- **A series** (`series-<id>.html`): its parts with what each covered, and **Covered so far**, everything the series has done. Type in "Have I done… ?" and it says Already done (and in which part) or Not covered yet; A to Z sorts it, Copy list copies it, and Check a list of requests takes a pasted list of comments and marks each one new, already done or a maybe.
+- **A part** (`<slug>.html`): swipe through its slides, download them one at a time or all at once as a `.zip`, and copy the TikTok title and description. The series' other parts are a row of buttons at the top. On a phone, Save all, Title, Caption and Video stay along the bottom once you scroll.
+
+Search (the button at the top of every page, or press `/`) looks through every series, part and everything covered, plus the planned series; a result for one item opens its part on that slide (`cities-part-2.html#03-boise`). `covered.html` lists everything every series has covered on one page.
+
+**Planned series** are ideas with nothing made yet. They're a list of names in `PLANNED` in `scripts/slides-data.mjs` and show as dashed cards under Planned on the home page, so they don't get forgotten: Hogwarts Houses, Car Make, NFL Team, Starbucks Order, Music Genre, Favorite Holiday, Premier League club, Love Language and Birth order.
 
 **Rule for every series** (from college majors and birth months on; zodiac and careers Parts 1 and 2 are frozen as posted): a part's cover, closing slide and TikTok caption never say which months, signs, majors, states, birthdays or animals are in it (or in the next part), so people swipe all the way through hoping theirs comes up. Each series also has its own cover style, and every team has at least one legendary or mythical (`npm run sprites` checks this for series marked `special`).
 
@@ -121,13 +129,15 @@ Nothing repeats inside a series: `npm run build` stops if a job (or sign) from a
 | `scripts/cities/part-<n>.mjs` | One cities part: cities, teams (a short sentence on why for each Pokémon), line color, map point, metro population, nickname, cover and TikTok copy |
 | `scripts/states/part-<n>.mjs` | One US-states part: states, teams (with the reason for each Pokémon), slide and plate colors, nicknames, cover and TikTok copy |
 | `scripts/attackers/part-<n>.mjs` | One Pokémon GO part: its type, five teams, cover and TikTok copy. Each attacker's moves and damage are in a file per type (`fire.mjs`) |
-| `scripts/slides-data.mjs` | Every series and its parts (which part the home page shows), plus shared icons |
+| `scripts/slides-data.mjs` | Every series and its parts, each series' theme (`group`), the planned series (`PLANNED`), plus shared icons |
 | `scripts/templates/*.mjs` | Each series' slide designs (`careers.mjs`; `zodiac.mjs`, which also holds sign dates and constellations; `months.mjs`, which holds birthstones, flowers and seasons; `majors.mjs`; `states.mjs`, with every state's outline in `state-shapes.mjs`; `birthdays.mjs`, which works out each date's sign, birthstone and day of the year) |
 | `slides/<slug>/*.html` | One HTML file per slide (generated). Each part keeps its own copy of its series' stylesheet (`slides/slides.css` for careers, `slides/zodiac.css`, `slides/months.css`, `slides/majors.css`, `slides/states.css`, `slides/birthdays.css`) |
 | `export/<slug>/*.png` | The 1080×1920 PNGs to post, plus `pokemon-team-<slug>.zip`. Slugs are `part-<n>` for careers, `zodiac-part-<n>`, `months-part-<n>`, `majors-part-<n>`, `states-part-<n>` and `birthdays-part-<n>` |
 | `sprites/*.png` | PokéAPI artwork, one per Pokémon (`porygon-z.png`, `sirfetchd.png`, …) |
 | `photos/part-<n>/*.jpg` | Careers Parts 1 and 2's job photos from [Pexels](https://www.pexels.com) (free to use). Later parts use a reason under each Pokémon instead |
-| `<slug>.html`, `index.html`, `assets/` | The website: one page per part, with `index.html` showing the newest series' next part (generated), plus its CSS/JS |
+| `index.html`, `series-<id>.html`, `<slug>.html`, `covered.html` | The website (generated): the home page, one page per series, one per part, and everything covered on one page |
+| `assets/` | The site's CSS and JS: `site.js` runs a part's slideshow, `nav.js` runs search and the filters on every page, and `catalog.js` (generated) is the search index, loaded when search is first opened |
+| `thumbs/<slug>.jpg` | A small copy of each part's cover for the site's cards (`npm run thumbs`, also run by `npm run export`; needs ffmpeg) |
 
 ## Making changes
 
@@ -157,11 +167,11 @@ Shorts only takes videos, so every part also has a 1080×1920 MP4 (`export/<slug
 1. Add `frozen: true` to the previous part once it's posted. Frozen parts are never rebuilt or re-exported, so they stay exactly as posted (each part keeps its own copy of `slides.css`). New features only go into the new part.
 2. Copy the series' last part file to the next number (for example `scripts/parts/part-3.mjs`) and swap in the new jobs, teams, colors and cover Pokémon.
 3. Import it in `scripts/slides-data.mjs` and add it to the end of that series' `parts`.
-4. Run `npm run all`. The new part gets its own page and joins the list on the left.
+4. Run `npm run all`. The new part gets its own page and joins its series' page, the search and the home page.
 
 ### Starting a new series
 
-Add an entry at the top of `SERIES_LIST` in `scripts/slides-data.mjs` with its own folder of part files, a slide template in `scripts/templates/` and a stylesheet in `slides/`. Older series aren't touched.
+Add an entry at the top of `SERIES_LIST` in `scripts/slides-data.mjs` with its own folder of part files, a slide template in `scripts/templates/` and a stylesheet in `slides/`. Give it a `group` (its theme, one of `GROUPS`), and if it was on the planned list, delete it from `PLANNED`. It gets its own card on the home page and its own `series-<id>.html`. Older series aren't touched.
 
 ## TikTok safe zones
 

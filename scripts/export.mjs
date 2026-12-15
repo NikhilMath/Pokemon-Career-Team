@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { PARTS } from './slides-data.mjs';
 import { makeVideo, videoName } from './video.mjs';
+import { makeThumbs } from './thumbs.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SLIDES = join(ROOT, 'slides');
@@ -137,6 +138,14 @@ for (const part of parts) {
   }
 }
 await browser.close();
+
+// Small cover images for the site's series cards and part lists.
+try {
+  const made = await makeThumbs();
+  console.log(`✓ thumbs/  (${made} cover thumbnail${made === 1 ? '' : 's'} made)\n`);
+} catch (err) {
+  console.warn(`! Could not make cover thumbnails (is ffmpeg installed?): ${err.message}\n`);
+}
 
 if (warnings) {
   console.warn(`${warnings} layout warning(s).`);

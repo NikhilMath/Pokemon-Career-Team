@@ -53,12 +53,56 @@
   }));
   document.addEventListener('keydown', (e) => {
     if (e.altKey || e.metaKey || e.ctrlKey) return;
+    // Not while typing, or while search is open over the page.
+    if (e.target.closest?.('input, textarea, select') || document.querySelector('dialog[open]')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
   });
   window.addEventListener('resize', () => go(current, false));
 
   show(0);
+
+  // The row of this series' parts starts scrolled to the one that's open.
+  const pill = document.querySelector('.pills [aria-current]');
+  if (pill) pill.parentElement.scrollLeft = pill.offsetLeft - (pill.parentElement.clientWidth - pill.offsetWidth) / 2;
+
+  // "In this part" names jump to their slide.
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
+    go(Number(b.dataset.go), false);
+    document.querySelector('.viewer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+
+  // A link to one slide (cities-part-2.html#03-boise, from search or a
+  // series' covered list) opens on that slide.
+  const fromHash = () => {
+    const i = frames.findIndex((f) => f.id && f.id === decodeURIComponent(location.hash.slice(1)));
+    if (i > 0) go(i, false);
+  };
+  fromHash();
+  window.addEventListener('load', fromHash);
+  window.addEventListener('hashchange', fromHash);
+
+  // Phones: once the buttons at the top have scrolled away, the same four
+  // things you do with every part stay in reach along the bottom. Each
+  // button presses the real one, so they behave exactly the same.
+  const quickbar = document.getElementById('quickbar');
+  const mainActions = document.getElementById('main-actions');
+  if (quickbar && mainActions && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { quickbar.hidden = e.isIntersecting; }).observe(mainActions);
+    quickbar.querySelectorAll('[data-proxy]').forEach((q) => {
+      const targets = () => q.dataset.proxy.split(' ').map((id) => document.getElementById(id)).filter((t) => t && !t.hidden);
+      q.addEventListener('click', () => {
+        const [t, fallback] = targets();
+        if (!t) return;
+        // If sharing failed, the next press goes to the plain download.
+        if (/Couldn/.test(t.textContent) && fallback) { fallback.click(); return; }
+        t.click();
+        // "Ready, tap again" and a failed share show here too, in short.
+        const mirror = () => { q.textContent = /Ready/.test(t.textContent) ? 'Tap again' : /Couldn/.test(t.textContent) ? 'Download' : q.dataset.label; };
+        if (!q.watching) { q.watching = new MutationObserver(mirror); q.watching.observe(t, { childList: true, characterData: true, subtree: true }); }
+      });
+    });
+  }
 
   // Copy buttons for the TikTok title and description.
   document.querySelectorAll('[data-copy]').forEach((btn) => {
@@ -69,7 +113,7 @@
         await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).textContent);
         btn.textContent = 'Copied';
       } catch {
-        btn.textContent = 'Couldn’t copy';
+        btn.textContent = btn.closest('.quickbar') ? 'Failed' : 'Couldn’t copy';
       }
       clearTimeout(timer);
       timer = setTimeout(() => { btn.textContent = original; }, 1600);

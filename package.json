@@ -8,7 +8,8 @@
     "build": "node scripts/build.mjs",
     "export": "node scripts/export.mjs",
     "video": "node scripts/video.mjs",
-    "all": "npm run sprites && npm run build && npm run export"
+    "thumbs": "node scripts/thumbs.mjs",
+    "all": "npm run sprites && npm run build && (npm run export; code=$?; npm run build && exit $code)"
   },
   "devDependencies": {
     "playwright": "^1.65.1"

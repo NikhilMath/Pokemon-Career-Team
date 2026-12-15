@@ -53,6 +53,8 @@ export const SITE_TITLE = 'Pokémon Team Series';
 //             sidebar
 //   size      how many items a full part has: a part with fewer shows the
 //             yellow yield sign on the site until it's full
+//   group     its theme (a key of GROUPS below): a tag on its card and a
+//             filter on the home page
 //   special   every team needs a legendary or mythical (checked by
 //             `npm run sprites`); the rule for every series from majors on
 const SERIES_LIST = [
@@ -60,6 +62,7 @@ const SERIES_LIST = [
     // US cities, 10 a part: Part 1 was big cities drawn at random, Part 2
     // mid-sized cities, later parts the cities people comment.
     id: 'cities',
+    group: 'place',
     name: 'Cities',
     title: 'Your city’s Pokémon team',
     template: 'cities',
@@ -75,6 +78,7 @@ const SERIES_LIST = [
     // Each part is one type: its best raid team of Shadows only, Megas only,
     // Legendaries only and Regular only, then the best team possible.
     id: 'attackers',
+    group: 'go',
     name: 'Pokémon GO best attacking team',
     title: 'Pokémon GO best attacking team',
     template: 'attackers',
@@ -86,6 +90,7 @@ const SERIES_LIST = [
   },
   {
     id: 'lunar',
+    group: 'you',
     name: 'Chinese zodiac',
     title: 'Your Chinese zodiac’s Pokémon team',
     template: 'lunar',
@@ -99,6 +104,7 @@ const SERIES_LIST = [
   },
   {
     id: 'birthdays',
+    group: 'you',
     name: 'Birthdays',
     title: 'Your birthday’s Pokémon team',
     template: 'birthdays',
@@ -112,6 +118,7 @@ const SERIES_LIST = [
   },
   {
     id: 'states',
+    group: 'place',
     name: 'US states',
     title: 'Your state’s Pokémon team',
     template: 'states',
@@ -125,6 +132,7 @@ const SERIES_LIST = [
   },
   {
     id: 'majors',
+    group: 'work',
     name: 'College majors',
     title: 'Your college major’s Pokémon team',
     template: 'majors',
@@ -137,6 +145,7 @@ const SERIES_LIST = [
   },
   {
     id: 'months',
+    group: 'you',
     name: 'Birth months',
     title: 'Your birth month’s Pokémon team',
     template: 'months',
@@ -150,6 +159,7 @@ const SERIES_LIST = [
   },
   {
     id: 'zodiac',
+    group: 'you',
     name: 'Zodiac signs',
     title: 'Your zodiac sign’s Pokémon team',
     template: 'zodiac',
@@ -162,6 +172,7 @@ const SERIES_LIST = [
   },
   {
     id: 'careers',
+    group: 'work',
     name: 'Careers',
     title: 'Your Pokémon team based on your job',
     template: 'careers',
@@ -174,18 +185,47 @@ const SERIES_LIST = [
   },
 ];
 
+// Themes a series can belong to, in the order their filters show on the
+// home page. A series with no `group` (or a new one not listed here) lands
+// in Other.
+export const GROUPS = {
+  you: 'Who you are',
+  place: 'Where you live',
+  work: 'School and work',
+  into: 'What you’re into',
+  go: 'Pokémon GO',
+  other: 'Other',
+};
+
+// Series that are only an idea so far: no parts, no slides, no content.
+// They sit under Planned on the home page (and come up in search) so they
+// don't get forgotten. To start one, move it into SERIES_LIST above with
+// its template, styles and first part, and delete it here. `note` is an
+// optional line under the name.
+export const PLANNED = [
+  { name: 'Hogwarts Houses', group: 'into' },
+  { name: 'Car Make', group: 'into' },
+  { name: 'NFL Team', group: 'into' },
+  { name: 'Starbucks Order', group: 'into' },
+  { name: 'Music Genre', group: 'into' },
+  { name: 'Favorite Holiday', group: 'into' },
+  { name: 'Premier League club', group: 'into' },
+  { name: 'Love Language', group: 'you' },
+  { name: 'Birth order', group: 'you' },
+];
+
 // Each part learns its number, slug and series, and its slides (`items`:
 // jobs, signs, months, majors, states, cities, birthdays, animals or raid
 // teams) get a common `label` for the site.
 export const SERIES = [...SERIES_LIST].sort((a, b) => a.name.localeCompare(b.name)).map((s) => {
-  const series = { ...s };
+  const series = { ...s, group: GROUPS[s.group] ? s.group : 'other' };
   series.parts = s.parts.map((p, i) => ({
     ...p,
     n: i + 1,
     slug: `${s.prefix}${i + 1}`,
     src: `${s.src}/part-${i + 1}.mjs`,
     series,
-    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.cities ?? p.birthdays ?? p.animals ?? p.teams).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.city ?? it.state ?? it.date ?? it.animal ?? it.group })),
+    items: (p.jobs ?? p.signs ?? p.months ?? p.majors ?? p.states ?? p.cities ?? p.birthdays ?? p.animals ?? p.teams ?? []).map((it) => ({ ...it, label: it.job ?? it.sign ?? it.month ?? it.major ?? it.city ?? it.state ?? it.date ?? it.animal ?? it.group })),
   }));
   return series;
 });
