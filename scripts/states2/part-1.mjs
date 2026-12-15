@@ -9,7 +9,7 @@
 // thing people from the state would name, and a Pokémon that plainly is
 // that thing. No pick should need its place or a paragraph to make sense.
 //
-// Each state: `bg` is its color (its outline, the discs, its chip on the
+// Each state: `bg` is its color (its outline, its chip on the
 // site), `deep` the dark page behind it. (`capital`, `joined`, `order` and
 // `tell` are for the atlas layout's index card, which this part's `big`
 // layout leaves out.) Each team member is
@@ -24,7 +24,7 @@ export default {
   // it's on TikTok.
   unposted: true,
 
-  // Big Pokémon two across on flat discs with what each stands for under
+  // Big Pokémon two across, outlined in white, with what each stands for under
   // it, and nothing else: no pin map, index card or comment line.
   layout: 'big',
 

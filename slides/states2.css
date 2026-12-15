@@ -298,8 +298,8 @@ body {
 /* ---------- The big layout (layout: 'big' in a part file) ----------
  * Plain and flat: no pin map, no index card, no cards at all. The state's
  * outline sits beside its name, then the six Pokémon two across, each big
- * on a flat disc of the state's color, with what it stands for underneath
- * and nothing else. No glows, frames or soft shadows. */
+ * with a white line around it like a sticker, and what it stands for
+ * underneath and nothing else. No glows, frames or soft shadows. */
 
 .big {
   background:
@@ -347,19 +347,17 @@ body {
   border-radius: 0;
 }
 
-/* A flat disc of the state's color for the Pokémon to stand on. */
-.big .art::before {
-  inset: auto;
-  left: 50%;
-  bottom: 0;
-  width: 270px;
-  height: 270px;
-  margin-left: -135px;
-  border-radius: 50%;
-  background: var(--c);
-}
+.big .art::before { content: none; }
 
-.big .art img { filter: none; }
+/* A white line around each Pokémon, like a sticker. */
+.big .art img {
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  filter:
+    drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+    drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff);
+}
 
 .big .pick figcaption { flex: none; padding: 10px 0 0; }
 
