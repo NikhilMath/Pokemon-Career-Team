@@ -175,7 +175,7 @@ const plannedCard = (p) => `      <li class="card planned" data-group="${GROUPS[
       </li>`;
 
 const shelf = (status, cards, n) => (n ? `  <section class="shelf shelf-${status}" aria-labelledby="shelf-${status}">
-    <h2 id="shelf-${status}">${STATUS[status]} <span class="n">${n}</span></h2>
+    <h2 id="shelf-${status}">${status === 'finished' ? 'Finished series' : STATUS[status]} <span class="n">${n}</span></h2>
     <ul class="cards">
 ${cards}
     </ul>
