@@ -20,9 +20,8 @@
 // evolution line.
 
 export default {
-  // Made, not posted yet: take this line out (and freeze the part) once
-  // it's on TikTok.
-  unposted: true,
+  // On TikTok: frozen, its slides stay as posted.
+  frozen: true,
 
   // Big Pokémon two across, outlined in white, with what each stands for under
   // it, and nothing else: no pin map, index card or comment line.

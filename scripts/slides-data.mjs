@@ -340,6 +340,7 @@ const SERIES_LIST = [
     special: true,
     total: 5,
     parts: [statesR1, statesR2, statesR3, statesR4, statesR5],
+    finished: true,
   },
   {
     id: 'majors',

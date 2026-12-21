@@ -5,9 +5,8 @@
 // Slides are written to slides/states-round-2-part-3/.
 
 export default {
-  // Made, not posted yet: take this line out (and freeze the part) once
-  // it's on TikTok.
-  unposted: true,
+  // On TikTok: frozen, its slides stay as posted.
+  frozen: true,
 
   // Same page as Part 1: big Pokémon on the state's outline, a few words each.
   layout: 'big',
